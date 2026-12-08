@@ -359,3 +359,12 @@ function renderMagic(){
   </div>`;
 }
 
+/* Magic: the fortune cookie floats over the whole section, bottom right */
+function floatCookie(){
+  let fc=$("#mhcook");
+  if(tab!=="magic"){if(fc)fc.remove();return;}
+  if(!fc){fc=document.createElement("button");fc.id="mhcook";fc.setAttribute("aria-label","Печенька дня");document.body.appendChild(fc);}
+  const done=cookieOpen(),ph=t=>-(Date.now()%t)/1000+"s";
+  fc.className="fcook"+(done?" done":"");
+  fc.innerHTML=`<span class="mcs" style="animation-delay:${ph(3600)}"><span class="mcw" style="animation-delay:${ph(5000)}">${cookieSVG(84)}</span></span><em>${done?"Печенька дня":"Открой меня"}</em>`;
+}

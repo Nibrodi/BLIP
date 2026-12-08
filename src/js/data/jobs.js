@@ -12,7 +12,8 @@ function build(r){
   j.countries=COUNTRIES.filter(x=>x[2]&&x[2].test(fmt)).map(x=>x[0]);
   j.any=/любая страна|любой точки|любой страны/i.test(fmt);
   j.eu=/\bЕС\b|Европ/i.test(fmt);
-  j.t={fin:/финтех|банк|плат[её]ж|BNPL|кошел|трейд|брокер|крипт|инвест|fintech|payment|e-money/i.test(all),lead:/lead|лид|head|руковод/i.test(role),reloc:/релокац|переезд|перевоз|переехать/i.test(fmt),remote:/удал/i.test(fmt),ru:/^да|на русском/i.test(ru)};
+  j.t={fin:/финтех|банк|плат[её]ж|BNPL|кошел|трейд|брокер|крипт|инвест|fintech|payment|e-money/i.test(all),lead:/lead|лид|head|руковод/i.test(role),reloc:/релокац|переезд|перевоз|переехать/i.test(fmt),remote:/удал/i.test(fmt),ru:/^да|на русском/i.test(ru),hybrid:/гибрид|hybrid/i.test(fmt),office:/офис|office|on-?site/i.test(fmt),enok:/не обязат|не нуж|не требу|плюс|желател|\bA[12]\b|\bB1\b(?!\+)/i.test(en)};
+  j.lv=lvlOf(role);j.dm=DOM.filter(d=>d[2].test(role+" "+dom)).map(d=>d[0]);
   j.hasSal=sal&&!/^не указан/i.test(sal);
   return j;
 }

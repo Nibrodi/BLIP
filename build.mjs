@@ -15,7 +15,7 @@ export const CSS = ["tokens", "shell", "ui", "radar", "game", "found", "job", "r
 export const JS = [
   "state", "ui/faces", "data/jobs", "data/sheet-sync", "data/waves", "data/live",
   "ui/icons", "ui/sheets", "economy", "app",
-  "radar/radar", "radar/radars", "radar/tooltip", "radar/search-settings", "radar/schedule", "radar/scan",
+  "radar/radar", "radar/radars", "radar/skins", "radar/tooltip", "radar/search-settings", "radar/schedule", "radar/scan",
   "found/found", "found/filters", "found/swipe",
   "job/job",
   "resume/resume", "resume/files", "resume/review",

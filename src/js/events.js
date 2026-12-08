@@ -54,7 +54,7 @@ document.addEventListener("click",async e=>{
   if(T("#fbgo")){if(sheet==="resume"&&rtab!=="fb"){grabResume();saveProf();rtab="fb";renderSheet();}runFeedback(false);return;}
   if(T("#deep")){runFeedback(true);return;}
   if(b=T("#mkletter")){makeLetter(b.dataset.key,b);return;}
-  if(b=T("[data-skin]")){P().skin=b.dataset.skin;saveProf();renderSheet();render();return;}
+  if(b=T("[data-skin]")){P().skin=b.dataset.skin;saveProf();renderSheet();render();uniPlan(true);if(P().skin!=="rainbow"){const u=$("#uni");if(u)u.remove();}return;}
   if(b=T("[data-buy]")){const id=b.dataset.buy,pr=+b.dataset.price;if(!spend(pr))return;const p=P();if(id==="boost"){p.boosts=(p.boosts||0)+1;toast("Буст в запасе, он отмечен на радаре");}else{p.owned=[...new Set([...(p.owned||[]),id])];p.skin=id;toast("Скин надет");}saveProf();renderSheet();render();return;}
   if(b=T("[data-join]")){const p=P();p.invites[+b.dataset.join].joined=true;saveProf();renderSheet();render();return;}
   if(b=T("[data-copy]")){const k=b.dataset.copy;let t="";if(k==="letter")t=$("#letter").textContent;else t=`${b.dataset.name?b.dataset.name+", м":"М"}еняю работу с Блипом: его радар сам находит вакансии по миру под резюме. Заходи, тебе +50 монет на старте: ${APP_URL}#${b.dataset.code}`;try{await navigator.clipboard.writeText(t);toast("Скопировано");}catch(x){toast("Не дали скопировать, выдели текст вручную");}return;}
@@ -78,17 +78,16 @@ document.addEventListener("click",async e=>{
   if(b=T("#sharetg")){const t=$("#sharetxt"),j=jobs.find(x=>x.key===openKey);if(t&&j){const u=safeUrl(j.url);b.href="https://t.me/share/url?url="+encodeURIComponent(u)+"&text="+encodeURIComponent(t.value.replace(u,"").replace(/\n{3,}/g,"\n\n").trim());}return;}
   if(T("#sharecopy")){const t=$("#sharetxt");if(t){try{await navigator.clipboard.writeText(t.value);toast("Сообщение скопировано");}catch(x){t.select();try{document.execCommand("copy");toast("Сообщение скопировано");}catch(y){toast("Выдели текст и скопируй вручную");}}}return;}
   if(T("#sharesys")){const t=$("#sharetxt");if(t&&navigator.share){try{await navigator.share({text:t.value});}catch(x){}}return;}
-  if(b=T("[data-day]")){const d=b.dataset.day;st.day=b.classList.contains("fst")&&st.day===d?"":d;render();return;}
+  if(b=T("[data-day]")){const d=b.dataset.day;st.day=b.classList.contains("fst")&&st.day===d?"":d;fRender();return;}
   if(T("[data-un]")){st.unseen=!st.unseen;render();return;}
   if(T("[data-allc]")){st.allC=!st.allC;render();return;}
-  if(b=T("[data-mt]")){st.m=st.m?"":"Высокое";render();return;}
-  if(b=T("[data-m]")){st.m=b.classList.contains("fst")&&st.m===b.dataset.m?"":b.dataset.m;render();return;}
+  if(b=T("[data-m]")){st.m=b.classList.contains("fst")&&st.m===b.dataset.m?"":b.dataset.m;fRender();return;}
   if(b=T("[data-v]")){st.view=b.dataset.v;if(st.layout==="swipe"&&st.view!=="feed")st.layout="grid";saveUI();render();return;}
-  if(b=T("[data-t]")){const k=b.dataset.t;st.tags.has(k)?st.tags.delete(k):st.tags.add(k);render();return;}
-  if(b=T("[data-fc]")){st.country=b.dataset.fc;render();return;}
+  if(b=T("[data-t]")){const k=b.dataset.t;st.tags.has(k)?st.tags.delete(k):st.tags.add(k);fRender();return;}
+  if(b=T("[data-fc]")){st.country=b.dataset.fc;fRender();return;}
   if(b=T("[data-sort]")){st.sort=b.dataset.sort;saveUI();render();return;}
-  if(b=T("[data-rm]")){const k=b.dataset.rm;if(k==="d")st.day="";else if(k==="un")st.unseen=false;else if(k==="m")st.m="";else if(k==="c")st.country="";else st.tags.delete(k.slice(2));render();return;}
-  if(T("#freset")){st.m="";st.country="";st.day="";st.unseen=false;st.tags.clear();render();return;}
+  if(b=T("[data-rm]")){const k=b.dataset.rm;if(k==="d")st.day="";else if(k==="un")st.unseen=false;else if(k==="m")st.m="";else if(k==="c")st.country="";else st.tags.delete(k.slice(2));fRender();return;}
+  if(T("#freset")){st.m="";st.country="";st.day="";st.unseen=false;st.tags.clear();fRender();return;}
   if(T("#refresh")){if(Date.now()-refAt<8000)return;refAt=Date.now();loadLive(true);return;}
 });
 let refAt=0;

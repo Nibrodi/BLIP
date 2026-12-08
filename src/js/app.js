@@ -1,5 +1,14 @@
 /* Отрисовка экрана целиком: render(), смена аккаунта, отметки вакансий */
 /* ---------- render ---------- */
+/* a filter changed: keep the page height for a moment, fade the cards in, scroll softly to the top of the feed if it is above the screen */
+function fRender(){
+  const m=$("#main");if(tab!=="found"||!m){render();return;}
+  m.style.minHeight=m.offsetHeight+"px";render();
+  const f=$("#main .fmain"),sd=$("#main .fside");if(f){f.classList.add("fx");setTimeout(()=>f.classList.remove("fx"),700);}if(sd)sd.classList.add("fxp");
+  const bar=$("#main .bar"),off=(bar?bar.getBoundingClientRect().bottom:0)+12,r=f?f.getBoundingClientRect():null;
+  if(r&&r.top<off-4)scrollTo({top:Math.max(0,scrollY+r.top-off),behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
+  clearTimeout(fRender.t);fRender.t=setTimeout(()=>{m.style.minHeight="";},650);
+}
 function render(){
   const p=P(),e=economy();
   $("#coinsN").textContent=e.coins;
@@ -10,7 +19,7 @@ function render(){
   document.querySelectorAll(".tab").forEach(b=>b.setAttribute("aria-pressed",b.dataset.tab===tab));
   $(".tabs").dataset.t=tab;document.body.classList.toggle("rt",tab==="radar");const prevTab=shownTab,moved=shownTab&&shownTab!==tab;shownTab=tab;
   const ae=document.activeElement,fid=ae&&ae.id&&$("#main").contains(ae)?ae.id:null,pos=fid&&ae.selectionStart;
-  const keepS=moved?[]:[".rright",".hscroll",".dtabs",".rtabs"].map(q=>{const el=$("#main "+q);return el?[q,el.scrollTop,el.scrollLeft]:null;}).filter(Boolean);
+  const keepS=moved?[]:[".rright",".hscroll",".fside",".rtabs"].map(q=>{const el=$("#main "+q);return el?[q,el.scrollTop,el.scrollLeft]:null;}).filter(Boolean);
   if(moved&&tab==="found")deckIn=true;
   $("#main").innerHTML=tab==="radar"?renderRadar():tab==="magic"?renderMagic():renderFound();
   deckIn=false;
@@ -21,15 +30,7 @@ function render(){
   if(sheet&&sheet!=="resume"&&sheet!=="countries")renderSheet();
   checkAch();
 }
-/* Magic: the fortune cookie floats over the whole section, bottom right */
-function floatCookie(){
-  let fc=$("#mhcook");
-  if(tab!=="magic"){if(fc)fc.remove();return;}
-  if(!fc){fc=document.createElement("button");fc.id="mhcook";fc.setAttribute("aria-label","Печенька дня");document.body.appendChild(fc);}
-  const done=cookieOpen(),ph=t=>-(Date.now()%t)/1000+"s";
-  fc.className="fcook"+(done?" done":"");
-  fc.innerHTML=`<span class="mcs" style="animation-delay:${ph(3600)}"><span class="mcw" style="animation-delay:${ph(5000)}">${cookieSVG(84)}</span></span><em>${done?"Печенька дня":"Открой меня"}</em>`;
-}
+
 function switchAcc(a){if(a===acc)return;acc=a;saveUI();closeSheet();qResults=null;busy="";onbStep=0;render();renderOnb();toast(a==="test"?"Тестовый аккаунт":"Личный аккаунт");}
 
 async function saveMark(k,patch){

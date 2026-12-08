@@ -1,5 +1,5 @@
 /* Несколько радаров: создать, переключить, удалить */
-const RADAR_PRICE=50,RADAR_MAX=3;
+const RADAR_PRICE=50,RADAR_MAX=10;
 /* each radar is its own little profile. Light fields (what it looks for) are copied into the radar on every save;
    heavy ones (resume, review, portfolio) live in the profile for the active radar and move into the radar object when another one is picked */
 const RFL=["roles","countries","formats","focus","role","level","sched","billedDay","billedExtra"],RFH=["resume","feedback","portfolio","portfolioText"];

@@ -654,22 +654,57 @@ small.sfree{margin-left:6px;padding:2px 8px;border-radius:999px;background:rgba(
 .task.slim .tgo{margin:0;grid-column:auto;justify-self:end}
 @media(max-width:520px){.task.slim{grid-template-columns:auto minmax(0,1fr) auto;padding:10px 10px 10px 14px;gap:10px}.task.slim .tt>span{display:none}.task.slim .tgo{padding:9px 14px}}
 
-/* ==== patch44: days and match in one row above the feed ==== */
-.ftools{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 0 4px}
-.dtabs{display:flex;gap:2px;min-width:0;overflow-x:auto;scrollbar-width:none}
-.dtabs::-webkit-scrollbar{display:none}
-.dtab{flex:none;display:inline-flex;align-items:center;gap:7px;height:38px;padding:0 14px;border:0;border-radius:999px;background:none;color:var(--mute);font:600 15px Manrope,sans-serif;cursor:pointer;transition:color .15s,background .15s}
-.dtab small{font-size:12px;font-weight:700;opacity:.75}
-.dtab:hover{color:var(--ink)}
-.dtab[aria-pressed=true]{background:#fff;color:var(--navy)}
-.dtab[aria-pressed=true] small{opacity:.6}
-.mtog{flex:none;display:inline-flex;align-items:center;gap:8px;height:38px;padding:0;border:0;background:none;color:var(--ink);font:600 15px Manrope,sans-serif;cursor:pointer}
-.mtog small{font-size:12px;font-weight:700;color:var(--mute)}
-.mtog .sw{position:relative;width:36px;height:22px;margin-left:4px;border-radius:999px;background:rgba(255,255,255,.14);transition:background .2s}
-.mtog .sw::after{content:"";position:absolute;left:3px;top:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .2s}
-.mtog[aria-checked=true] .sw{background:var(--lime)}
-.mtog[aria-checked=true] .sw::after{transform:translateX(14px);background:var(--navy)}
-.mtog[aria-checked=true] small{color:var(--lime)}
-.mtog:focus-visible,.dtab:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
-.ftools+.dayg{margin-top:12px}.ftools+.dayg .dayh{margin-top:16px}.ftools+.grid,.ftools+.dayg>.grid:first-child{padding-top:16px}
-@media(max-width:600px){.ftools{flex-wrap:wrap;gap:6px 12px;padding:14px 0 2px}.dtabs{margin-inline:-16px;padding-inline:16px;flex:1 1 100%}.dtab{height:36px;padding:0 11px;gap:5px;font-size:14px}.mtog{font-size:14px}}
+
+/* ==== patch45: filters back in the column, smooth changes ==== */
+.fopt.z{opacity:.4;pointer-events:none}
+.fopt>span .mt{margin-right:2px}
+@keyframes fxIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.fmain.fx .grid>article,.fmain.fx .dayh,.fmain.fx .empty,.fmain.fx .tail{animation:fxIn .36s cubic-bezier(.2,.75,.3,1) both}
+.fmain.fx .grid>article:nth-child(2){animation-delay:.03s}.fmain.fx .grid>article:nth-child(3){animation-delay:.06s}.fmain.fx .grid>article:nth-child(4){animation-delay:.09s}.fmain.fx .grid>article:nth-child(5){animation-delay:.12s}.fmain.fx .grid>article:nth-child(n+6){animation-delay:.15s}
+@keyframes fpop{0%{transform:scale(.3)}70%{transform:scale(1.2)}100%{transform:none}}
+.fside.fxp .fopt[aria-pressed=true]>i::after{animation:fpop .28s ease-out}
+.fopt,.fopt>i{transition:background-color .2s,border-color .2s}
+@media (prefers-reduced-motion:reduce){.fmain.fx .grid>article,.fmain.fx .dayh,.fmain.fx .empty,.fmain.fx .tail,.fside.fxp .fopt[aria-pressed=true]>i::after{animation:none}}
+
+/* ==== patch45: skins with their own life, unicorn ==== */
+.sdeco{position:absolute;inset:0;border-radius:50%;overflow:hidden;pointer-events:none;z-index:0}
+.sdeco>b,.sdeco>svg{position:absolute;display:block}
+.sdeco .sdk{fill:#fff;animation:sdk 3s ease-in-out infinite}
+@keyframes sdk{0%,100%{opacity:.15;transform:scale(.6)}50%{opacity:1;transform:scale(1)}}
+/* Сонар: ping from the centre, bubbles, light from above, depth marks */
+.sd-sonar .ray{inset:-20% 10% 30%;background:conic-gradient(from 168deg at 50% 0%,rgba(180,245,255,0) 0deg,rgba(180,245,255,.13) 6deg,rgba(180,245,255,0) 12deg,rgba(180,245,255,.09) 18deg,rgba(180,245,255,0) 26deg);filter:blur(2px);animation:sray 9s ease-in-out infinite alternate}
+@keyframes sray{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}
+.sd-sonar .png{left:50%;top:50%;width:14%;height:14%;margin:-7% 0 0 -7%;border-radius:50%;border:2px solid rgba(127,243,255,.6);animation:sping 4.2s cubic-bezier(.15,.6,.35,1) infinite}
+@keyframes sping{0%{transform:scale(.25);opacity:.95}100%{transform:scale(7.2);opacity:0}}
+.sd-sonar .bub{bottom:-4%;border-radius:50%;border:1.5px solid rgba(210,248,255,.6);background:radial-gradient(circle at 35% 35%,rgba(255,255,255,.7),rgba(255,255,255,0) 60%);animation:sbub 8s linear infinite}
+@keyframes sbub{0%{bottom:-4%;opacity:0;transform:translateX(0)}12%{opacity:.85}50%{transform:translateX(6px)}88%{opacity:.6}100%{bottom:100%;opacity:0;transform:translateX(-4px)}}
+.sd-sonar .dep{inset:0;width:100%;height:100%}
+.sd-sonar .dep text{fill:#7FF3FF;fill-opacity:.55;font:600 9px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.04em}
+/* Закат: the sun sits on the sea, glitter on the water, first stars, two birds */
+.sd-sun .glow{left:50%;top:46%;width:80%;height:56%;margin-left:-40%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,214,140,.55),rgba(255,160,150,0));animation:sglow 6s ease-in-out infinite}
+@keyframes sglow{0%,100%{opacity:.75;transform:scale(.96)}50%{opacity:1;transform:scale(1.04)}}
+.sd-sun .sun{left:50%;top:50%;width:34%;height:34%;margin-left:-17%;border-radius:50%;background:radial-gradient(circle at 50% 40%,#FFF6D6 0%,#FFD27A 52%,#FF9E7A 100%);box-shadow:0 0 40px 10px rgba(255,200,130,.45)}
+.sd-sun .sea{left:0;right:0;top:67%;bottom:0;background:linear-gradient(180deg,rgba(120,50,200,.62),rgba(60,24,140,.9))}
+.sd-sun .ln{left:50%;height:3px;border-radius:3px;background:#FFE3A6;animation:sln 3s ease-in-out infinite}
+@keyframes sln{0%,100%{opacity:.25;transform:scaleX(.8)}50%{opacity:.85;transform:scaleX(1)}}
+.sd-sun .birds{left:24%;top:34%;width:14%;fill:none;stroke:#3B1670;stroke-width:2;stroke-linecap:round;opacity:.6;animation:sbird 14s ease-in-out infinite alternate}
+@keyframes sbird{from{transform:translate(0,0)}to{transform:translate(30px,-8px)}}
+/* Радуга: the colours slowly go round, glints, two little clouds */
+.sd-rbw .spin{inset:-1px;border-radius:50%;background:conic-gradient(from 0deg,#FF6FAE,#FFB36B,#FFE45C,#C9F04B,#5CE1E6,#7B8CFF,#B46BFF,#FF6FAE);animation:rspin 24s linear infinite}
+@keyframes rspin{to{transform:rotate(360deg)}}
+.sd-rbw .gl{inset:0;border-radius:50%;background:radial-gradient(circle at 30% 22%,rgba(255,255,255,.5),rgba(255,255,255,0) 34%),radial-gradient(circle at 50% 50%,rgba(255,255,255,.36),rgba(255,255,255,0) 64%)}
+.sd-rbw .cl{height:5.5%;border-radius:999px;background:#fff;opacity:.85;box-shadow:9px -7px 0 1px #fff,19px 0 0 0 #fff;animation:rcl 18s linear infinite}
+.sd-rbw .c1{top:70%;width:9%}.sd-rbw .c2{top:16%;width:8%;opacity:.7}
+@keyframes rcl{from{left:-30%}to{left:110%}}
+.radar.rainbow{background:#B46BFF}
+/* the unicorn */
+.uni{position:fixed;left:max(8px,env(safe-area-inset-left));bottom:0;z-index:8;width:150px;height:167px;padding:0;border:0;background:none;cursor:pointer;transform:translateY(105%) rotate(-8deg);transform-origin:20% 100%;transition:transform .6s cubic-bezier(.2,1.3,.4,1)}
+.uni svg{width:100%;height:100%;display:block;overflow:visible;filter:drop-shadow(0 10px 24px rgba(180,107,255,.45))}
+.uni.on{transform:translateY(8%) rotate(0)}
+.uni.on svg{animation:ubob 1.6s ease-in-out .6s infinite}
+@keyframes ubob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-5px) rotate(2deg)}}
+.uni .usp{animation:sdk 1.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.uni.hop{transform:translateY(-6%) rotate(4deg)}
+.uni.off{transform:translateY(110%) rotate(-10deg);transition:transform .55s ease-in}
+@media(max-width:600px){.uni{width:104px;height:116px;bottom:76px}}
+@media (prefers-reduced-motion:reduce){.sdeco *,.uni svg,.uni .usp{animation:none!important}.uni{transition:none}}

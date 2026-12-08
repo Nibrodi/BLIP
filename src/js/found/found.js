@@ -1,6 +1,12 @@
 /* Найдено: фильтрация, карточки, renderFound() */
 /* ---------- found ---------- */
-const TAGS=[["fin","Финтех"],["lead","Lead"],["reloc","Релокация"],["remote","Удалёнка"],["ru","Русская команда"]];
+const TAGS=[["ru","Русская команда"],["enok","Английский до B1"]];
+/* format: any of the chosen ones; grade and domain likewise */
+const FMT=[["remote","Удалёнка"],["hybrid","Гибрид"],["office","Офис"],["reloc","С релокацией"]];
+const LVL=["Junior","Middle","Senior","Lead","Head","none"];
+const DOM=[["fin","Финтех",/финтех|банк|плат[её]ж|BNPL|кошел|трейд|брокер|инвест|fintech|payment|e-money/i],["crypto","Крипта",/крипт|блокчейн|web3|майнинг|crypto|blockchain/i],["igaming","iGaming",/igaming|казино|беттинг|букмек|gambl|casino/i],["ecom","E-commerce",/e-?commerce|маркетплейс|ритейл|retail/i],["ai","AI",/\bAI\b|\bИИ\b|искусствен|нейросет|\bML\b|LLM/i],["saas","B2B и SaaS",/\bB2B\b|SaaS/i],["edu","Обучение",/обучен|edtech|образоват/i],["health","Медицина",/медицин|здоров|health|клиник/i],["travel","Путешествия",/travel|путешеств|туриз|отел|авиа/i]];
+function lvlOf(r){return /head|director|директор|руководит|\bvp\b/i.test(r)?"Head":/lead|лид|ведущ|principal|staff/i.test(r)?"Lead":/senior|сеньор|старш|\bsr\b/i.test(r)?"Senior":/middle|мидл|\bmid\b/i.test(r)?"Middle":/junior|джун|младш|intern|стаж/i.test(r)?"Junior":"";}
+const tagLabel=k=>k.startsWith("lv-")?(k==="lv-none"?"Грейд не указан":k.slice(3)):k.startsWith("dm-")?((DOM.find(d=>d[0]===k.slice(3))||[])[1]||k.slice(3)):((FMT.find(x=>x[0]===k)||TAGS.find(x=>x[0]===k)||[])[1]||k);
 function filtered(){
   const q=st.q.toLowerCase();
   const list=myJobs().filter(j=>{
@@ -9,6 +15,9 @@ function filtered(){
     if(st.view==="fav"&&!isFav(j))return false;
     if(st.m&&j.m!==st.m)return false;
     for(const [t] of TAGS)if(st.tags.has(t)&&!j.t[t])return false;
+    const fs=FMT.filter(([t])=>st.tags.has(t));if(fs.length&&!fs.some(([t])=>j.t[t]))return false;
+    const ls=[...st.tags].filter(k=>k.startsWith("lv-"));if(ls.length&&!ls.includes("lv-"+(j.lv||"none")))return false;
+    const ds=[...st.tags].filter(k=>k.startsWith("dm-"));if(ds.length&&!ds.some(k=>(j.dm||[]).includes(k.slice(3))))return false;
     if(st.country&&!inSel(j,[st.country]))return false;
     if(st.day!==""&&String(dayIdx(j))!==st.day)return false;
     if(st.unseen&&!unseen(j))return false;
@@ -19,7 +28,7 @@ function filtered(){
   return list;
 }
 function swipeList(){const keep={m:st.m,country:st.country,day:st.day,unseen:st.unseen,q:st.q,view:st.view,tags:st.tags};Object.assign(st,{m:"",country:"",day:"",unseen:false,q:"",view:"feed",tags:new Set()});try{return filtered();}finally{Object.assign(st,keep);}}
-function activeFilters(){const a=[];if(st.day!=="")a.push(["d",dayName(+st.day)]);if(st.unseen)a.push(["un","Не открытые"]);if(st.m)a.push(["m",MLL[st.m]||st.m]);for(const [t,l] of TAGS)if(st.tags.has(t))a.push(["t:"+t,l]);if(st.country)a.push(["c",st.country]);if(st.tags.has("closed"))a.push(["t:closed","Архив"]);if(st.tags.has("hidden"))a.push(["t:hidden","Скрытые"]);return a;}
+function activeFilters(){const a=[];if(st.day!=="")a.push(["d",dayName(+st.day)]);if(st.unseen)a.push(["un","Не открытые"]);if(st.m)a.push(["m",MLL[st.m]||st.m]);for(const k of st.tags)if(k!=="closed"&&k!=="hidden")a.push(["t:"+k,tagLabel(k)]);if(st.country)a.push(["c",st.country]);if(st.tags.has("closed"))a.push(["t:closed","Архив"]);if(st.tags.has("hidden"))a.push(["t:hidden","Скрытые"]);return a;}
 /* salary: "€3,400–5,100 gross в месяц" -> {amt:"3,4–5,1 тыс €",per:"/мес"}; raw text when there are no numbers */
 function salShort(j){
   if(!j.hasSal)return null;
@@ -54,30 +63,27 @@ function fopt(attr,on,label,n,kind){return `<button class="fopt ${kind}" ${attr}
 /* filters: on the page at the left on a wide screen, in a pop-up on a phone. Few groups, counts next to each option, applied filters also shown as chips above the feed */
 function filterPanel(){
   const all=myJobs(),open=all.filter(visible),af=activeFilters();
+  const dayN=[0,1,2].map(i=>open.filter(j=>dayIdx(j)===i).length),mN=m=>open.filter(j=>j.m===m).length;
   const counts=COUNTRIES.map(c=>[c[0],open.filter(j=>inSel(j,[c[0]])).length]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]);
   const cs=st.allC?counts:counts.slice(0,6);
   const hidN=all.filter(j=>isHidden(j)&&!isClosed(j)).length,arcN=all.filter(isArchived).length,tn=t=>open.filter(j=>j.t[t]).length;
-  const moreKeys=["lead","ru","fin","reloc","hidden","closed"],moreOn=moreKeys.filter(k=>st.tags.has(k)).length;
+  const fo=(attr,on,label,n,kind)=>fopt(attr,on,label,n,kind+(n||on?"":" z"));
+  const lvN=LVL.map(l=>[l,open.filter(j=>(j.lv||"none")===l).length]).filter(([l,n])=>n||st.tags.has("lv-"+l));
+  const dmN=DOM.map(d=>[d[0],d[1],open.filter(j=>(j.dm||[]).includes(d[0])).length]).filter(([k,,n])=>n||st.tags.has("dm-"+k)).sort((x,y)=>y[2]-x[2]);
+  const moreOn=[...st.tags].filter(k=>/^(lv|dm)-/.test(k)||["ru","enok","hidden","closed"].includes(k)).length;
   return `<div class="fp">
   <div class="fph"><b>Фильтры</b>${af.length?`<button class="lnk" id="freset">Сбросить</button>`:""}</div>
+  <div class="fg"><h4>Когда нашли</h4>${fo('data-day=""',st.day==="","Все дни",open.length,"rd")}${[0,1,2].map(i=>fo(`data-day="${i}"`,st.day===String(i),dayName(i),dayN[i],"rd")).join("")}</div>
+  <div class="fg"><h4>Совпадение с резюме</h4>${fo('data-m=""',!st.m,"Любое",open.length,"rd")}${["Высокое","Среднее","Низкое"].map(m=>fo(`data-m="${m}"`,st.m===m,meter(m)+esc(mlab(m)),mN(m),"rd")).join("")}</div>
   ${counts.length?`<div class="fg"><h4>Страна</h4>${fopt('data-fc=""',!st.country,"Любая",open.length,"rd")}${cs.map(([c,k])=>fopt(`data-fc="${esc(c)}"`,st.country===c,esc(c),k,"rd")).join("")}${counts.length>6?`<button class="lnk fmore" data-allc>${st.allC?"Свернуть":"Ещё "+(counts.length-6)}</button>`:""}</div>`:""}
-  <div class="fg"><h4>Формат</h4>${fopt('data-t="remote"',st.tags.has("remote"),"Только удалёнка",tn("remote"),"cb")}</div>
-  <details class="fmx"${st.fmore||moreOn?" open":""}><summary><span>Грейд, язык и ещё</span>${moreOn?`<b>${moreOn}</b>`:""}<i aria-hidden="true"></i></summary>
-    <div class="fg"><h4>Грейд</h4>${fopt('data-t="lead"',st.tags.has("lead"),"Lead и Head",tn("lead"),"cb")}</div>
-    <div class="fg"><h4>Язык</h4>${fopt('data-t="ru"',st.tags.has("ru"),"Русская команда",tn("ru"),"cb")}</div>
-    <div class="fg"><h4>Домен и переезд</h4>${fopt('data-t="fin"',st.tags.has("fin"),"Финтех",tn("fin"),"cb")}${fopt('data-t="reloc"',st.tags.has("reloc"),"Релокация",tn("reloc"),"cb")}</div>
+  <div class="fg"><h4>Формат</h4>${FMT.map(([t,l])=>fo(`data-t="${t}"`,st.tags.has(t),l,tn(t),"cb")).join("")}</div>
+  <details class="fmx"${st.fmore||moreOn?" open":""}><summary><span>Грейд, язык и домен</span>${moreOn?`<b>${moreOn}</b>`:""}<i aria-hidden="true"></i></summary>
+    ${lvN.length?`<div class="fg"><h4>Грейд</h4>${lvN.map(([l,n])=>fo(`data-t="lv-${l}"`,st.tags.has("lv-"+l),l==="none"?"Не указан":l,n,"cb")).join("")}</div>`:""}
+    <div class="fg"><h4>Язык</h4>${fo('data-t="ru"',st.tags.has("ru"),"Русская команда",tn("ru"),"cb")}${fo('data-t="enok"',st.tags.has("enok"),"Английский до B1",tn("enok"),"cb")}</div>
+    ${dmN.length?`<div class="fg"><h4>Домен</h4>${dmN.map(([k,l,n])=>fo(`data-t="dm-${k}"`,st.tags.has("dm-"+k),esc(l),n,"cb")).join("")}</div>`:""}
     <div class="fg arc"><h4>Архив</h4>${fopt('data-t="hidden"',st.tags.has("hidden"),"Скрытые мной",hidN,"cb")}${fopt('data-t="closed"',st.tags.has("closed"),`Старше ${LIFE_DAYS} дней и закрытые`,arcN,"cb")}</div>
   </details>
   </div>`;
-}
-/* above the feed: when it was found (days) and one switch for the resume match, in one row */
-function feedTools(){
-  const open=myJobs().filter(visible),on=!!st.m;
-  const byM=on?open.filter(j=>j.m===st.m):open,byD=st.day===""?open:open.filter(j=>String(dayIdx(j))===st.day);
-  const dn=i=>byM.filter(j=>dayIdx(j)===i).length,mn=byD.filter(j=>j.m==="Высокое").length;
-  const d=(v,l,n)=>`<button class="dtab" data-day="${v}" aria-pressed="${st.day===v}">${l}<small>${n}</small></button>`;
-  return `<div class="ftools"><div class="dtabs" role="group" aria-label="Когда нашли">${d("","Все",byM.length)}${[0,1,2].map(i=>d(String(i),dayName(i),dn(i))).join("")}</div>
-  <button class="mtog" role="switch" aria-checked="${on}" data-mt>${meter("Высокое")}<span>Только подходящие</span><small>${mn}</small><i class="sw" aria-hidden="true"></i></button></div>`;
 }
 function renderFound(){
   const all=myJobs(),open=all.filter(visible),hidN=all.filter(j=>isHidden(j)&&!isClosed(j)).length;
@@ -91,7 +97,7 @@ function renderFound(){
   if(st.layout==="swipe"&&all.length)return viewNav+`<div class="wrap fswipe">${deckHTML(swipeList())}</div>`;
   const freshN=open.filter(j=>dayIdx(j)===0).length,hiN=open.filter(j=>j.m==="Высокое").length,unN=open.filter(unseen).length,side=st.view!=="board";
   const mini=(cls,n,lab,ic)=>`<div class="fmi ${cls}" role="listitem"><b>${n}</b><span>${lab}</span><i aria-hidden="true">${ic}</i></div>`;
-  const pin=af.filter(([k])=>k!=="m"&&k!=="d");
+  const pin=af;
   return `${viewNav}<div class="wrap fhead">${radars(P()).length>1?radarTabs():""}<div class="fbento">
     <div class="fbig"><div class="fbt"><h2>Найдено</h2><p class="fsum">Вакансии за ${plural(LIFE_DAYS,"день","дня","дней")}</p>${syncErr&&acc==="personal"?`<p class="ferr">${esc(syncErr)}</p>`:""}</div>
     <div class="fbn"><b>${open.length}</b><span>${plural(open.length,"вакансия","вакансии","вакансий").replace(/^\d+ /,"")}<br>в ленте</span></div>${fRings()}${foundArt()}</div>
@@ -101,6 +107,6 @@ function renderFound(){
     <div class="frow"><div class="seg" role="group" aria-label="Раздел">${[["feed","Все",open.length],["fav","Избранное",favN],["board","Отклики",inproc]].map(([v,l,n])=>`<button data-v="${v}" aria-pressed="${st.view===v}">${l} <span class="n">${n}</span></button>`).join("")}</div><label class="search">${li("search",18)}<input id="q" type="search" placeholder="Компания, роль" value="${esc(st.q)}" autocomplete="off" aria-label="Фильтр найденного"></label>
       <button class="fbtn" data-sheet="filters">${li("sliders",18)}<span class="fbl">Фильтры</span>${pin.length?`<b>${pin.length}</b>`:""}</button></div>
     ${pin.length&&st.view!=="board"?`<div class="row hs">${pin.map(([k,l])=>`<button class="chip on" data-rm="${k}" aria-label="Убрать фильтр ${esc(l)}">${esc(l)} ×</button>`).join("")}</div>`:""}
-  </div></div><div class="wrap flay ${side?"":"noside"}"><main class="fmain">${side&&all.length&&!st.tags.has("closed")&&!st.tags.has("hidden")?feedTools():""}${body}</main>${side?`<aside class="fside" aria-label="Фильтры">${filterPanel()}</aside>`:""}</div>`;
+  </div></div><div class="wrap flay ${side?"":"noside"}"><main class="fmain">${body}</main>${side?`<aside class="fside" aria-label="Фильтры">${filterPanel()}</aside>`:""}</div>`;
 }
 

@@ -122,7 +122,7 @@ M=[('state','const $='),('ui/faces','/* ---------- funny faces'),('data/jobs','/
 ('profile/profile','let ptab='),('ui/sheets','function renderSheet('),('onboarding','/* ---------- onboarding'),
 ('resume/files','/* ---------- files'),('resume/review','/* ---------- Claude'),('job/job','async function makeLetter('),
 ('radar/scan','/* ---------- scan'),('game/games','/* ---------- mini games'),('radar/scan','function paintRadar('),
-('app','/* ---------- render'),('radar/tooltip','function blipTip('),('events','document.addEventListener("click"'),
+('app','/* ---------- render'),('radar/skins','/* skins: their own life'),('magic/magic','/* Magic: the fortune cookie floats'),('app','function switchAcc('),('radar/tooltip','function blipTip('),('events','document.addEventListener("click"'),
 ('data/live','const MCP_MSG='),('main','render();renderOnb();boot();')]
 SC=L.index('<script>')+1; SE=L.index('</script>')+1  # 1-based
 assert L[SC]=='{' and L[SE-2]=='}'
@@ -140,6 +140,7 @@ JT={
 'data/live':'Данные: загрузка jobs.json и живой таблицы, подключение возможностей claude.ai, boot()',
 'ui/faces':'Мордочки вместо буквы в аватарке',
 'radar/radars':'Несколько радаров: создать, переключить, удалить',
+'radar/skins':'Скины радара: своя жизнь под кольцами, единорог',
 'magic/magic':'Вкладка Магия: таро (свои рисунки карт), гороскоп, шар, печенька',
 'ui/icons':'Иконки: 3D-набор, медали ачивок, иконки скинов, линейные иконки',
 'ui/sheets':'Шторки: обёртка, открыть/закрыть, какая шторка рисуется',
