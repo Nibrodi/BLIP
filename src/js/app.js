@@ -10,7 +10,7 @@ function render(){
   document.querySelectorAll(".tab").forEach(b=>b.setAttribute("aria-pressed",b.dataset.tab===tab));
   $(".tabs").dataset.t=tab;document.body.classList.toggle("rt",tab==="radar");const prevTab=shownTab,moved=shownTab&&shownTab!==tab;shownTab=tab;
   const ae=document.activeElement,fid=ae&&ae.id&&$("#main").contains(ae)?ae.id:null,pos=fid&&ae.selectionStart;
-  const keepS=moved?[]:[".rright",".hscroll",".mrow",".rtabs"].map(q=>{const el=$("#main "+q);return el?[q,el.scrollTop,el.scrollLeft]:null;}).filter(Boolean);
+  const keepS=moved?[]:[".rright",".hscroll",".dtabs",".rtabs"].map(q=>{const el=$("#main "+q);return el?[q,el.scrollTop,el.scrollLeft]:null;}).filter(Boolean);
   if(moved&&tab==="found")deckIn=true;
   $("#main").innerHTML=tab==="radar"?renderRadar():tab==="magic"?renderMagic():renderFound();
   deckIn=false;

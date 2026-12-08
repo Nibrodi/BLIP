@@ -653,3 +653,23 @@ small.sfree{margin-left:6px;padding:2px 8px;border-radius:999px;background:rgba(
 .task.slim .tt b{font-size:17px}
 .task.slim .tgo{margin:0;grid-column:auto;justify-self:end}
 @media(max-width:520px){.task.slim{grid-template-columns:auto minmax(0,1fr) auto;padding:10px 10px 10px 14px;gap:10px}.task.slim .tt>span{display:none}.task.slim .tgo{padding:9px 14px}}
+
+/* ==== patch44: days and match in one row above the feed ==== */
+.ftools{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 0 4px}
+.dtabs{display:flex;gap:2px;min-width:0;overflow-x:auto;scrollbar-width:none}
+.dtabs::-webkit-scrollbar{display:none}
+.dtab{flex:none;display:inline-flex;align-items:center;gap:7px;height:38px;padding:0 14px;border:0;border-radius:999px;background:none;color:var(--mute);font:600 15px Manrope,sans-serif;cursor:pointer;transition:color .15s,background .15s}
+.dtab small{font-size:12px;font-weight:700;opacity:.75}
+.dtab:hover{color:var(--ink)}
+.dtab[aria-pressed=true]{background:#fff;color:var(--navy)}
+.dtab[aria-pressed=true] small{opacity:.6}
+.mtog{flex:none;display:inline-flex;align-items:center;gap:8px;height:38px;padding:0;border:0;background:none;color:var(--ink);font:600 15px Manrope,sans-serif;cursor:pointer}
+.mtog small{font-size:12px;font-weight:700;color:var(--mute)}
+.mtog .sw{position:relative;width:36px;height:22px;margin-left:4px;border-radius:999px;background:rgba(255,255,255,.14);transition:background .2s}
+.mtog .sw::after{content:"";position:absolute;left:3px;top:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .2s}
+.mtog[aria-checked=true] .sw{background:var(--lime)}
+.mtog[aria-checked=true] .sw::after{transform:translateX(14px);background:var(--navy)}
+.mtog[aria-checked=true] small{color:var(--lime)}
+.mtog:focus-visible,.dtab:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
+.ftools+.dayg{margin-top:12px}.ftools+.dayg .dayh{margin-top:16px}.ftools+.grid,.ftools+.dayg>.grid:first-child{padding-top:16px}
+@media(max-width:600px){.ftools{flex-wrap:wrap;gap:6px 12px;padding:14px 0 2px}.dtabs{margin-inline:-16px;padding-inline:16px;flex:1 1 100%}.dtab{height:36px;padding:0 11px;gap:5px;font-size:14px}.mtog{font-size:14px}}

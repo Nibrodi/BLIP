@@ -1882,6 +1882,26 @@ small.sfree{margin-left:6px;padding:2px 8px;border-radius:999px;background:rgba(
 .task.slim .tt b{font-size:17px}
 .task.slim .tgo{margin:0;grid-column:auto;justify-self:end}
 @media(max-width:520px){.task.slim{grid-template-columns:auto minmax(0,1fr) auto;padding:10px 10px 10px 14px;gap:10px}.task.slim .tt>span{display:none}.task.slim .tgo{padding:9px 14px}}
+
+/* ==== patch44: days and match in one row above the feed ==== */
+.ftools{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 0 4px}
+.dtabs{display:flex;gap:2px;min-width:0;overflow-x:auto;scrollbar-width:none}
+.dtabs::-webkit-scrollbar{display:none}
+.dtab{flex:none;display:inline-flex;align-items:center;gap:7px;height:38px;padding:0 14px;border:0;border-radius:999px;background:none;color:var(--mute);font:600 15px Manrope,sans-serif;cursor:pointer;transition:color .15s,background .15s}
+.dtab small{font-size:12px;font-weight:700;opacity:.75}
+.dtab:hover{color:var(--ink)}
+.dtab[aria-pressed=true]{background:#fff;color:var(--navy)}
+.dtab[aria-pressed=true] small{opacity:.6}
+.mtog{flex:none;display:inline-flex;align-items:center;gap:8px;height:38px;padding:0;border:0;background:none;color:var(--ink);font:600 15px Manrope,sans-serif;cursor:pointer}
+.mtog small{font-size:12px;font-weight:700;color:var(--mute)}
+.mtog .sw{position:relative;width:36px;height:22px;margin-left:4px;border-radius:999px;background:rgba(255,255,255,.14);transition:background .2s}
+.mtog .sw::after{content:"";position:absolute;left:3px;top:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .2s}
+.mtog[aria-checked=true] .sw{background:var(--lime)}
+.mtog[aria-checked=true] .sw::after{transform:translateX(14px);background:var(--navy)}
+.mtog[aria-checked=true] small{color:var(--lime)}
+.mtog:focus-visible,.dtab:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
+.ftools+.dayg{margin-top:12px}.ftools+.dayg .dayh{margin-top:16px}.ftools+.grid,.ftools+.dayg>.grid:first-child{padding-top:16px}
+@media(max-width:600px){.ftools{flex-wrap:wrap;gap:6px 12px;padding:14px 0 2px}.dtabs{margin-inline:-16px;padding-inline:16px;flex:1 1 100%}.dtab{height:36px;padding:0 11px;gap:5px;font-size:14px}.mtog{font-size:14px}}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
 <linearGradient id="gB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fb0ff"/><stop offset=".55" stop-color="#2a6bff"/><stop offset="1" stop-color="#0a3fc0"/></linearGradient>
@@ -2267,7 +2287,7 @@ function render(){
   document.querySelectorAll(".tab").forEach(b=>b.setAttribute("aria-pressed",b.dataset.tab===tab));
   $(".tabs").dataset.t=tab;document.body.classList.toggle("rt",tab==="radar");const prevTab=shownTab,moved=shownTab&&shownTab!==tab;shownTab=tab;
   const ae=document.activeElement,fid=ae&&ae.id&&$("#main").contains(ae)?ae.id:null,pos=fid&&ae.selectionStart;
-  const keepS=moved?[]:[".rright",".hscroll",".mrow",".rtabs"].map(q=>{const el=$("#main "+q);return el?[q,el.scrollTop,el.scrollLeft]:null;}).filter(Boolean);
+  const keepS=moved?[]:[".rright",".hscroll",".dtabs",".rtabs"].map(q=>{const el=$("#main "+q);return el?[q,el.scrollTop,el.scrollLeft]:null;}).filter(Boolean);
   if(moved&&tab==="found")deckIn=true;
   $("#main").innerHTML=tab==="radar"?renderRadar():tab==="magic"?renderMagic():renderFound();
   deckIn=false;
@@ -2648,21 +2668,18 @@ function cardHTML(j){
 function gridHTML(list){
   if(st.tags.has("closed")||st.tags.has("hidden"))return `<div class="grid">${list.map(cardHTML).join("")}</div>`;
   const g=[[],[],[],[]];list.forEach(j=>g[dayIdx(j)].push(j));
-  return g.map((l,i)=>l.length?`<section class="dayg"><h3 class="dayh">${dayName(i)} <span>${l.length}</span></h3><div class="grid">${l.map(cardHTML).join("")}</div></section>`:"").join("");
+  return g.map((l,i)=>l.length?`<section class="dayg">${st.day===""?`<h3 class="dayh">${dayName(i)} <span>${l.length}</span></h3>`:""}<div class="grid">${l.map(cardHTML).join("")}</div></section>`:"").join("");
 }
 function fopt(attr,on,label,n,kind){return `<button class="fopt ${kind}" ${attr} aria-pressed="${on}"><i aria-hidden="true"></i><span>${label}</span><small>${n}</small></button>`;}
 /* filters: on the page at the left on a wide screen, in a pop-up on a phone. Few groups, counts next to each option, applied filters also shown as chips above the feed */
 function filterPanel(){
   const all=myJobs(),open=all.filter(visible),af=activeFilters();
-  const dayN=[0,1,2].map(i=>open.filter(j=>dayIdx(j)===i).length);
   const counts=COUNTRIES.map(c=>[c[0],open.filter(j=>inSel(j,[c[0]])).length]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]);
   const cs=st.allC?counts:counts.slice(0,6);
   const hidN=all.filter(j=>isHidden(j)&&!isClosed(j)).length,arcN=all.filter(isArchived).length,tn=t=>open.filter(j=>j.t[t]).length;
   const moreKeys=["lead","ru","fin","reloc","hidden","closed"],moreOn=moreKeys.filter(k=>st.tags.has(k)).length;
-  const dchip=(v,l,n)=>`<button class="fdc" data-day="${v}" aria-pressed="${st.day===v}"><span>${l}</span><small>${n}</small></button>`;
   return `<div class="fp">
   <div class="fph"><b>Фильтры</b>${af.length?`<button class="lnk" id="freset">Сбросить</button>`:""}</div>
-  <div class="fg"><h4>Когда нашли</h4><div class="fdays" role="group" aria-label="Когда нашли">${dchip("","Все дни",open.length)}${[0,1,2].map(i=>dchip(String(i),dayName(i),dayN[i])).join("")}</div></div>
   ${counts.length?`<div class="fg"><h4>Страна</h4>${fopt('data-fc=""',!st.country,"Любая",open.length,"rd")}${cs.map(([c,k])=>fopt(`data-fc="${esc(c)}"`,st.country===c,esc(c),k,"rd")).join("")}${counts.length>6?`<button class="lnk fmore" data-allc>${st.allC?"Свернуть":"Ещё "+(counts.length-6)}</button>`:""}</div>`:""}
   <div class="fg"><h4>Формат</h4>${fopt('data-t="remote"',st.tags.has("remote"),"Только удалёнка",tn("remote"),"cb")}</div>
   <details class="fmx"${st.fmore||moreOn?" open":""}><summary><span>Грейд, язык и ещё</span>${moreOn?`<b>${moreOn}</b>`:""}<i aria-hidden="true"></i></summary>
@@ -2673,11 +2690,14 @@ function filterPanel(){
   </details>
   </div>`;
 }
-/* match with the resume: a short chip row above the feed */
-function matchRow(){
-  const open=myJobs().filter(visible),mN=m=>open.filter(j=>j.m===m).length;
-  const b=(v,l,n)=>`<button class="mch" data-m="${v}" aria-pressed="${st.m===v}">${v?meter(v):""}<span>${l}</span><small>${n}</small></button>`;
-  return `<div class="mrow" role="group" aria-label="Совпадение с резюме"><span class="mrl">Совпадение</span>${b("","Все",open.length)}${["Высокое","Среднее","Низкое"].map(m=>b(m,mlab(m),mN(m))).join("")}</div>`;
+/* above the feed: when it was found (days) and one switch for the resume match, in one row */
+function feedTools(){
+  const open=myJobs().filter(visible),on=!!st.m;
+  const byM=on?open.filter(j=>j.m===st.m):open,byD=st.day===""?open:open.filter(j=>String(dayIdx(j))===st.day);
+  const dn=i=>byM.filter(j=>dayIdx(j)===i).length,mn=byD.filter(j=>j.m==="Высокое").length;
+  const d=(v,l,n)=>`<button class="dtab" data-day="${v}" aria-pressed="${st.day===v}">${l}<small>${n}</small></button>`;
+  return `<div class="ftools"><div class="dtabs" role="group" aria-label="Когда нашли">${d("","Все",byM.length)}${[0,1,2].map(i=>d(String(i),dayName(i),dn(i))).join("")}</div>
+  <button class="mtog" role="switch" aria-checked="${on}" data-mt>${meter("Высокое")}<span>Только подходящие</span><small>${mn}</small><i class="sw" aria-hidden="true"></i></button></div>`;
 }
 function renderFound(){
   const all=myJobs(),open=all.filter(visible),hidN=all.filter(j=>isHidden(j)&&!isClosed(j)).length;
@@ -2691,7 +2711,7 @@ function renderFound(){
   if(st.layout==="swipe"&&all.length)return viewNav+`<div class="wrap fswipe">${deckHTML(swipeList())}</div>`;
   const freshN=open.filter(j=>dayIdx(j)===0).length,hiN=open.filter(j=>j.m==="Высокое").length,unN=open.filter(unseen).length,side=st.view!=="board";
   const mini=(cls,n,lab,ic)=>`<div class="fmi ${cls}" role="listitem"><b>${n}</b><span>${lab}</span><i aria-hidden="true">${ic}</i></div>`;
-  const pin=af.filter(([k])=>k!=="m");
+  const pin=af.filter(([k])=>k!=="m"&&k!=="d");
   return `${viewNav}<div class="wrap fhead">${radars(P()).length>1?radarTabs():""}<div class="fbento">
     <div class="fbig"><div class="fbt"><h2>Найдено</h2><p class="fsum">Вакансии за ${plural(LIFE_DAYS,"день","дня","дней")}</p>${syncErr&&acc==="personal"?`<p class="ferr">${esc(syncErr)}</p>`:""}</div>
     <div class="fbn"><b>${open.length}</b><span>${plural(open.length,"вакансия","вакансии","вакансий").replace(/^\d+ /,"")}<br>в ленте</span></div>${fRings()}${foundArt()}</div>
@@ -2701,7 +2721,7 @@ function renderFound(){
     <div class="frow"><div class="seg" role="group" aria-label="Раздел">${[["feed","Все",open.length],["fav","Избранное",favN],["board","Отклики",inproc]].map(([v,l,n])=>`<button data-v="${v}" aria-pressed="${st.view===v}">${l} <span class="n">${n}</span></button>`).join("")}</div><label class="search">${li("search",18)}<input id="q" type="search" placeholder="Компания, роль" value="${esc(st.q)}" autocomplete="off" aria-label="Фильтр найденного"></label>
       <button class="fbtn" data-sheet="filters">${li("sliders",18)}<span class="fbl">Фильтры</span>${pin.length?`<b>${pin.length}</b>`:""}</button></div>
     ${pin.length&&st.view!=="board"?`<div class="row hs">${pin.map(([k,l])=>`<button class="chip on" data-rm="${k}" aria-label="Убрать фильтр ${esc(l)}">${esc(l)} ×</button>`).join("")}</div>`:""}
-  </div></div><div class="wrap flay ${side?"":"noside"}"><main class="fmain">${side&&all.length&&!st.tags.has("closed")&&!st.tags.has("hidden")?matchRow():""}${body}</main>${side?`<aside class="fside" aria-label="Фильтры">${filterPanel()}</aside>`:""}</div>`;
+  </div></div><div class="wrap flay ${side?"":"noside"}"><main class="fmain">${side&&all.length&&!st.tags.has("closed")&&!st.tags.has("hidden")?feedTools():""}${body}</main>${side?`<aside class="fside" aria-label="Фильтры">${filterPanel()}</aside>`:""}</div>`;
 }
 
 /* Найдено: панель «Фильтр списка» */
@@ -3532,6 +3552,7 @@ document.addEventListener("click",async e=>{
   if(b=T("[data-day]")){const d=b.dataset.day;st.day=b.classList.contains("fst")&&st.day===d?"":d;render();return;}
   if(T("[data-un]")){st.unseen=!st.unseen;render();return;}
   if(T("[data-allc]")){st.allC=!st.allC;render();return;}
+  if(b=T("[data-mt]")){st.m=st.m?"":"Высокое";render();return;}
   if(b=T("[data-m]")){st.m=b.classList.contains("fst")&&st.m===b.dataset.m?"":b.dataset.m;render();return;}
   if(b=T("[data-v]")){st.view=b.dataset.v;if(st.layout==="swipe"&&st.view!=="feed")st.layout="grid";saveUI();render();return;}
   if(b=T("[data-t]")){const k=b.dataset.t;st.tags.has(k)?st.tags.delete(k):st.tags.add(k);render();return;}

@@ -48,21 +48,18 @@ function cardHTML(j){
 function gridHTML(list){
   if(st.tags.has("closed")||st.tags.has("hidden"))return `<div class="grid">${list.map(cardHTML).join("")}</div>`;
   const g=[[],[],[],[]];list.forEach(j=>g[dayIdx(j)].push(j));
-  return g.map((l,i)=>l.length?`<section class="dayg"><h3 class="dayh">${dayName(i)} <span>${l.length}</span></h3><div class="grid">${l.map(cardHTML).join("")}</div></section>`:"").join("");
+  return g.map((l,i)=>l.length?`<section class="dayg">${st.day===""?`<h3 class="dayh">${dayName(i)} <span>${l.length}</span></h3>`:""}<div class="grid">${l.map(cardHTML).join("")}</div></section>`:"").join("");
 }
 function fopt(attr,on,label,n,kind){return `<button class="fopt ${kind}" ${attr} aria-pressed="${on}"><i aria-hidden="true"></i><span>${label}</span><small>${n}</small></button>`;}
 /* filters: on the page at the left on a wide screen, in a pop-up on a phone. Few groups, counts next to each option, applied filters also shown as chips above the feed */
 function filterPanel(){
   const all=myJobs(),open=all.filter(visible),af=activeFilters();
-  const dayN=[0,1,2].map(i=>open.filter(j=>dayIdx(j)===i).length);
   const counts=COUNTRIES.map(c=>[c[0],open.filter(j=>inSel(j,[c[0]])).length]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]);
   const cs=st.allC?counts:counts.slice(0,6);
   const hidN=all.filter(j=>isHidden(j)&&!isClosed(j)).length,arcN=all.filter(isArchived).length,tn=t=>open.filter(j=>j.t[t]).length;
   const moreKeys=["lead","ru","fin","reloc","hidden","closed"],moreOn=moreKeys.filter(k=>st.tags.has(k)).length;
-  const dchip=(v,l,n)=>`<button class="fdc" data-day="${v}" aria-pressed="${st.day===v}"><span>${l}</span><small>${n}</small></button>`;
   return `<div class="fp">
   <div class="fph"><b>Фильтры</b>${af.length?`<button class="lnk" id="freset">Сбросить</button>`:""}</div>
-  <div class="fg"><h4>Когда нашли</h4><div class="fdays" role="group" aria-label="Когда нашли">${dchip("","Все дни",open.length)}${[0,1,2].map(i=>dchip(String(i),dayName(i),dayN[i])).join("")}</div></div>
   ${counts.length?`<div class="fg"><h4>Страна</h4>${fopt('data-fc=""',!st.country,"Любая",open.length,"rd")}${cs.map(([c,k])=>fopt(`data-fc="${esc(c)}"`,st.country===c,esc(c),k,"rd")).join("")}${counts.length>6?`<button class="lnk fmore" data-allc>${st.allC?"Свернуть":"Ещё "+(counts.length-6)}</button>`:""}</div>`:""}
   <div class="fg"><h4>Формат</h4>${fopt('data-t="remote"',st.tags.has("remote"),"Только удалёнка",tn("remote"),"cb")}</div>
   <details class="fmx"${st.fmore||moreOn?" open":""}><summary><span>Грейд, язык и ещё</span>${moreOn?`<b>${moreOn}</b>`:""}<i aria-hidden="true"></i></summary>
@@ -73,11 +70,14 @@ function filterPanel(){
   </details>
   </div>`;
 }
-/* match with the resume: a short chip row above the feed */
-function matchRow(){
-  const open=myJobs().filter(visible),mN=m=>open.filter(j=>j.m===m).length;
-  const b=(v,l,n)=>`<button class="mch" data-m="${v}" aria-pressed="${st.m===v}">${v?meter(v):""}<span>${l}</span><small>${n}</small></button>`;
-  return `<div class="mrow" role="group" aria-label="Совпадение с резюме"><span class="mrl">Совпадение</span>${b("","Все",open.length)}${["Высокое","Среднее","Низкое"].map(m=>b(m,mlab(m),mN(m))).join("")}</div>`;
+/* above the feed: when it was found (days) and one switch for the resume match, in one row */
+function feedTools(){
+  const open=myJobs().filter(visible),on=!!st.m;
+  const byM=on?open.filter(j=>j.m===st.m):open,byD=st.day===""?open:open.filter(j=>String(dayIdx(j))===st.day);
+  const dn=i=>byM.filter(j=>dayIdx(j)===i).length,mn=byD.filter(j=>j.m==="Высокое").length;
+  const d=(v,l,n)=>`<button class="dtab" data-day="${v}" aria-pressed="${st.day===v}">${l}<small>${n}</small></button>`;
+  return `<div class="ftools"><div class="dtabs" role="group" aria-label="Когда нашли">${d("","Все",byM.length)}${[0,1,2].map(i=>d(String(i),dayName(i),dn(i))).join("")}</div>
+  <button class="mtog" role="switch" aria-checked="${on}" data-mt>${meter("Высокое")}<span>Только подходящие</span><small>${mn}</small><i class="sw" aria-hidden="true"></i></button></div>`;
 }
 function renderFound(){
   const all=myJobs(),open=all.filter(visible),hidN=all.filter(j=>isHidden(j)&&!isClosed(j)).length;
@@ -91,7 +91,7 @@ function renderFound(){
   if(st.layout==="swipe"&&all.length)return viewNav+`<div class="wrap fswipe">${deckHTML(swipeList())}</div>`;
   const freshN=open.filter(j=>dayIdx(j)===0).length,hiN=open.filter(j=>j.m==="Высокое").length,unN=open.filter(unseen).length,side=st.view!=="board";
   const mini=(cls,n,lab,ic)=>`<div class="fmi ${cls}" role="listitem"><b>${n}</b><span>${lab}</span><i aria-hidden="true">${ic}</i></div>`;
-  const pin=af.filter(([k])=>k!=="m");
+  const pin=af.filter(([k])=>k!=="m"&&k!=="d");
   return `${viewNav}<div class="wrap fhead">${radars(P()).length>1?radarTabs():""}<div class="fbento">
     <div class="fbig"><div class="fbt"><h2>Найдено</h2><p class="fsum">Вакансии за ${plural(LIFE_DAYS,"день","дня","дней")}</p>${syncErr&&acc==="personal"?`<p class="ferr">${esc(syncErr)}</p>`:""}</div>
     <div class="fbn"><b>${open.length}</b><span>${plural(open.length,"вакансия","вакансии","вакансий").replace(/^\d+ /,"")}<br>в ленте</span></div>${fRings()}${foundArt()}</div>
@@ -101,6 +101,6 @@ function renderFound(){
     <div class="frow"><div class="seg" role="group" aria-label="Раздел">${[["feed","Все",open.length],["fav","Избранное",favN],["board","Отклики",inproc]].map(([v,l,n])=>`<button data-v="${v}" aria-pressed="${st.view===v}">${l} <span class="n">${n}</span></button>`).join("")}</div><label class="search">${li("search",18)}<input id="q" type="search" placeholder="Компания, роль" value="${esc(st.q)}" autocomplete="off" aria-label="Фильтр найденного"></label>
       <button class="fbtn" data-sheet="filters">${li("sliders",18)}<span class="fbl">Фильтры</span>${pin.length?`<b>${pin.length}</b>`:""}</button></div>
     ${pin.length&&st.view!=="board"?`<div class="row hs">${pin.map(([k,l])=>`<button class="chip on" data-rm="${k}" aria-label="Убрать фильтр ${esc(l)}">${esc(l)} ×</button>`).join("")}</div>`:""}
-  </div></div><div class="wrap flay ${side?"":"noside"}"><main class="fmain">${side&&all.length&&!st.tags.has("closed")&&!st.tags.has("hidden")?matchRow():""}${body}</main>${side?`<aside class="fside" aria-label="Фильтры">${filterPanel()}</aside>`:""}</div>`;
+  </div></div><div class="wrap flay ${side?"":"noside"}"><main class="fmain">${side&&all.length&&!st.tags.has("closed")&&!st.tags.has("hidden")?feedTools():""}${body}</main>${side?`<aside class="fside" aria-label="Фильтры">${filterPanel()}</aside>`:""}</div>`;
 }
 
