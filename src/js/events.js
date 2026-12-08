@@ -77,7 +77,7 @@ document.addEventListener("click",async e=>{
   if(T("[data-un]")){st.unseen=!st.unseen;render();return;}
   if(T("[data-allc]")){st.allC=!st.allC;render();return;}
   if(b=T("[data-m]")){st.m=b.classList.contains("fst")&&st.m===b.dataset.m?"":b.dataset.m;render();return;}
-  if(b=T("[data-v]")){st.view=b.classList.contains("fst")&&st.view===b.dataset.v?"feed":b.dataset.v;saveUI();render();return;}
+  if(b=T("[data-v]")){st.view=b.dataset.v;if(st.layout==="swipe"&&st.view!=="feed")st.layout="grid";saveUI();render();return;}
   if(b=T("[data-t]")){const k=b.dataset.t;st.tags.has(k)?st.tags.delete(k):st.tags.add(k);render();return;}
   if(b=T("[data-fc]")){st.country=b.dataset.fc;render();return;}
   if(b=T("[data-sort]")){st.sort=b.dataset.sort;saveUI();render();return;}

@@ -1542,6 +1542,55 @@ body.rt .rright .nudge:hover,body.rt .rright .tile:hover{filter:brightness(1.08)
   .fmain .swipe .db.info{grid-column:3;grid-row:2;justify-self:start}
   .fmain .swipe .swhint{grid-column:2;grid-row:2}
 }
+
+/* ==== patch34: Found header is an info banner, not toggles ==== */
+.fhero .fsum{margin:6px 0 0;font-size:15px;font-weight:600;color:rgba(255,255,255,.78);position:relative;z-index:1;max-width:560px}
+.fhs.info{display:flex;flex-wrap:wrap;gap:12px 0;margin-top:22px;max-width:none}
+.fsi{display:grid;gap:4px;padding:2px 28px;border-left:1px solid rgba(255,255,255,.22);color:#fff}
+.fsi:first-child{padding-left:0;border-left:0}
+.fsi b{font:700 28px/1 Unbounded,sans-serif;letter-spacing:-.025em}
+.fsi span{font-size:13px;font-weight:600;color:rgba(255,255,255,.78)}
+.fsi.hot b{color:var(--lime)}
+.fsi.unc b{color:#FFB8D6}
+.fhead.compact .fhero .fsum{display:none}
+@media(max-width:600px){
+  .fhs.info{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 0;margin-top:18px;max-width:calc(100% - 112px)}
+  .fsi{padding:0 0 0 14px}.fsi span{white-space:nowrap}
+  .fsi:nth-child(odd){padding-left:0;border-left:0}
+  .fsi b{font-size:24px}
+  .fhero .fsum{font-size:14px;padding-right:96px}
+}
+
+/* ==== patch35: Found: view switch on top; gallery = banner + simple tabs + cards left, filters right; swipe = only the deck ==== */
+.fview{display:flex;justify-content:center;padding-top:14px;view-transition-name:fview}
+.fview .lay{padding:4px;gap:4px;border-radius:999px;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px var(--line)}
+.fview .lay button{width:auto;height:44px;display:inline-flex;align-items:center;gap:8px;padding:0 22px;color:rgba(255,255,255,.8);font:600 15px Manrope,sans-serif}
+.fview .lay button[aria-pressed=true]{color:var(--navy)}
+.fview+.fhead{margin-top:0}
+.bar .frow{grid-template-columns:auto minmax(0,1fr) auto}
+.fswipe{padding-top:8px}
+.fswipe .swipe{max-width:480px}
+.fswipe .deck{height:clamp(330px,calc(100svh - 400px),580px)}
+@media(max-width:999px){
+  .bar .frow{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"search fbtn" "seg seg"}
+}
+@media(max-width:600px){
+  .fview .lay{display:flex;width:100%}
+  .fview .lay button{flex:1;justify-content:center;padding:0 12px}
+}
+@media(min-width:1000px){
+  .flay{grid-template-columns:minmax(0,1fr) 250px;gap:36px}
+  .fside{margin-left:0;margin-right:-10px;top:160px}
+  .fswipe .swipe{display:grid;grid-template-columns:minmax(0,1fr) 500px minmax(0,1fr);column-gap:36px;row-gap:16px;max-width:none;padding-block:16px 110px;align-items:center}
+  .fswipe .swipe .deck{grid-column:2;grid-row:1;height:clamp(360px,calc(100svh - 330px),620px);min-height:0}
+  .fswipe .swipe .dbtns{display:contents}
+  .fswipe .swipe .db.no{grid-column:1;grid-row:1;justify-self:end;width:80px;height:80px}
+  .fswipe .swipe .db.yes{grid-column:3;grid-row:1;justify-self:start;width:80px;height:80px}
+  .fswipe .swipe .db.undo{grid-column:1;grid-row:2;justify-self:end}
+  .fswipe .swipe .db.info{grid-column:3;grid-row:2;justify-self:start}
+  .fswipe .swipe .swhint{grid-column:2;grid-row:2}
+  .fswipe .dinfo h3{font-size:var(--fs-d3)}
+}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
 <linearGradient id="gB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fb0ff"/><stop offset=".55" stop-color="#2a6bff"/><stop offset="1" stop-color="#0a3fc0"/></linearGradient>
@@ -2235,6 +2284,7 @@ function filtered(){
   list.sort((x,y)=>st.sort==="new"?(y.add||"").localeCompare(x.add||"")||(rank[x.m]??3)-(rank[y.m]??3):(rank[x.m]??3)-(rank[y.m]??3)||(y.add||"").localeCompare(x.add||""));
   return list;
 }
+function swipeList(){const keep={m:st.m,country:st.country,day:st.day,unseen:st.unseen,q:st.q,view:st.view,tags:st.tags};Object.assign(st,{m:"",country:"",day:"",unseen:false,q:"",view:"feed",tags:new Set()});try{return filtered();}finally{Object.assign(st,keep);}}
 function activeFilters(){const a=[];if(st.day!=="")a.push(["d",dayName(+st.day)]);if(st.unseen)a.push(["un","Не открытые"]);if(st.m)a.push(["m",MLL[st.m]||st.m]);for(const [t,l] of TAGS)if(st.tags.has(t))a.push(["t:"+t,l]);if(st.country)a.push(["c",st.country]);if(st.tags.has("closed"))a.push(["t:closed","Архив"]);if(st.tags.has("hidden"))a.push(["t:hidden","Скрытые"]);return a;}
 function cardHTML(j){
   const s=effStatus(j),isNew=(j.add===today()||(P().justFound||[]).includes(j.key))&&!isClosed(j);
@@ -2275,18 +2325,19 @@ function renderFound(){
   else if(st.view==="board")body=`<div class="board">${BOARD.map(([k,label])=>{const items=all.filter(j=>k==="fav"?isFav(j)&&effStatus(j)==="Новая":effStatus(j)===k);return `<section class="col"><h3>${esc(label)} <span class="muted">${items.length}</span></h3>${items.map(j=>`<button class="mini" data-open="${j.key}"><div class="cov">${cover(j)}</div><div><div class="role">${esc(j.role)}</div><div class="co">${esc(j.c)}</div></div></button>`).join("")||`<div class="none">${k==="fav"?"Жми сердечко на карточке, чтобы отложить":"Пока пусто"}</div>`}</section>`;}).join("")}</div>`;
   else{const list=filtered(),lay=st.view==="fav"&&st.layout==="swipe"?"grid":st.layout==="list"?"grid":st.layout;const tail=hidN&&!st.tags.has("hidden")?`<div class="tail"><button class="lnk" data-t="hidden">Скрытые (${hidN})</button></div>`:"";body=lay==="swipe"&&!st.tags.has("hidden")?deckHTML(list)+tail:list.length?gridHTML(list)+tail:(()=>{const bare=!af.length&&!st.q,e=st.view==="fav"&&bare?["heart","В избранном пусто","Жми сердечко на карточке, чтобы отложить",""]:bare?["radar","Свежих вакансий нет",`Найденные живут ${LIFE_DAYS} дня, потом уходят в архив. Новые принесёт следующий поиск радара.`,`<button class="btn ghost" data-t="closed">Открыть архив</button>`]:["lens","Ничего не нашлось","Сними пару фильтров или поменяй запрос",af.length?`<button class="btn ghost" id="freset">Сбросить фильтры</button>`:""];return `<div class="empty">${ico(e[0],72)}<strong>${e[1]}</strong>${e[2]}${e[3]?`<div style="margin-top:18px">${e[3]}</div>`:""}</div>`;})()+tail;}
   const label=acc==="personal"?(source==="live"?`Синхронизировано в ${syncAt?hhmm(syncAt):""}`:"Снимок таблицы"):"Тестовый аккаунт · демо из общей базы";
-  const compact=st.layout==="swipe"&&st.view==="feed"&&!st.tags.has("hidden")&&innerWidth<1000;
-  const freshN=open.filter(j=>dayIdx(j)===0).length,hiN=open.filter(j=>j.m==="Высокое").length,unN=open.filter(unseen).length,side=st.view!=="board"&&st.layout!=="swipe";
-  return `<div class="wrap fhead ${compact?"compact":""}">${radars(P()).length>1?radarTabs():""}<div class="fhero">
+  const viewNav=`<div class="wrap fview"><div class="lay" role="group" aria-label="Вид ленты">${[["grid","Галерея","apps"],["swipe","Свайпы","swipe"]].map(([k,l,ic])=>`<button data-lay="${k}" aria-pressed="${st.layout===k}">${li(ic,18)}<span>${l}</span></button>`).join("")}</div></div>`;
+  if(st.layout==="swipe"&&all.length)return viewNav+`<div class="wrap fswipe">${deckHTML(swipeList())}</div>`;
+  const freshN=open.filter(j=>dayIdx(j)===0).length,hiN=open.filter(j=>j.m==="Высокое").length,unN=open.filter(unseen).length,side=st.view!=="board";
+  return `${viewNav}<div class="wrap fhead">${radars(P()).length>1?radarTabs():""}<div class="fhero">
     <div class="fhtop"><h2>Найдено <span>${open.length}</span></h2>${syncErr&&acc==="personal"?`<div class="sync"><span>${esc(syncErr)}</span></div>`:""}</div>
-    <div class="fhs"><button class="fst ${freshN?"hot":""}" data-day="0" aria-pressed="${st.day==="0"}"><b>${freshN?"+"+freshN:0}</b><span>сегодня</span></button><button class="fst" data-m="Высокое" aria-pressed="${st.m==="Высокое"}"><b>${hiN}</b><span>подходят</span></button><button class="fst ${unN?"unc":""}" data-un aria-pressed="${st.unseen}"><b>${unN}</b><span>не открыты</span></button><button class="fst" data-v="fav" aria-pressed="${st.view==="fav"}"><b>${favN}</b><span>в избранном</span></button></div>
+    <p class="fsum">Вакансии за последние ${LIFE_DAYS} дня, потом они уходят в архив.</p>
+    <div class="fhs info" role="list"><div class="fsi ${freshN?"hot":""}" role="listitem"><b>${freshN?"+"+freshN:0}</b><span>сегодня</span></div><div class="fsi" role="listitem"><b>${hiN}</b><span>подходят</span></div><div class="fsi ${unN?"unc":""}" role="listitem"><b>${unN}</b><span>не открыты</span></div><div class="fsi" role="listitem"><b>${favN}</b><span>в избранном</span></div></div>
     ${foundArt()}</div></div>
-  <div class="bar ${st.view!=="board"&&st.layout==="swipe"?"noside":""}"><div class="wrap">
+  <div class="bar"><div class="wrap">
     <div class="frow"><div class="seg" role="group" aria-label="Раздел">${[["feed","Все",open.length],["fav","Избранное",favN],["board","Отклики",inproc]].map(([v,l,n])=>`<button data-v="${v}" aria-pressed="${st.view===v}">${l} <span class="n">${n}</span></button>`).join("")}</div><label class="search">${li("search",18)}<input id="q" type="search" placeholder="Компания, роль" value="${esc(st.q)}" autocomplete="off" aria-label="Фильтр найденного"></label>
-      <div class="lay" role="group" aria-label="Вид ленты">${[["grid","Галерея","apps"],["swipe","Свайпы","swipe"]].map(([k,l,ic])=>`<button data-lay="${k}" aria-pressed="${st.layout===k}" aria-label="${l}" title="${l}">${li(ic,18)}</button>`).join("")}</div>
       <button class="fbtn" data-sheet="filters">${li("sliders",18)}<span class="fbl">Фильтры</span>${af.length?`<b>${af.length}</b>`:""}</button></div>
     ${af.length&&st.view!=="board"?`<div class="row hs">${af.map(([k,l])=>`<button class="chip on" data-rm="${k}" aria-label="Убрать фильтр ${esc(l)}">${esc(l)} ×</button>`).join("")}</div>`:""}
-  </div></div><div class="wrap flay ${side?"":"noside"}">${side?`<aside class="fside" aria-label="Фильтры">${filterPanel()}</aside>`:""}<main class="fmain">${body}</main></div>`;
+  </div></div><div class="wrap flay ${side?"":"noside"}"><main class="fmain">${body}</main>${side?`<aside class="fside" aria-label="Фильтры">${filterPanel()}</aside>`:""}</div>`;
 }
 
 /* Найдено: панель «Фильтр списка» */
@@ -3091,7 +3142,7 @@ document.addEventListener("click",async e=>{
   if(T("[data-un]")){st.unseen=!st.unseen;render();return;}
   if(T("[data-allc]")){st.allC=!st.allC;render();return;}
   if(b=T("[data-m]")){st.m=b.classList.contains("fst")&&st.m===b.dataset.m?"":b.dataset.m;render();return;}
-  if(b=T("[data-v]")){st.view=b.classList.contains("fst")&&st.view===b.dataset.v?"feed":b.dataset.v;saveUI();render();return;}
+  if(b=T("[data-v]")){st.view=b.dataset.v;if(st.layout==="swipe"&&st.view!=="feed")st.layout="grid";saveUI();render();return;}
   if(b=T("[data-t]")){const k=b.dataset.t;st.tags.has(k)?st.tags.delete(k):st.tags.add(k);render();return;}
   if(b=T("[data-fc]")){st.country=b.dataset.fc;render();return;}
   if(b=T("[data-sort]")){st.sort=b.dataset.sort;saveUI();render();return;}

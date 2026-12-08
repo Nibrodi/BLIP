@@ -313,3 +313,52 @@ body.rt .rright .nudge:hover,body.rt .rright .tile:hover{filter:brightness(1.08)
   .fmain .swipe .db.info{grid-column:3;grid-row:2;justify-self:start}
   .fmain .swipe .swhint{grid-column:2;grid-row:2}
 }
+
+/* ==== patch34: Found header is an info banner, not toggles ==== */
+.fhero .fsum{margin:6px 0 0;font-size:15px;font-weight:600;color:rgba(255,255,255,.78);position:relative;z-index:1;max-width:560px}
+.fhs.info{display:flex;flex-wrap:wrap;gap:12px 0;margin-top:22px;max-width:none}
+.fsi{display:grid;gap:4px;padding:2px 28px;border-left:1px solid rgba(255,255,255,.22);color:#fff}
+.fsi:first-child{padding-left:0;border-left:0}
+.fsi b{font:700 28px/1 Unbounded,sans-serif;letter-spacing:-.025em}
+.fsi span{font-size:13px;font-weight:600;color:rgba(255,255,255,.78)}
+.fsi.hot b{color:var(--lime)}
+.fsi.unc b{color:#FFB8D6}
+.fhead.compact .fhero .fsum{display:none}
+@media(max-width:600px){
+  .fhs.info{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 0;margin-top:18px;max-width:calc(100% - 112px)}
+  .fsi{padding:0 0 0 14px}.fsi span{white-space:nowrap}
+  .fsi:nth-child(odd){padding-left:0;border-left:0}
+  .fsi b{font-size:24px}
+  .fhero .fsum{font-size:14px;padding-right:96px}
+}
+
+/* ==== patch35: Found: view switch on top; gallery = banner + simple tabs + cards left, filters right; swipe = only the deck ==== */
+.fview{display:flex;justify-content:center;padding-top:14px;view-transition-name:fview}
+.fview .lay{padding:4px;gap:4px;border-radius:999px;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 1px var(--line)}
+.fview .lay button{width:auto;height:44px;display:inline-flex;align-items:center;gap:8px;padding:0 22px;color:rgba(255,255,255,.8);font:600 15px Manrope,sans-serif}
+.fview .lay button[aria-pressed=true]{color:var(--navy)}
+.fview+.fhead{margin-top:0}
+.bar .frow{grid-template-columns:auto minmax(0,1fr) auto}
+.fswipe{padding-top:8px}
+.fswipe .swipe{max-width:480px}
+.fswipe .deck{height:clamp(330px,calc(100svh - 400px),580px)}
+@media(max-width:999px){
+  .bar .frow{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"search fbtn" "seg seg"}
+}
+@media(max-width:600px){
+  .fview .lay{display:flex;width:100%}
+  .fview .lay button{flex:1;justify-content:center;padding:0 12px}
+}
+@media(min-width:1000px){
+  .flay{grid-template-columns:minmax(0,1fr) 250px;gap:36px}
+  .fside{margin-left:0;margin-right:-10px;top:160px}
+  .fswipe .swipe{display:grid;grid-template-columns:minmax(0,1fr) 500px minmax(0,1fr);column-gap:36px;row-gap:16px;max-width:none;padding-block:16px 110px;align-items:center}
+  .fswipe .swipe .deck{grid-column:2;grid-row:1;height:clamp(360px,calc(100svh - 330px),620px);min-height:0}
+  .fswipe .swipe .dbtns{display:contents}
+  .fswipe .swipe .db.no{grid-column:1;grid-row:1;justify-self:end;width:80px;height:80px}
+  .fswipe .swipe .db.yes{grid-column:3;grid-row:1;justify-self:start;width:80px;height:80px}
+  .fswipe .swipe .db.undo{grid-column:1;grid-row:2;justify-self:end}
+  .fswipe .swipe .db.info{grid-column:3;grid-row:2;justify-self:start}
+  .fswipe .swipe .swhint{grid-column:2;grid-row:2}
+  .fswipe .dinfo h3{font-size:var(--fs-d3)}
+}
