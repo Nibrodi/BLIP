@@ -107,6 +107,6 @@ function renderFound(){
     <div class="frow"><div class="seg" role="group" aria-label="Раздел">${[["feed","Все",open.length],["fav","Избранное",favN],["board","Отклики",inproc]].map(([v,l,n])=>`<button data-v="${v}" aria-pressed="${st.view===v}">${l} <span class="n">${n}</span></button>`).join("")}</div><label class="search">${li("search",18)}<input id="q" type="search" placeholder="Компания, роль" value="${esc(st.q)}" autocomplete="off" aria-label="Фильтр найденного"></label>
       <button class="fbtn" data-sheet="filters">${li("sliders",18)}<span class="fbl">Фильтры</span>${pin.length?`<b>${pin.length}</b>`:""}</button></div>
     ${pin.length&&st.view!=="board"?`<div class="row hs">${pin.map(([k,l])=>`<button class="chip on" data-rm="${k}" aria-label="Убрать фильтр ${esc(l)}">${esc(l)} ×</button>`).join("")}</div>`:""}
-  </div></div><div class="wrap flay ${side?"":"noside"}"><main class="fmain">${body}</main>${side?`<aside class="fside" aria-label="Фильтры">${filterPanel()}</aside>`:""}</div>`;
+  </div></div><div class="wrap flay ${side?"":"noside"}"><div class="fmain">${body}</div>${side?`<aside class="fside" aria-label="Фильтры">${filterPanel()}</aside>`:""}</div>`;
 }
 

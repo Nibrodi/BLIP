@@ -813,6 +813,9 @@ article.unseen .card{box-shadow:inset 0 0 0 1.5px rgba(255,111,174,.75),0 0 0 4p
   .fmain{min-width:0}
   .bar .fbtn{display:none}}
 .fhead .rtabs{margin-bottom:12px}
+
+/* speed: cards below the screen are not laid out or painted until you scroll to them; the margin keeps the hover lift and glow visible */
+.grid>article{content-visibility:auto;contain-intrinsic-size:auto 300px;overflow-clip-margin:14px}
 /* Карточка вакансии (шторка): факты, статусы, письмо, «Вакансия мертва», похожие */
 .dot.live{background:#00b37a}
 .sheet.job{padding:0 0 calc(30px + env(safe-area-inset-bottom,0px))}
@@ -925,6 +928,12 @@ details.more .deadbox{background:var(--card2)}.fhero .dot.live{background:#1E9E4
 .fbs .cl span{background:rgba(255,255,255,.08)}
 .fbe{display:grid;gap:6px;text-align:center;padding:26px 18px}
 .fbe b{font:700 16px Unbounded,sans-serif}
+
+/* paste the resume as text when there is no file (phone, LinkedIn) */
+.cvpaste{margin-top:10px}
+.cvpaste summary{cursor:pointer;list-style:none;font-weight:700;font-size:14px;color:var(--lime);padding:6px 0}
+.cvpaste summary::-webkit-details-marker{display:none}
+.cvpaste textarea{margin-top:6px;min-height:120px;resize:vertical}
 /* Профиль: уровень, ачивки, магазин, аккаунты, друзья, история поисков, автопоиск */
 .accs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
 .acc{border:2px solid var(--line);background:var(--card);border-radius:18px;padding:14px;text-align:left;cursor:pointer;display:grid;gap:8px}
@@ -2086,7 +2095,7 @@ const hhmm=t=>new Date(t).toLocaleTimeString("ru-RU",{hour:"2-digit",minute:"2-d
 const plural=(n,a,b,c)=>{const m=n%10,h=n%100;return n+" "+(m===1&&h!==11?a:m>=2&&m<=4&&(h<12||h>14)?b:c);};
 const APP_URL="https://claude.ai/artifact/E7TMjC6WCR4WxFQ3zq4vo8";
 
-const SHEET={ref:{object:"node",id:"bd943436-11bd"},container:{kind:"project",id:"9318ce4b-3fc8-4514-a5cf-8816518a7b4f"},engine:"workbook",payload:{kind:"readCells",sheet:"Вакансии",range:"A1:O800"}};
+const SHEET={ref:{object:"node",id:"bd943436-11bd"},container:{kind:"project",id:"9318ce4b-3fc8-4514-a5cf-8816518a7b4f"},engine:"workbook",payload:{kind:"readCells",sheet:"Вакансии",range:"A1:O3000"}};
 let sheetRev=null;
 const SHEET_URL="https://claude.ai/artifact/KAXD2zPtBP75fDY3zMAvaS";
 const TRIGGER="trig_01PuMSysDZVLHx8dAjis82r6";
@@ -2095,7 +2104,7 @@ const RUN_CAP=6; /* manual runs per day: protects the search task from spam clic
 function runGate(){
   const p=P(),n=p.runDay===today()?(p.runN||0):0;
   if(n>=RUN_CAP)return `Сегодня радар включали ${RUN_CAP} раз. Дальше он ищет сам по расписанию`;
-  if(lastRun&&Date.now()-lastRun<COOLDOWN&&!p.boosts)return "Радар ещё ищет. Следующий поиск после "+hhmm(lastRun+COOLDOWN);
+  if(p.runAt&&Date.now()-p.runAt<COOLDOWN&&!p.boosts)return "Радар ещё ищет. Следующий поиск после "+hhmm(p.runAt+COOLDOWN); /* own pause for each radar */
   return "";
 }
 const STATUSES=["Новая","Откликнулась","Собеседование","Оффер","Отказ","Не подходит"];
@@ -2244,7 +2253,10 @@ function myJobs(){const b=baseJobs(),p=P();return p.radars&&p.radars.length>1?b.
    The active radar's settings live in p.roles/countries/formats/focus as before, so search and the task keep working; p.radars keeps each radar's copy.
    A vacancy belongs to the radar whose roles match its title best. */
 function initials(name){if(/скрыта|NDA|рекрутер/i.test(name))return "NDA";const w=name.replace(/\(.*?\)/g,"").replace(/[«»".]/g," ").trim().split(/[\s\-]+/).filter(Boolean);if(!w.length)return "?";return (w.length>1&&w[0].length<=6?w[0][0]+w[1][0]:w[0].slice(0,2)).toUpperCase();}
-function cover(j){
+/* a cover is the same picture every time for a vacancy: draw it once, reuse the string */
+const COVERS=new Map();
+function cover(j){const ck=j.c+"\u0001"+j.role;let v=COVERS.get(ck);if(!v){v=coverRaw(j);COVERS.set(ck,v);}return v;}
+function coverRaw(j){
   let s=0;for(const ch of j.c+j.role)s=(s*31+ch.charCodeAt(0))%2147483647;s=s||7;
   const rnd=()=>(s=s*16807%2147483647)/2147483647;
   const [bg,a,b,ink]=PAL[Math.floor(rnd()*PAL.length)];const kind=Math.floor(rnd()*5);let g="";
@@ -2590,7 +2602,14 @@ function useRadar(id){const p=P();syncRadar(p);const R=radars(p),cur=R.find(x=>x
 function radarCv(r,p=P()){return r.id===p.ar?p.resume:r.resume;}
 const RSTOP=new Set(["senior","lead","head","junior","middle","principal","staff","chief","of","the","and","sr","jr","in","for","with","старший","ведущий","главный","младший","и"]),RSOFT=new Set(["product","ux","ui","digital"]);
 function rtoks(roles){const t=new Set();(roles||[]).forEach(r=>String(r).toLowerCase().split(/[^a-zа-яё0-9+#]+/).forEach(w=>{if(w.length>1&&!RSTOP.has(w))t.add(w);}));return t;}
-function radarOf(j,p=P()){const R=radars(p);if(R.length<2)return R[0].id;const title=(j.role||"").toLowerCase();let best=R[0].id,bs=0;R.forEach(r=>{let sc=0;rtoks(r.id===p.ar?p.roles:r.roles).forEach(w=>{if(title.includes(w))sc+=RSOFT.has(w)?.4:1;});if(sc>bs){bs=sc;best=r.id;}});return best;}
+/* which radar a vacancy belongs to: remembered until any radar's roles change (the feed asks this for every card many times per screen) */
+let roMemo={sig:null,tk:null,m:new Map()};
+function radarOf(j,p=P()){const R=radars(p);if(R.length<2)return R[0].id;
+  const sig=R.map(r=>r.id+":"+((r.id===p.ar?p.roles:r.roles)||[]).join("\u0001")).join("\u0002");
+  if(roMemo.sig!==sig)roMemo={sig,tk:R.map(r=>[r.id,rtoks(r.id===p.ar?p.roles:r.roles)]),m:new Map()};
+  const hit=roMemo.m.get(j.key);if(hit)return hit;
+  const title=(j.role||"").toLowerCase();let best=R[0].id,bs=0;roMemo.tk.forEach(([id,tk])=>{let sc=0;tk.forEach(w=>{if(title.includes(w))sc+=RSOFT.has(w)?.4:1;});if(sc>bs){bs=sc;best=id;}});
+  roMemo.m.set(j.key,best);return best;}
 function radarName(r,p=P()){const x=((r.id===p.ar?p.roles:r.roles)||[])[0]||"";return x.replace(/^(senior|lead|head of|junior|middle|principal|staff)\s+/i,"").slice(0,26)||"Радар";}
 function radarTabs(){const p=P(),R=radars(p);return `<div class="rtabs" role="group" aria-label="Радары">${R.map(r=>`<button class="rtab${r.id===p.ar&&R.length>1?" hasx":""}${R.length>1&&radarSearching(r,p)?" srch":""}" data-radar="${r.id}" aria-pressed="${r.id===p.ar}"><i aria-hidden="true"></i>${esc(radarName(r,p))}<small>${baseJobs().filter(j=>visible(j)&&radarOf(j,p)===r.id).length}</small></button>${r.id===p.ar&&R.length>1?`<button class="rtx" data-sheet="rmradar" aria-label="Удалить радар «${esc(radarName(r,p))}»" title="Удалить радар">${li("x",14)}</button>`:""}`).join("")}${R.length<RADAR_MAX?`<button class="rtab add" data-sheet="newradar">${li("plus",15)}Ещё радар<small><i class="coin"></i>${RADAR_PRICE}</small></button>`:""}</div>`;}
 const ROLE_PICKS=["Product Manager","UX Researcher","Product Analyst","Project Manager","Design Lead","Frontend Developer","Marketing Manager","Data Analyst"];
@@ -2772,10 +2791,13 @@ const RUN_MSG={approval_required:"Нужно разрешение на запу�
 function scheduleRefresh(at){runTimers.forEach(clearTimeout);runTimers=[];for(const d of [3,5,7,9,12,15,18,22,27,35]){const ms=at+d*60000-Date.now();if(ms>0)runTimers.push(setTimeout(()=>loadLive(false),ms));}const end=at+COOLDOWN-Date.now();if(end>0)runTimers.push(setTimeout(render,end+500));const se=at+SEARCH_MS-Date.now();if(se>0)runTimers.push(setTimeout(render,se+800));}
 function radarBrief(p){const R=radars(p);if(R.length<2||R[0].id===p.ar)return "";const r=R.find(x=>x.id===p.ar)||{};
   return ` Это отдельный радар «${radarName(r,p)}» для другого профиля, не для Екатерины`+(p.level?`, уровень ${p.level}`:"")+((p.formats||[]).length?`, формат: ${p.formats.join(", ")}`:"")+". «Совпадение» и «Почему подходит» оценивай по должности, уровню и резюме этого радара, а не по её опыту; правило «Middle и ниже пропускай» к нему не применяй."+(p.resume&&p.resume.text?" Резюме этого радара, начало: «"+p.resume.text.replace(/\s+/g," ").slice(0,600)+"».":" Резюме у этого радара нет.");}
+/* what she liked: favourites and vacancies she applied to, newest first. The search looks for more like these */
+function likedText(){const m=marks(),own=new Set(myJobs().map(j=>j.key));return Object.entries(m).filter(([k,v])=>(v.fav||APPLIED.includes(v.status))&&own.has(k)).sort((a,b)=>(b[1].t||0)-(a[1].t||0)).map(([k])=>jobs.find(x=>x.key===k)).filter(Boolean).slice(0,6).map(j=>j.role+" ("+j.c+")").join("; ");}
+function mainBrief(p){const R=radars(p);if(R.length>1&&R[0].id!==p.ar)return "";const f=p.formats||[],kw=p.feedback&&p.feedback.keywords||[];return (f.length?" Формат из приложения: "+f.join(", ")+".":"")+(kw.length?" Ключевые слова из разбора резюме: "+kw.slice(0,8).join(", ")+".":"");}
 async function fireTrigger(focus){
   if(!mcp)return "Живой поиск в сети работает, когда приложение открыто в claude.ai.";
   const p=P();
-  const text="Ручной запуск радара из приложения «Блип». Лимит — до 8 новых строк за этот запуск."+(learnedText()?" Что пользователь скрыл в приложении (учти, похожее не добавляй): "+learnedText()+".":"")+((p.roles||[]).length?" Должности из приложения: "+p.roles.join(", ")+". Ищи именно их, даже если это не дизайнерские роли.":"")+((p.countries||[]).length?" Страны, выбранные в приложении: "+p.countries.join(", ")+". Начни с них"+(p.countries.includes("Удалёнка отовсюду")?" и удалённых вакансий из любой страны":"")+". Если там меньше 3 свежих открытых вакансий, ищи по всему миру: другие страны и удалёнка; такие строки в «Почему подходит и риски» начинай со слов «Вне выбранных стран: ».":" Страны не выбраны: ищи по всему миру.")+radarBrief(p)+(focus?" Запрос пользователя: «"+focus+"». Ищи именно по нему, даже если это другая профессия; правила проверки ссылок те же.":" Сделай всё по инструкции выше.");
+  const text="Ручной запуск радара из приложения «Блип». Лимит — до 8 новых строк за этот запуск."+(learnedText()?" Что пользователь скрыл в приложении (учти, похожее не добавляй): "+learnedText()+".":"")+((p.roles||[]).length?" Должности из приложения: "+p.roles.join(", ")+". Ищи именно их, даже если это не дизайнерские роли.":"")+((p.countries||[]).length?" Страны, выбранные в приложении: "+p.countries.join(", ")+". Начни с них"+(p.countries.includes("Удалёнка отовсюду")?" и удалённых вакансий из любой страны":"")+". Если там меньше 3 свежих открытых вакансий, ищи по всему миру: другие страны и удалёнка; такие строки в «Почему подходит и риски» начинай со слов «Вне выбранных стран: ».":" Страны не выбраны: ищи по всему миру.")+radarBrief(p)+mainBrief(p)+(likedText()?" Что пользователю понравилось (в избранном или откликнулся), ищи похожее: "+likedText()+".":"")+(focus?" Запрос пользователя: «"+focus+"». Ищи именно по нему, даже если это другая профессия; правила проверки ссылок те же.":" Сделай всё по инструкции выше.");
   try{await mcp.callTool("Claude Code Remote","fire_trigger",{trigger_id:TRIGGER,text},{cache:false});lastRun=Date.now();lastRunR=p.ar||null;p.runAt=lastRun;{const d=today();if(p.runDay!==d){p.runDay=d;p.runN=0;}p.runN=(p.runN||0)+1;saveProf();}if(db)db.collection("system").doc("manual_run").set({at:lastRun,focus,r:lastRunR}).catch(()=>{});scheduleRefresh(lastRun);return "";}
   catch(e){const c=e&&e.code||"upstream_error";return ["not_granted","capability_disabled","capability_removed"].includes(c)?"Запуск здесь недоступен, открой приложение в claude.ai.":RUN_MSG[c]||RUN_MSG.upstream_error;}
 }
@@ -2923,7 +2945,7 @@ function renderFound(){
     <div class="frow"><div class="seg" role="group" aria-label="Раздел">${[["feed","Все",open.length],["fav","Избранное",favN],["board","Отклики",inproc]].map(([v,l,n])=>`<button data-v="${v}" aria-pressed="${st.view===v}">${l} <span class="n">${n}</span></button>`).join("")}</div><label class="search">${li("search",18)}<input id="q" type="search" placeholder="Компания, роль" value="${esc(st.q)}" autocomplete="off" aria-label="Фильтр найденного"></label>
       <button class="fbtn" data-sheet="filters">${li("sliders",18)}<span class="fbl">Фильтры</span>${pin.length?`<b>${pin.length}</b>`:""}</button></div>
     ${pin.length&&st.view!=="board"?`<div class="row hs">${pin.map(([k,l])=>`<button class="chip on" data-rm="${k}" aria-label="Убрать фильтр ${esc(l)}">${esc(l)} ×</button>`).join("")}</div>`:""}
-  </div></div><div class="wrap flay ${side?"":"noside"}"><main class="fmain">${body}</main>${side?`<aside class="fside" aria-label="Фильтры">${filterPanel()}</aside>`:""}</div>`;
+  </div></div><div class="wrap flay ${side?"":"noside"}"><div class="fmain">${body}</div>${side?`<aside class="fside" aria-label="Фильтры">${filterPanel()}</aside>`:""}</div>`;
 }
 
 /* Найдено: панель «Фильтр списка» */
@@ -2981,7 +3003,7 @@ function deckHTML(list){
   <div class="swhint"><span class="swk"><kbd>←</kbd>не моё</span><span class="swc"><b>${deck.length}</b>в колоде</span><span class="swk">хочу<kbd>→</kbd></span></div></div>`;
 }
 function commitSwipe(dir){
-  const c=$(".dcard.top");if(!c)return;const key=c.dataset.key;try{navigator.vibrate&&navigator.vibrate(10);}catch(e){}
+  const c=$(".dcard.top:not(.gone)");if(!c)return;c.classList.add("gone");const key=c.dataset.key;try{navigator.vibrate&&navigator.vibrate(10);}catch(e){}
   c.style.transition="transform .28s ease, opacity .28s";c.style.transform=`translateX(${dir==="right"?140:-140}%) rotate(${dir==="right"?18:-18}deg)`;c.style.opacity="0";
   setTimeout(()=>{if(dir==="right"){lastSwipe={key,prev:{...(marks()[key]||{})}};saveMark(key,{fav:true});toast("В избранном");}else hideJob(key,"");},230);
 }
@@ -3067,6 +3089,7 @@ async function makeLetter(key,btn){
 function resumeForm(){
   const p=P();
   return `<label class="drop" id="drop"><input type="file" id="cv" accept=".pdf,.docx,.txt,.md,.rtf,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain"><b>${p.resume?"Заменить резюме":"Загрузить резюме"}</b><span class="small muted">PDF, Word или текстовый файл</span>${p.resume?`<div class="ok small" style="margin-top:6px">${esc(p.resume.name)}, ${plural(p.resume.text.length,"символ","символа","символов")}</div>`:""}</label>
+  <details class="cvpaste"><summary>Нет файла? Вставь текст резюме</summary><textarea class="f" id="cvtext" rows="6" maxlength="20000" placeholder="Скопируй текст резюме из LinkedIn, hh.ru или документа"></textarea></details>
   <label class="l" for="pf">Ссылка на портфолио</label><input class="f" id="pf" type="url" inputmode="url" placeholder="https://behance.net/…" value="${esc(p.portfolio)}">
   <label class="drop" style="margin-top:10px;padding:14px"><input type="file" id="pffile" accept=".pdf,application/pdf"><b style="font-size:15px">${p.portfolioText?"Портфолио PDF загружено, заменить":"Или PDF портфолио"}</b></label>
   <div class="msg" id="cvmsg"></div>`;
@@ -3131,7 +3154,7 @@ async function onFile(input,kind){
     if(kind==="cv"){p.resume={name:file.name,text:text.slice(0,20000)};p.feedback=null;}
     else p.portfolioText=text.slice(0,8000);
     saveProf();checkAch();
-    if(sheet)renderSheet();if(!p.onboarded)renderOnb();
+    if(sheet)renderSheet();if(!p.onboarded||onbRadar)renderOnb();
     const m2=$("#cvmsg");if(m2)m2.textContent=kind==="cv"?"Резюме прочитано":"Портфолио прочитано";
   }catch(e){const m2=$("#cvmsg");if(m2)m2.textContent=(e&&e.message)||"Не получилось прочитать файл";}
   render();
@@ -3669,7 +3692,7 @@ function grabOnb(){
 }
 function grabResume(){
   const p=P(),t=$("#cvtext"),f=$("#pf");
-  if(t){const v=t.value.trim();if(v&&(!p.resume||v!==p.resume.text.slice(0,6000))){p.resume={name:p.resume&&p.resume.text.startsWith(v.slice(0,200))?p.resume.name:"Текст из поля",text:v.slice(0,20000)};p.feedback=null;}}
+  if(t){const v=t.value.trim();if(v.length>=80&&(!p.resume||v!==p.resume.text.slice(0,6000))){p.resume={name:p.resume&&p.resume.text.startsWith(v.slice(0,200))?p.resume.name:"Текст из поля",text:v.slice(0,20000)};p.feedback=null;}}
   if(f){const v=f.value.trim();if(v!==p.portfolio){p.portfolio=/^https:\/\//.test(v)?v:v?"https://"+v.replace(/^\w+:\/\//,""):"";}}
 }
 
@@ -3770,7 +3793,7 @@ document.addEventListener("click",async e=>{
   if(b=T("[data-peek]")){peek=peek===b.dataset.peek?"":b.dataset.peek;render();return;}
   if(T("[data-peekx]")){peek="";render();return;}
   if(b=T("[data-fm2]")){const p=P(),f=b.dataset.fm2;p.formats=(p.formats||[]).includes(f)?p.formats.filter(x=>x!==f):[...(p.formats||[]),f];saveProf();if(sheet)renderSheet();render();return;}
-  if(b=T("#qweb")){const g=runGate();if(g){toast(g);return;}const p=P();if(lastRun&&Date.now()-lastRun<COOLDOWN){p.boosts--;saveProf();}b.disabled=true;const m=await fireTrigger(qText);busy=m||`Радар ищет «${qText}». Результаты появятся в «Найдено» через 10–20 минут.`;render();return;}
+  if(b=T("#qweb")){const g=runGate();if(g){toast(g);return;}const p=P();if(p.runAt&&Date.now()-p.runAt<COOLDOWN&&p.boosts){p.boosts--;saveProf();}b.disabled=true;const m=await fireTrigger(qText);busy=m||`Радар ищет «${qText}». Результаты появятся в «Найдено» через 10–20 минут.`;render();return;}
   if(b=T("[data-c]")){const p=P(),c=b.dataset.c;p.countries=p.countries||[];p.countries=p.countries.includes(c)?p.countries.filter(x=>x!==c):[...p.countries,c];b.setAttribute("aria-pressed",p.countries.includes(c));saveProf();if(sheet==="countries")renderSheet();render();return;}
   if(b=T("[data-preset]")){const p=P(),k=b.dataset.preset;p.countries=k==="all"?COUNTRIES.map(c=>c[0]):k==="none"?[]:[...new Set([...(p.countries||[]),...RELOC,"Удалёнка отовсюду"])];saveProf();if(sheet)renderSheet();else renderOnb();render();return;}
   if(T("#cdone")){closeSheet();render();return;}
@@ -3784,7 +3807,7 @@ document.addEventListener("click",async e=>{
   if(T("#onbgo")&&onbRadar){onbRadar=false;onbStep=0;saveProf();renderOnb();tab="radar";saveUI();render();scan("");return;}
   if(T("#onbgo")){const p=P();p.onboarded=true;if(inviteFrom&&!p.invitedBy&&inviteFrom!==hash(acc+(p.name||"x")).slice(1,7)){p.invitedBy=inviteFrom;p.spent=(p.spent||0)-50;}saveProf();renderOnb();tab="radar";saveUI();render();scan("");return;}
   if(T("#reonb")){P().onboarded=false;onbStep=0;saveProf();closeSheet();renderOnb();return;}
-  if(T("#wipe")){profs.test=structuredClone(DEF.test);marksBy.test={};try{localStorage.removeItem("jr-marks-test");}catch(x){}if(db)for(const k in marksBy.test)db.collection("marks_test").doc(k).delete().catch(()=>{});saveProf("test");closeSheet();onbStep=0;render();renderOnb();return;}
+  if(T("#wipe")){const oldKeys=Object.keys(marksBy.test);profs.test=structuredClone(DEF.test);marksBy.test={};try{localStorage.removeItem("jr-marks-test");}catch(x){}if(db)for(const k of oldKeys)db.collection("marks_test").doc(k).delete().catch(()=>{});saveProf("test");closeSheet();onbStep=0;render();renderOnb();return;}
   if(T("#fbgo")){if(sheet==="resume"&&rtab!=="fb"){grabResume();saveProf();rtab="fb";renderSheet();}runFeedback(false);return;}
   if(T("#deep")){runFeedback(true);return;}
   if(b=T("#mkletter")){makeLetter(b.dataset.key,b);return;}
@@ -3847,19 +3870,20 @@ document.addEventListener("keydown",e=>{
   if((e.key==="Enter"||e.key===" ")&&e.target.matches("[data-peek]")){e.preventDefault();peek=e.target.dataset.peek;render();return;}
   if((e.key==="Enter"||e.key===" ")&&e.target.matches("[data-open]:not(button)")){e.preventDefault();openKey=e.target.dataset.open;openSheet("job");}
 });
-let noteTimer;
+let noteTimer,qTimer;
 document.addEventListener("input",e=>{
   if(e.target.id==="tqin"){mg.tqText=e.target.value;if(e.target.value.trim()){mg.tq=-1;document.querySelectorAll("[data-tq]").forEach(x=>x.setAttribute("aria-pressed","false"));}return;}
   if(e.target.id==="bq")mg.q=e.target.value;
   if(e.target.id==="rqq"){const b=$("#scan"),v=e.target.value.trim();if(b&&!b.disabled)b.textContent=v?"Искать «"+v.slice(0,22)+"»":"Включить радар";}
-  if(e.target.id==="q"){st.q=e.target.value;render();}
+  if(e.target.id==="q"){st.q=e.target.value;clearTimeout(qTimer);qTimer=setTimeout(render,140);} /* typing: redraw the feed once the fingers pause */
   if(e.target.id==="note"){clearTimeout(noteTimer);const k=openKey,v=e.target.value;const el=$("#saved");if(el)el.textContent="…";noteTimer=setTimeout(()=>{if((marks()[k]||{}).note!==v)saveMark(k,{note:v});},700);}
 });
 document.addEventListener("change",e=>{
   if(e.target.dataset&&e.target.dataset.slot!=null&&schedDraft){schedDraft[+e.target.dataset.slot]=+e.target.value;}
   if(e.target.id==="cv")onFile(e.target,"cv");
   if(e.target.id==="pffile")onFile(e.target,"pf");
-  if(e.target.id==="pf"||e.target.id==="cvtext"){grabResume();saveProf();}
+  if(e.target.id==="cvtext"){const v=e.target.value.trim();if(v&&v.length<80){toast("Слишком коротко: вставь резюме целиком");return;}if(v){grabResume();saveProf();}return;} /* only a toast here: change fires on blur, anything that moves the layout would eat the click on «Дальше» */
+  if(e.target.id==="pf"){grabResume();saveProf();}
 });
 document.addEventListener("dragover",e=>{const d=e.target.closest&&e.target.closest(".drop");if(d){e.preventDefault();d.classList.add("over");}});
 document.addEventListener("dragleave",e=>{const d=e.target.closest&&e.target.closest(".drop");if(d)d.classList.remove("over");});

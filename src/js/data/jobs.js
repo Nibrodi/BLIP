@@ -48,7 +48,10 @@ function myJobs(){const b=baseJobs(),p=P();return p.radars&&p.radars.length>1?b.
    The active radar's settings live in p.roles/countries/formats/focus as before, so search and the task keep working; p.radars keeps each radar's copy.
    A vacancy belongs to the radar whose roles match its title best. */
 function initials(name){if(/скрыта|NDA|рекрутер/i.test(name))return "NDA";const w=name.replace(/\(.*?\)/g,"").replace(/[«»".]/g," ").trim().split(/[\s\-]+/).filter(Boolean);if(!w.length)return "?";return (w.length>1&&w[0].length<=6?w[0][0]+w[1][0]:w[0].slice(0,2)).toUpperCase();}
-function cover(j){
+/* a cover is the same picture every time for a vacancy: draw it once, reuse the string */
+const COVERS=new Map();
+function cover(j){const ck=j.c+"\u0001"+j.role;let v=COVERS.get(ck);if(!v){v=coverRaw(j);COVERS.set(ck,v);}return v;}
+function coverRaw(j){
   let s=0;for(const ch of j.c+j.role)s=(s*31+ch.charCodeAt(0))%2147483647;s=s||7;
   const rnd=()=>(s=s*16807%2147483647)/2147483647;
   const [bg,a,b,ink]=PAL[Math.floor(rnd()*PAL.length)];const kind=Math.floor(rnd()*5);let g="";

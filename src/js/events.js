@@ -36,7 +36,7 @@ document.addEventListener("click",async e=>{
   if(b=T("[data-peek]")){peek=peek===b.dataset.peek?"":b.dataset.peek;render();return;}
   if(T("[data-peekx]")){peek="";render();return;}
   if(b=T("[data-fm2]")){const p=P(),f=b.dataset.fm2;p.formats=(p.formats||[]).includes(f)?p.formats.filter(x=>x!==f):[...(p.formats||[]),f];saveProf();if(sheet)renderSheet();render();return;}
-  if(b=T("#qweb")){const g=runGate();if(g){toast(g);return;}const p=P();if(lastRun&&Date.now()-lastRun<COOLDOWN){p.boosts--;saveProf();}b.disabled=true;const m=await fireTrigger(qText);busy=m||`Радар ищет «${qText}». Результаты появятся в «Найдено» через 10–20 минут.`;render();return;}
+  if(b=T("#qweb")){const g=runGate();if(g){toast(g);return;}const p=P();if(p.runAt&&Date.now()-p.runAt<COOLDOWN&&p.boosts){p.boosts--;saveProf();}b.disabled=true;const m=await fireTrigger(qText);busy=m||`Радар ищет «${qText}». Результаты появятся в «Найдено» через 10–20 минут.`;render();return;}
   if(b=T("[data-c]")){const p=P(),c=b.dataset.c;p.countries=p.countries||[];p.countries=p.countries.includes(c)?p.countries.filter(x=>x!==c):[...p.countries,c];b.setAttribute("aria-pressed",p.countries.includes(c));saveProf();if(sheet==="countries")renderSheet();render();return;}
   if(b=T("[data-preset]")){const p=P(),k=b.dataset.preset;p.countries=k==="all"?COUNTRIES.map(c=>c[0]):k==="none"?[]:[...new Set([...(p.countries||[]),...RELOC,"Удалёнка отовсюду"])];saveProf();if(sheet)renderSheet();else renderOnb();render();return;}
   if(T("#cdone")){closeSheet();render();return;}
@@ -50,7 +50,7 @@ document.addEventListener("click",async e=>{
   if(T("#onbgo")&&onbRadar){onbRadar=false;onbStep=0;saveProf();renderOnb();tab="radar";saveUI();render();scan("");return;}
   if(T("#onbgo")){const p=P();p.onboarded=true;if(inviteFrom&&!p.invitedBy&&inviteFrom!==hash(acc+(p.name||"x")).slice(1,7)){p.invitedBy=inviteFrom;p.spent=(p.spent||0)-50;}saveProf();renderOnb();tab="radar";saveUI();render();scan("");return;}
   if(T("#reonb")){P().onboarded=false;onbStep=0;saveProf();closeSheet();renderOnb();return;}
-  if(T("#wipe")){profs.test=structuredClone(DEF.test);marksBy.test={};try{localStorage.removeItem("jr-marks-test");}catch(x){}if(db)for(const k in marksBy.test)db.collection("marks_test").doc(k).delete().catch(()=>{});saveProf("test");closeSheet();onbStep=0;render();renderOnb();return;}
+  if(T("#wipe")){const oldKeys=Object.keys(marksBy.test);profs.test=structuredClone(DEF.test);marksBy.test={};try{localStorage.removeItem("jr-marks-test");}catch(x){}if(db)for(const k of oldKeys)db.collection("marks_test").doc(k).delete().catch(()=>{});saveProf("test");closeSheet();onbStep=0;render();renderOnb();return;}
   if(T("#fbgo")){if(sheet==="resume"&&rtab!=="fb"){grabResume();saveProf();rtab="fb";renderSheet();}runFeedback(false);return;}
   if(T("#deep")){runFeedback(true);return;}
   if(b=T("#mkletter")){makeLetter(b.dataset.key,b);return;}
@@ -113,19 +113,20 @@ document.addEventListener("keydown",e=>{
   if((e.key==="Enter"||e.key===" ")&&e.target.matches("[data-peek]")){e.preventDefault();peek=e.target.dataset.peek;render();return;}
   if((e.key==="Enter"||e.key===" ")&&e.target.matches("[data-open]:not(button)")){e.preventDefault();openKey=e.target.dataset.open;openSheet("job");}
 });
-let noteTimer;
+let noteTimer,qTimer;
 document.addEventListener("input",e=>{
   if(e.target.id==="tqin"){mg.tqText=e.target.value;if(e.target.value.trim()){mg.tq=-1;document.querySelectorAll("[data-tq]").forEach(x=>x.setAttribute("aria-pressed","false"));}return;}
   if(e.target.id==="bq")mg.q=e.target.value;
   if(e.target.id==="rqq"){const b=$("#scan"),v=e.target.value.trim();if(b&&!b.disabled)b.textContent=v?"Искать «"+v.slice(0,22)+"»":"Включить радар";}
-  if(e.target.id==="q"){st.q=e.target.value;render();}
+  if(e.target.id==="q"){st.q=e.target.value;clearTimeout(qTimer);qTimer=setTimeout(render,140);} /* typing: redraw the feed once the fingers pause */
   if(e.target.id==="note"){clearTimeout(noteTimer);const k=openKey,v=e.target.value;const el=$("#saved");if(el)el.textContent="…";noteTimer=setTimeout(()=>{if((marks()[k]||{}).note!==v)saveMark(k,{note:v});},700);}
 });
 document.addEventListener("change",e=>{
   if(e.target.dataset&&e.target.dataset.slot!=null&&schedDraft){schedDraft[+e.target.dataset.slot]=+e.target.value;}
   if(e.target.id==="cv")onFile(e.target,"cv");
   if(e.target.id==="pffile")onFile(e.target,"pf");
-  if(e.target.id==="pf"||e.target.id==="cvtext"){grabResume();saveProf();}
+  if(e.target.id==="cvtext"){const v=e.target.value.trim();if(v&&v.length<80){toast("Слишком коротко: вставь резюме целиком");return;}if(v){grabResume();saveProf();}return;} /* only a toast here: change fires on blur, anything that moves the layout would eat the click on «Дальше» */
+  if(e.target.id==="pf"){grabResume();saveProf();}
 });
 document.addEventListener("dragover",e=>{const d=e.target.closest&&e.target.closest(".drop");if(d){e.preventDefault();d.classList.add("over");}});
 document.addEventListener("dragleave",e=>{const d=e.target.closest&&e.target.closest(".drop");if(d)d.classList.remove("over");});
