@@ -42,7 +42,7 @@ const dayName=i=>["Сегодня","Вчера","Позавчера"][i]||"Ра�
 const unseen=j=>!mark(j).seen&&visible(j)&&effStatus(j)==="Новая"&&dayIdx(j)>=1;
 function unseenText(j){const left=LIFE_DAYS*864e5-(Date.now()-foundTime(j));return left>0&&left<864e5?"Уйдёт через "+Math.max(1,Math.round(left/36e5))+"\u00a0ч":"Не открыта";}
 function inSel(j,sel){return j.countries.some(c=>sel.includes(c))||(j.any&&sel.includes("Удалёнка отовсюду"))||(j.eu&&sel.some(c=>EU.has(c)));}
-function baseJobs(){return acc==="personal"?jobs:jobs.filter(j=>P().found.includes(j.key));}
+function baseJobs(){const p=P(),b=acc==="personal"?jobs:jobs.filter(j=>p.found.includes(j.key));if(!(p.dropped||[]).length)return b;const dr=new Set(p.dropped);return b.filter(j=>!dr.has(j.key));}
 function myJobs(){const b=baseJobs(),p=P();return p.radars&&p.radars.length>1?b.filter(j=>radarOf(j,p)===p.ar):b;}
 /* several radars (Катерина: a designer radar and a product-manager radar side by side, not in one pile; extra radars for coins).
    The active radar's settings live in p.roles/countries/formats/focus as before, so search and the task keep working; p.radars keeps each radar's copy.
