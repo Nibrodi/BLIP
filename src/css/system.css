@@ -777,3 +777,40 @@ small.sfree{margin-left:6px;padding:2px 8px;border-radius:999px;background:rgba(
 .runbox .lnk{justify-self:start;display:inline-flex;align-items:center;gap:6px;padding:0;font-weight:700}
 .rseek .tab[data-tab=radar] .bd{animation:hst 1.1s ease-in-out infinite}
 @media(prefers-reduced-motion:reduce){.radar.seeking::before,.radar.seeking::after{display:none}.rspin{animation-duration:2.4s}.rprog i{animation:none;transform:scaleX(var(--p,.5))}.rseek .tab[data-tab=radar] .bd{animation:none}}
+
+/* ==== patch52: own run per radar, resume tile, bigger ball, tarot x feed, share picture ==== */
+.rtab.srch>i{background:var(--lime);animation:hst 1.1s ease-in-out infinite}
+.rqc.rqres{grid-column:1/-1;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;align-items:center;align-content:center}
+.rqc.rqres>small,.rqc.rqres>b{grid-column:1}
+.rqc.rqres>b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rqc.rqres.need{box-shadow:inset 0 0 0 1.5px rgba(201,240,75,.4)}
+.rqgo{grid-column:2;grid-row:1/3;display:inline-flex;align-items:center;gap:8px;background:var(--lime);color:var(--navy);border-radius:999px;padding:8px 10px 8px 14px;font-size:14px;font-weight:800;white-space:nowrap}
+.rqgo .trw{padding:3px 8px 3px 4px;font:800 12px Manrope,sans-serif;gap:4px;font-style:normal}
+.rqgo .trw .coin{width:14px;height:14px}
+.b8{width:236px;height:236px}
+.b8 .b8w{width:140px;height:140px}
+.b8 .b8w b{font-size:60px}
+.b8w em{width:110px;min-height:76px;font-size:14px}
+.b8w em::before{width:112px;height:96px}
+.b8sh{width:160px;height:16px}
+.b8d{width:94px;height:94px}
+.b8fx{top:126px}
+@media(max-width:600px){.b8{width:210px;height:210px}.b8 .b8w{width:126px;height:126px}.b8 .b8w b{font-size:54px}.b8fx{top:113px}}
+.tjob{width:100%;display:grid;gap:4px;text-align:left;border:0;cursor:pointer;color:#fff;font:inherit;padding:14px 18px;border-radius:var(--r-in,20px);background:linear-gradient(135deg,rgba(100,70,240,.32),rgba(185,166,255,.12));box-shadow:inset 0 0 0 1.5px rgba(185,166,255,.45);transition:transform .15s,box-shadow .15s}
+.tjob:hover{transform:translateY(-1px);box-shadow:inset 0 0 0 1.5px #B9A6FF}
+.tjl{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:#B9A6FF}
+.tjob b{font:700 17px/1.25 Unbounded,sans-serif;letter-spacing:-.02em}
+.tjm{font-size:14px;color:var(--mute)}
+.tjgo{display:inline-flex;align-items:center;gap:6px;margin-top:4px;font-size:14px;font-weight:800;color:var(--lime)}
+.tjw.late{animation:tcap .45s ease both}
+.mcard.tarot .row .btn.ghost{gap:8px}
+@media(min-width:1000px){
+  .mgrid>.mcard.tarot{grid-template-rows:auto auto auto auto auto auto 1fr}
+  .mgrid>.mcard.tarot>.tjw{grid-column:1;grid-row:6}
+  .mgrid>.mcard.tarot>.row{grid-column:1;grid-row:7}
+  .mgrid>.mcard.tarot>.tside{grid-row:1/8}
+}
+.tshint{text-align:center;margin:4px 0 0}
+.sheet.tshare .tsimg{display:block;width:min(100%,360px);margin:16px auto 4px;border-radius:20px;box-shadow:0 20px 40px -20px rgba(0,0,0,.8)}
+.tsbar{flex-wrap:wrap;gap:10px}
+.tsbar .btn{gap:8px;text-decoration:none}
