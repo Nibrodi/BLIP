@@ -1,0 +1,148 @@
+/* Адаптив (08.12): телефон в Telegram главный (высота экрана, вырезы, клавиатура, палец), веб с табами в шапке, пасхалки. Идёт самым последним */
+/* ==== adaptive (2026-12-08): phone first, Telegram viewport and safe areas, keyboard, thumb zone; web gets tabs in the header ==== */
+/* --vh real visible height (minus keyboard), --vhs stable height, --sat/--sab safe areas incl. Telegram fullscreen, --tabh room the bottom bar takes */
+:root{--vh:100dvh;--vhs:100svh;--sat:max(env(safe-area-inset-top,0px),var(--tg-top,0px));--sab:max(env(safe-area-inset-bottom,0px),var(--tg-bottom,0px));--hdr:68px;--tabh:calc(90px + var(--sab))}
+@media(max-width:600px){:root{--hdr:56px}}
+
+/* ---------- touch basics ---------- */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{-webkit-tap-highlight-color:transparent;padding-bottom:calc(var(--tabh) + 18px);overscroll-behavior-y:none}
+button,a,[role=button],[data-open],label{touch-action:manipulation}
+.tab,.btn,.chip,.seg button,.tile,.rqc,.fav,.coins,.me,.logo,.dcard,.mch,.b8,.tcard{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+/* iOS zooms into fields under 16px: keep them at 16 on touch screens */
+@media(pointer:coarse){input:not([type=checkbox]):not([type=radio]),textarea,select{font-size:16px!important}}
+/* press feedback instead of a sticky hover on touch */
+@media(hover:none){
+  .btn:active:not(:disabled),.tile:active,.rqc:active,.chip:active,.nudge:active,.card:active,.mch:active,.coins:active,.me:active{transform:scale(.97);transition:transform .08s}
+  .tab:active{transform:scale(.95)}
+}
+/* bigger hit areas for small targets without moving anything */
+.lnk,.mcook{position:relative}
+.lnk::after,.mcook::after{content:"";position:absolute;inset:-8px -6px}
+@media(pointer:coarse){.blip::after{content:"";position:absolute;inset:-7px;border-radius:50%}}
+/* popups scroll inside, the page underneath stays put */
+#layer .sheet{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.rright,.fside,.hscroll,.rtabs{overscroll-behavior-x:contain}
+
+/* ---------- header and safe areas ---------- */
+.topbar{padding-top:var(--sat)}
+.topin{height:var(--hdr)}
+.wrap{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+/* ---------- bottom tab bar (phone, tablet, Telegram desktop window) ---------- */
+.tabs{bottom:calc(12px + var(--sab));transition:transform .28s cubic-bezier(.2,.9,.25,1),opacity .2s}
+/* keyboard open: the bar steps aside, fields get the room */
+body.kb .tabs,body.kb .fcook,body.kb .uni{transform:translate(-50%,calc(100% + 40px));opacity:0;pointer-events:none}
+body.kb .fcook,body.kb .uni{transform:translateY(160px)}
+body.kb{padding-bottom:24px}
+@media(max-width:600px){
+  .tabs{width:calc(100% - 24px);padding:5px}
+  .tab{height:48px}
+}
+@media(max-width:360px){
+  .tab{font-size:13px;gap:5px}
+  .tab b{font-size:0;width:8px;height:8px;padding:0;margin-left:2px;background:var(--lime)}
+  .tab b.hot{background:var(--pink)}
+  .tab[aria-pressed=true] b{background:var(--navy)}
+}
+
+/* ---------- toast: one line, never squeezed into half the screen ---------- */
+.toast{width:max-content;max-width:calc(100vw - 32px);bottom:calc(var(--tabh) + 10px);display:flex;align-items:center;gap:10px;line-height:1.3;text-align:left}
+.toast .coin{flex:none}
+body.kb .toast{bottom:auto;top:calc(var(--sat) + 12px)}
+/* phone: the toast drops from under the header, so it never hides the main button */
+@media(max-width:600px){.toast{bottom:auto;top:calc(var(--sat) + var(--hdr) + 6px)}.toast.pop{animation-name:toastdn}}
+@keyframes toastdn{from{transform:translate(-50%,-14px);opacity:0}}
+
+/* ---------- floating bits sit above the bar ---------- */
+@media(max-width:600px){.fcook{bottom:calc(var(--tabh) + 8px)}.uni{bottom:calc(var(--tabh) - 14px)}.rbar{bottom:calc(var(--tabh) + 2px)}}
+
+/* ---------- phone: Радар fits the first screen, the main button above the thumb bar ---------- */
+@media(max-width:899px){
+  .rgrid{padding-top:10px}
+  .rtabs{margin-bottom:-2px}
+  .hero .cta{margin-top:30px}
+  .hero .radar{width:min(calc(100% - 44px),max(180px,calc(var(--vhs) - var(--sat) - var(--hdr) - var(--tabh) - 244px)));margin-top:12px}
+  .hlast{min-height:20px}
+}
+@media(min-width:601px) and (max-width:899px){.hero .radar{max-width:440px}}
+.htop>span:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:360px){.htop{font-size:13px}}
+/* «1 поиск в день»: the chip drops under the title instead of squeezing it */
+.dch{flex-wrap:wrap;row-gap:8px}
+.dch b{white-space:nowrap}
+/* horizontal strips run edge to edge and snap */
+@media(max-width:899px){
+  .rtabs{scroll-snap-type:x proximity;scroll-padding-inline:16px;-webkit-mask:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}
+  .rtabs>*{scroll-snap-align:start;flex:none}
+  .hscroll{grid-auto-columns:minmax(220px,72%)}
+}
+@media(min-width:601px) and (max-width:899px){.hscroll{grid-auto-columns:minmax(220px,42%)}}
+
+/* ---------- phone: Найдено ---------- */
+@media(max-width:600px){
+  /* heart moves to the bottom corner of the cover: badges get the whole top line, the thumb reaches it */
+  .grid .cov .fav,.hscroll .cov .fav{top:auto;bottom:8px;right:8px;width:40px;height:40px}
+  .grid .cov .badge,.hscroll .cov .badge{right:8px;left:8px;top:8px}
+  .grid .cov .salt,.hscroll .cov .salt{max-width:calc(100% - 64px)}
+  .cov .badge .pill{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .fminis .ft small,.fminis em{line-height:1.2}
+}
+/* swipe deck: card, buttons and hint fit between the header and the bar */
+@media(max-width:899px){
+  .fswipe .deck{height:clamp(220px,calc(var(--vhs) - var(--sat) - var(--hdr) - var(--tabh) - 204px),580px);min-height:0;margin-top:22px}
+  .fswipe .dbtns{margin:14px 0 4px}
+}
+
+/* ---------- phone: popups respect the notch, the bar and the keyboard ---------- */
+@media(max-width:600px){
+  #layer .sheet{width:calc(100% - 16px);max-height:calc(var(--vh) - var(--sat) - 24px);padding-left:18px;padding-right:18px}
+  #layer .sheet .sx{width:44px;height:44px}
+}
+body.kb #layer .sheet{max-height:calc(var(--vh) - var(--sat) - 16px);top:calc(var(--sat) + 8px);bottom:auto;margin-top:0}
+/* a grab hint on touch: the top edge can be pulled down */
+@media(pointer:coarse) and (max-width:600px){#layer .sheet::before{content:"";position:sticky;display:block;top:-14px;width:40px;height:4px;margin:-12px auto 10px;border-radius:4px;background:rgba(255,255,255,.18);z-index:2}}
+
+/* ---------- phone sideways: short screen ---------- */
+@media(orientation:landscape) and (max-height:500px){
+  :root{--hdr:52px;--tabh:calc(70px + var(--sab))}
+  .tabs{width:min(420px,calc(100% - 24px));padding:4px}
+  .tab{height:40px}
+  .hero .radar{width:min(calc(100% - 44px),max(170px,calc(var(--vhs) - 190px)))}
+  .hero .cta{margin-top:22px}
+}
+
+/* ---------- web: tabs live in the header, nothing floats over the content ---------- */
+@media(min-width:1024px) and (min-height:600px) and (pointer:fine){
+  :root{--tabh:0px}
+  body{padding-bottom:48px}
+  .tabs{position:fixed;top:calc(var(--sat) + (var(--hdr) - 52px)/2);bottom:auto;left:50%;transform:translateX(-50%);width:468px;padding:5px;background:var(--card);border:0;box-shadow:inset 0 0 0 1px var(--line);backdrop-filter:none;z-index:9}
+  .tab{height:42px;font-size:15px;gap:7px}
+  .toast{bottom:28px}
+  .fcook{bottom:32px}
+  .uni{bottom:0}
+  .rbar{bottom:24px}
+  body.rt .rright{padding-bottom:40px}
+  body.rt .rleft{padding-bottom:24px}
+}
+@media(min-width:1024px) and (min-height:680px) and (pointer:fine){
+  body.rt .rgrid{--off:392px}
+  body.rt .rgrid.has-task{--off:508px}
+}
+/* wide screens: a bit more air, cards don't stretch forever */
+@media(min-width:1440px){.wrap{max-width:1280px}}
+
+/* ---------- easter eggs ---------- */
+.ping{position:fixed;z-index:60;width:24px;height:24px;margin:-12px 0 0 -12px;border-radius:50%;pointer-events:none;box-shadow:0 0 0 2px var(--lime),0 0 24px 2px rgba(201,240,75,.5);animation:ping 1.3s cubic-bezier(.2,.7,.3,1) forwards}
+@keyframes ping{to{transform:scale(90);opacity:0}}
+.logo.spin svg{animation:lspin .9s cubic-bezier(.3,1.3,.5,1)}
+@keyframes lspin{to{transform:rotate(360deg)}}
+.tab.wob{animation:wob .5s}
+@keyframes wob{20%{transform:rotate(-6deg)}40%{transform:rotate(5deg)}60%{transform:rotate(-3deg)}80%{transform:rotate(2deg)}}
+.radar.jolt .blip{animation:jolt .6s}
+@keyframes jolt{25%{translate:4px -6px}50%{translate:-5px 3px}75%{translate:3px 4px}}
+.unirun{position:fixed;z-index:60;bottom:12%;left:0;width:150px;height:167px;pointer-events:none;animation:unirun 3s cubic-bezier(.45,.05,.55,.95) forwards}
+.unirun svg{width:100%;height:100%;animation:unihop .35s ease-in-out infinite alternate}
+@keyframes unirun{from{transform:translateX(-170px)}to{transform:translateX(calc(100vw + 20px))}}
+@keyframes unihop{to{translate:0 -14px;rotate:-6deg}}
+@media(prefers-reduced-motion:reduce){.ping,.logo.spin svg,.tab.wob,.radar.jolt .blip,.unirun,.unirun svg{animation-duration:.01s}.tabs{transition:none}}

@@ -84,7 +84,7 @@ function renderRadar(){
   const rq=`<div class="rq"><div class="rqh"><b>Что ищет радар</b>${radars(p).length>1?`<button class="lnk rmr" data-sheet="rmradar">Удалить радар</button>`:""}</div>
     <div class="rqg"><button class="rqc" data-sheet="roles"><small>Должности</small><b>${esc(rtxt||p.role||"Любая")}</b></button><button class="rqc" data-sheet="geo"><small>Страны</small><b>${esc(geoText(cs))}</b>${geoDots(cs)}</button><button class="rqc" data-sheet="formats"><small>Формат</small><b>${esc(fm.length?fm.join(", "):"Любой")}</b></button><button class="rqc" data-sheet="schedule"><small>Автопоиск</small><b>${esc(schedText(p))}</b></button><button class="rqc rqres${p.resume?"":" need"}" data-sheet="resume"><small>Резюме</small><b>${p.resume?esc(p.resume.name):"Не загружено"}</b>${p.resume?"":`<span class="rqgo">Загрузить${stats().resume?"":`<em class="trw"><i class="coin"></i>+20</em>`}</span>`}</button></div>
     </div>`;
-  const rqs=`<form class="rqin rqs" id="rqform" role="search">${li("search",18)}<input id="rqq" maxlength="120" enterkeyhint="done" placeholder="Что ищем? Например, финтех или Дубай" value="${esc(p.focus||"")}" aria-label="Что ищет радар">${p.focus?`<button type="button" class="rqx" id="rqclear" aria-label="Убрать уточнение">×</button>`:""}</form>`;
+  const rqs=`<form class="rqin rqs" id="rqform" role="search">${li("search",18)}<input id="rqq" maxlength="120" enterkeyhint="done" placeholder="Что ищем? Финтех, Дубай…" value="${esc(p.focus||"")}" aria-label="Что ищет радар">${p.focus?`<button type="button" class="rqx" id="rqclear" aria-label="Убрать уточнение">×</button>`:""}</form>`;
   const task="";
   let cv="";
   if(!p.resume)cv="";
