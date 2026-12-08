@@ -1,6 +1,7 @@
 /* Все клики, ввод, отправка форм, перетаскивание файлов (один общий обработчик) */
 document.addEventListener("click",async e=>{
   const T=x=>e.target.closest(x);let b;
+  if(mg.zpick&&!T(".zsel")){mg.zpick=false;const z=$(".zpop");if(z)z.remove();const c=$(".zcur");if(c)c.setAttribute("aria-expanded","false");}
   if(b=T("[data-rmrole]")){const p=P();p.roles=(p.roles||[]).filter(x=>x!==b.dataset.rmrole);saveProf();if(sheet)renderSheet();else renderOnb();render();return;}
   if(b=T("[data-addrole]")){const p=P();p.roles=[...new Set([...(p.roles||[]),b.dataset.addrole])];saveProf();if(sheet)renderSheet();else renderOnb();render();return;}
   if(b=T("[data-q]")){answerCard(+b.dataset.q);return;}
@@ -8,6 +9,7 @@ document.addEventListener("click",async e=>{
   if(b=T("[data-scount]")){const k=+b.dataset.scount,d=schedDraft||[...(P().sched||[9])];const pool=(d[0]||9)<15?[19,14,22,10,8,12,16]:[10,14,8,12,16,22,19];while(d.length<k){d.push(pool.find(x=>!d.includes(x)));}schedDraft=d.slice(0,k);renderSheet();return;}
   if(b=T("#schedsave")){saveSchedule(b);return;}
   if(b=T("#deadbtn")){reportDead(b.dataset.key);return;}
+  if(T("#deadq")){const d=$("#more");if(d){d.open=true;moreOpen=true;d.scrollIntoView({behavior:reducedMo()?"auto":"smooth",block:"center"});}return;}
   if(b=T("#alive")){reportAlive(b.dataset.key);return;}
   if(b=T("#similar")){const j=jobs.find(x=>x.key===b.dataset.key);if(j){st.q=j.role.replace(/\(.*?\)/g,"").replace(/\b(senior|lead|middle|junior|principal|staff|head of|sr\.?|jr\.?)\b/gi,"").replace(/\s+/g," ").trim();st.view="feed";st.tags.delete("closed");st.tags.delete("hidden");closeSheet();tab="found";saveUI();render();window.scrollTo(0,0);}return;}
   if(b=T("[data-swipe]")){commitSwipe(b.dataset.swipe);return;}
@@ -15,7 +17,7 @@ document.addEventListener("click",async e=>{
   if(b=T("[data-reason]")){setReason(b.dataset.key,b.dataset.reason);return;}
   if(b=T("[data-hide]")){e.stopPropagation();const k=b.dataset.hide,r=b.dataset.r||"";if(sheet==="job"){closeSheet();}hideJob(k,r);return;}
   if(b=T("[data-unhide]")){e.stopPropagation();unhide(b.dataset.unhide);return;}
-  if(b=T("[data-lay]")){st.layout=b.dataset.lay;saveUI();render();return;}
+  if(b=T("[data-lay]")){if(st.layout===b.dataset.lay)return;st.layout=b.dataset.lay;saveUI();smooth(render,revealDeck);return;}
   if(b=T("[data-fav]")){e.stopPropagation();const k=b.dataset.fav;saveMark(k,{fav:!(marks()[k]||{}).fav});return;}
   if(b=T("[data-open]")){const k=b.dataset.open;openKey=k;openSheet("job");if(!(marks()[k]||{}).seen)saveMark(k,{seen:1});return;}
   if(T("[data-close]")){if(sheet==="resume")grabResume(),saveProf();closeSheet();render();return;}
@@ -54,13 +56,14 @@ document.addEventListener("click",async e=>{
   if(b=T("[data-copy]")){const k=b.dataset.copy;let t="";if(k==="letter")t=$("#letter").textContent;else t=`Меняю работу с Блипом: его радар сам находит вакансии по миру под резюме. Заходи, тебе +50 монет на старте: ${APP_URL}#${b.dataset.code}`;try{await navigator.clipboard.writeText(t);toast("Скопировано");}catch(x){toast("Не дали скопировать, выдели текст вручную");}return;}
   if(b=T("[data-mjob]")){mg.job=b.dataset.mjob;render();return;}
   if(T("#tarot")){dealTarot();return;}
-  if(b=T("[data-zs]")){P().zodiac=b.dataset.zs;saveProf();mg.zpick=false;mg.zanim=true;render();mg.zanim=false;return;}
+  if(b=T("[data-zs]")){const z=b.dataset.zs,was=P().zodiac;P().zodiac=z;saveProf();mg.zpick=false;if(was===z){render();return;}mg.zanim=true;smooth(()=>{render();mg.zanim=false;});return;}
+  if(b=T("[data-zstep]")){const i=(SIGNS.indexOf(P().zodiac)+(+b.dataset.zstep)+12)%12;P().zodiac=SIGNS[i];saveProf();mg.zpick=false;mg.zanim=true;smooth(()=>{render();mg.zanim=false;});return;}
   if(T("#ball")){askBall(($("#bq")||{}).value||mg.q);return;}
   if(b=T("[data-bq]")){askBall(b.dataset.bq);return;}
   if(T("[data-ckopen]")){openCookie();render();mg.ckAnim=false;return;}
   if(T("#mcook")){openCookie();openSheet("cookie");render();mg.ckAnim=false;return;}
   if(T("[data-ckmore]")){if(spend(1)){const p=P();p.cookieN=(p.cookieN||1)+1;saveProf();mg.ckAnim=true;render();mg.ckAnim=false;}return;}
-  if(T("[data-zchg]")){mg.zpick=!mg.zpick;render();return;}   if(b=T("[data-zt]")){mg.zt=b.dataset.zt;render();return;}
+  if(T("[data-zchg]")){mg.zpick=!mg.zpick;mg.zpin=mg.zpick;render();mg.zpin=false;return;}   if(b=T("[data-tq]")){mg.tq=+b.dataset.tq;mg.spread=null;mg.rev=[];render();return;}   if(b=T("[data-zt]")){if(mg.zt===b.dataset.zt)return;mg.zt=b.dataset.zt;mg.zpick=false;smooth(render);return;}
   if(b=T("[data-radar]")){useRadar(b.dataset.radar);st.day="";st.unseen=false;render();return;}
   if(b=T("[data-nr]")){const i=$("#nrrole");if(i){i.value=b.dataset.nr;i.focus();}return;}
   if(T("#nrgo")){const role=(($("#nrrole")||{}).value||"").trim(),p=P();if(!role){$("#nrmsg").textContent="Напиши, кого ищет новый радар";return;}if(radars(p).length>=RADAR_MAX){closeSheet();return;}if(!spend(RADAR_PRICE))return;syncRadar(p);const id="r"+Date.now().toString(36);p.radars.push({id,roles:[role],countries:[...(p.countries||[])],formats:[...(p.formats||[])],focus:""});useRadar(id);closeSheet();tab="radar";saveUI();render();toast(`Радар «${radarName(p.radars.find(r=>r.id===id),p)}» готов. Включи его, и он поищет`);return;}
@@ -92,6 +95,7 @@ document.addEventListener("submit",e=>{
   if(e.target.id==="invform"){const v=$("#invname").value.trim();if(!v)return;const p=P();p.invites=[...(p.invites||[]),{name:v.slice(0,40),at:Date.now(),joined:false}];saveProf();renderSheet();}
 });
 document.addEventListener("keydown",e=>{
+  if(e.key==="Escape"&&mg.zpick&&!sheet){mg.zpick=false;render();const c=$(".zcur");if(c)c.focus();return;}
   if(e.key==="Enter"&&e.target.id==="bq"){e.preventDefault();askBall(e.target.value);return;}
   if(game&&game.mode==="scam"&&$("#qcard")){if(e.key==="ArrowLeft"){answerCard(1);return;}if(e.key==="ArrowRight"){answerCard(0);return;}}
   if(tab==="found"&&st.layout==="swipe"&&!sheet&&!/INPUT|TEXTAREA|SELECT/.test((e.target.tagName||""))){if(e.key==="ArrowRight"){commitSwipe("right");return;}if(e.key==="ArrowLeft"){commitSwipe("left");return;}}

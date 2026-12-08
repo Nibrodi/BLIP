@@ -1373,6 +1373,175 @@ h1,h2,h3,.mh b,.rqc b,.meta .role,.tt b,.dinfo h3,.tile.lilac strong,.lvtop b,.m
 .zdays small{flex-basis:100%;font-size:13px;font-weight:700;color:var(--mute)}
 .zdays span{background:rgba(255,255,255,.07);border-radius:999px;padding:7px 12px;font-size:13px;font-weight:700}
 .zadv.flat{transform:none}
+
+/* ==== batch 2026-12-08 16:30: comments on Magic, Found, radar, job sheet ==== */
+.mhero p{max-width:none}
+/* tarot: questions and honest answers */
+.chips.tqs .chip{font-size:14px}
+.tjob{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--mute)}
+.tjob select.f{width:auto;min-height:40px;padding:6px 36px 6px 14px;border-radius:999px;font-size:14px;font-weight:600;color:#fff;background:rgba(255,255,255,.07) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 14px center;border:0;-webkit-appearance:none;appearance:none}
+.tjob select.f option{color:#071338}
+.tface.rev>svg,.tface.rev>img{transform:rotate(180deg)}
+.tslot .trv{display:block;text-align:center;font-size:12px;font-weight:700;color:#FF6FAE;margin-top:-4px}
+.tverdict{display:grid;gap:4px;text-align:left!important;padding:16px 20px;border-radius:20px}
+.tverdict small{font-size:13px;font-weight:700;opacity:.75}
+.tverdict b{font:700 22px/1.15 Unbounded,sans-serif;letter-spacing:-.02em;color:inherit}
+.tverdict p{margin:0;font-size:15px;line-height:1.45}
+.tverdict.v0,.tverdict.v1{background:var(--lime);color:var(--navy);box-shadow:none}
+.tverdict.v1{background:rgba(201,240,75,.14);color:#fff;box-shadow:inset 0 0 0 1.5px var(--lime)}
+.tverdict.v1 b{color:var(--lime)}
+.tverdict.v2{background:rgba(185,166,255,.14);color:#fff;box-shadow:inset 0 0 0 1.5px #B9A6FF}
+.tverdict.v2 b{color:#B9A6FF}
+.tverdict.v3{background:rgba(255,111,174,.12);color:#fff;box-shadow:inset 0 0 0 1.5px #FF6FAE}
+.tverdict.v3 b{color:#FF6FAE}
+.tverdict.v4{background:#FF6FAE;color:var(--navy);box-shadow:none}
+/* horoscope: small separate blocks */
+.ztile{display:grid;gap:6px;padding:14px 16px;border-radius:16px;background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px var(--line)}
+.ztile>small,.zmini small{font-size:13px;font-weight:700;color:var(--mute)}
+.ztile p{margin:0;font-size:14px;line-height:1.45}
+.ztile.zrow{display:grid;grid-template-columns:96px 1fr;gap:16px;align-items:center}
+.zpair{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.zmini b{font:700 18px/1.2 Unbounded,sans-serif;letter-spacing:-.02em;display:flex;align-items:center;gap:8px}
+.zmini b i{width:12px;height:12px;border-radius:50%;display:inline-block;flex:none}
+.zfx{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;padding:0;border:0;margin:0}
+.zdays{display:flex;flex-wrap:wrap;gap:6px}
+.zdays span{background:rgba(255,255,255,.08)}
+.zadv{border-radius:16px}
+/* Found hero picture */
+.fhero .fart{position:absolute;right:-6px;bottom:-56px;width:250px;height:230px;z-index:0;pointer-events:none}
+.fhead.compact .fhero .fart{display:none}
+@media(max-width:640px){.fhero .fart{width:170px;height:156px;right:-18px;bottom:-40px}}
+/* radar: blocks in the right column don't lift on hover (they were clipped by the scroll area) */
+body.rt .rright .nudge:hover,body.rt .rright .tile:hover,body.rt .rright .task:hover{transform:none}
+body.rt .rright .nudge:hover,body.rt .rright .tile:hover{filter:brightness(1.08)}
+.nudge.dayc{min-height:128px;padding:22px 22px 34px}
+/* smooth switches */
+.fhero{view-transition-name:fhero}
+.bar{view-transition-name:fbar}
+::view-transition-group(fhero){overflow:clip;border-radius:28px}
+::view-transition-group(*){animation-duration:.32s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
+/* job sheet */
+.sheet.job .dbody>h2{margin:12px 0 6px}
+.jgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:20px}
+.jf{display:grid;gap:4px;align-content:start;padding:12px 14px;border-radius:16px;background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px var(--line)}
+.jf small{font-size:13px;font-weight:700;color:var(--mute)}
+.jf b{font-size:15px;font-weight:700;line-height:1.3}
+.jf.sal{background:rgba(201,240,75,.12);box-shadow:inset 0 0 0 1px rgba(201,240,75,.3)}
+.jf.sal b{color:var(--lime)}
+.jact{margin:20px 0 0;gap:8px}
+.jact .jopen{flex:1 1 220px}
+.jmeta{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:12px;font-size:13px;color:var(--mute)}
+.jmeta .live{font-size:13px}
+.jshare{margin:16px 0 0}
+.jwhy{margin-top:24px}
+.jwhy p{margin:4px 0 8px}
+.jwhy .lnk{padding:4px 0;font-size:15px}
+.jwhy.plain{padding:0;background:none;box-shadow:none;margin-top:16px}
+.sheet.job .wavebox{margin-top:16px}
+.jsec{margin-top:24px;padding:20px;border-radius:20px;background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px var(--line)}
+.jsec h3{font-size:18px;margin:0 0 4px}
+.jlab{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 12px;margin:18px 0 8px;font-size:13px;font-weight:700;color:var(--mute)}
+.jlab small{font-size:13px;font-weight:600}
+.jlab label{font:inherit;color:inherit}
+.jsec .jrow{margin-top:8px}
+.jsec textarea.f{min-height:96px}
+.sheet.job details.more{margin-top:12px}
+.sheet.job details.more:first-of-type{margin-top:24px}
+.hidebox{padding:0 12px 14px}
+@media(max-width:640px){
+ .jgrid{grid-template-columns:1fr 1fr}
+ .jact .btn{flex:1 1 0;min-width:0}
+ .jf.wide{grid-column:1/-1}
+ .jact .jopen{flex-basis:100%}
+ .jsec{padding:16px}
+ .tverdict b{font-size:20px}
+}
+@media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
+
+/* ==== patch33: tarot is the main block, horoscope sign bar, radar counter ==== */
+.tverdict.empty{background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.12);color:var(--mute)}
+.tverdict.empty b{color:#fff}
+.zsel{position:relative;display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:8px;align-items:center}
+.zarr{width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.07);color:#fff;display:grid;place-items:center;cursor:pointer;transition:background .15s}
+.zarr:hover{background:rgba(255,255,255,.13)}
+.zcur{display:flex;align-items:center;gap:12px;min-width:0;border:0;border-radius:var(--r-tile);background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px var(--line);padding:6px 14px 6px 6px;color:#fff;cursor:pointer;text-align:left;font:inherit;transition:background .15s}
+.zcur:hover,.zcur[aria-expanded=true]{background:rgba(255,255,255,.09)}
+.zcur .zg{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,#6446F0,#3B26AE);font-size:24px;flex:none}
+.zcur .zn{display:grid;gap:2px;min-width:0;flex:1}
+.zcur .zn b{font:700 var(--fs-d4)/1.15 Unbounded,sans-serif;letter-spacing:-.02em}
+.zcur .zn small{font-size:13px;font-weight:700;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.zcur .zdd{display:grid;color:var(--mute);transition:transform .2s;flex:none}
+.zcur[aria-expanded=true] .zdd{transform:rotate(180deg)}
+.zpop{position:absolute;z-index:20;top:calc(100% + 8px);left:0;right:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:10px;border-radius:var(--r-in);background:#14266A;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12),0 28px 56px -18px rgba(0,0,0,.75)}
+.zpop.in{animation:zpin .18s ease-out both}
+@keyframes zpin{from{opacity:0;transform:translateY(-6px)}}
+.zpop button{display:grid;justify-items:center;gap:4px;padding:10px 4px;border:0;border-radius:14px;background:rgba(255,255,255,.05);color:#fff;font:600 13px Manrope,sans-serif;cursor:pointer}
+.zpop button i{font-style:normal;font-size:20px;line-height:1}
+.zpop button:hover{background:rgba(255,255,255,.11)}
+.zpop button[aria-pressed=true]{background:var(--lime);color:var(--navy)}
+.seg.ztabs{position:relative;isolation:isolate}
+.seg.ztabs button,.seg.ztabs button[aria-pressed=true]{background:none!important;box-shadow:none!important;position:relative;z-index:1;transition:color .2s}
+.seg.ztabs button[aria-pressed=true]{color:var(--navy)}
+.zind{position:absolute;z-index:0;top:4px;bottom:4px;left:4px;width:calc((100% - 8px)/3);border-radius:999px;background:#fff;transform:translateX(calc(var(--i)*100%));view-transition-name:zind}
+.zbody{display:grid;gap:12px;view-transition-name:zbody}
+.zbars .zdl{font-size:13px;font-weight:700;color:var(--mute)}
+::view-transition-group(zbody){animation-duration:.3s}
+::view-transition-group(zind){animation-duration:.28s;animation-timing-function:cubic-bezier(.3,.8,.3,1)}
+::view-transition-old(zbody){animation:.16s ease-in both zout}
+::view-transition-new(zbody){animation:.24s ease-out .06s both zin}
+@keyframes zout{to{opacity:0}}
+@keyframes zin{from{opacity:0;transform:translateY(6px)}}
+@media(prefers-reduced-motion:reduce){.zpop.in{animation:none}::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
+/* radar counter as a neat badge on the bottom edge */
+.radar .rcap{bottom:0;transform:translate(-50%,50%);display:flex;align-items:center;gap:8px;padding:9px 16px 9px 13px;border-radius:999px;background:#0C1B4E;box-shadow:inset 0 0 0 1px rgba(255,255,255,.13),0 14px 30px -14px rgba(0,0,0,.8);opacity:1;color:rgba(255,255,255,.74);font-size:13px;font-weight:700;line-height:1}
+.radar .rcap::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 4px rgba(201,240,75,.16);flex:none}
+.radar .rcap strong{display:inline;font:700 20px/1 Unbounded,sans-serif;letter-spacing:-.02em;color:#fff}
+.scanning .rcap strong{color:var(--lime)}
+.hero .cta{margin-top:46px}
+@media(min-width:900px) and (min-height:680px){
+  body.rt .rgrid{--off:426px}
+  body.rt .rgrid.has-task{--off:542px}
+}
+.ztile{align-content:start}
+@media(max-width:640px){.zpair .zmini b{font-size:16px}}
+/* job sheet: way to the dead-link box right from the status */
+.jmeta .live .lnk{font-size:13px;font-weight:700;margin-left:4px;padding:0}
+/* desktop magic: tarot full width, horoscope + ball, cookie strip */
+@media(min-width:1000px){
+  .mgrid>.mcard.tarot{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-rows:auto auto 1fr auto;column-gap:48px;row-gap:20px;align-items:start}
+  .mgrid>.mcard.tarot>.mh{grid-column:1;grid-row:1}
+  .mgrid>.mcard.tarot>.mh b{font-size:var(--fs-d2)}
+  .mgrid>.mcard.tarot>.tqs{grid-column:1;grid-row:2;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .mgrid>.mcard.tarot>.tqs .chip{justify-content:center;text-align:center}
+  .mgrid>.mcard.tarot>.tverdict{grid-column:1;grid-row:3}
+  .mgrid>.mcard.tarot>.row{grid-column:1;grid-row:4;margin-top:0;justify-content:flex-start}
+  .mgrid>.mcard.tarot>.tspread{grid-column:2;grid-row:1/5;gap:24px}
+  .mgrid>.mcard.tarot .tcard{width:min(100%,220px)}
+  .mgrid>.mcard.zod{grid-column:span 7}
+  .mgrid>.mcard.ball{grid-column:span 5;display:flex;flex-direction:column;gap:16px}
+  .mgrid>.mcard.ball>.b8box{margin-block:auto}
+  .mgrid>.mcard.cookie{grid-column:1/-1;flex-direction:row;align-items:center;gap:32px}
+  .mgrid>.mcard.cookie>.mh{flex:0 0 220px;align-self:center}
+  .mgrid>.mcard.cookie>.ck{margin:0;flex:none}
+  .mgrid>.mcard.cookie>.ckt{flex:0 1 auto;max-width:520px;text-align:left}
+  .mgrid>.mcard.cookie>.ckt.hint{background:none;color:var(--mute);transform:none;padding:0}
+  .mgrid>.mcard.cookie>:last-child{margin-bottom:0}
+  .mgrid .zfx{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .zpop{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+
+/* ==== patch33b: swipe on desktop: no filter column, deck centred, buttons at the sides, header stays put ==== */
+@media(min-width:1000px){
+  .bar.noside .fbtn{display:inline-flex}
+  .fmain .swipe{display:grid;grid-template-columns:minmax(0,1fr) 440px minmax(0,1fr);column-gap:32px;row-gap:14px;max-width:none;padding-block:24px 110px;align-items:center}
+  .fmain .swipe .deck{grid-column:2;grid-row:1;height:clamp(300px,calc(100svh - 540px),540px);min-height:0}
+  .fmain .swipe .dbtns{display:contents}
+  .fmain .swipe .db.no{grid-column:1;grid-row:1;justify-self:end;width:76px;height:76px}
+  .fmain .swipe .db.yes{grid-column:3;grid-row:1;justify-self:start;width:76px;height:76px}
+  .fmain .swipe .db.undo{grid-column:1;grid-row:2;justify-self:end}
+  .fmain .swipe .db.info{grid-column:3;grid-row:2;justify-self:start}
+  .fmain .swipe .swhint{grid-column:2;grid-row:2}
+}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
 <linearGradient id="gB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fb0ff"/><stop offset=".55" stop-color="#2a6bff"/><stop offset="1" stop-color="#0a3fc0"/></linearGradient>
@@ -1684,6 +1853,7 @@ const IC={
 const ICK={cv:["file-user","p"],clock:["alarm-clock","v"],trophy:["trophy","l"],gift:["gift","p"],bolt:["bolt","l"],lens:["sparkles","v"],mail:["envelope","s"],ghost:["ghost","v"],heart:["heart","p"],broom:["broom","l"],radar:["radar","l"]};
 function sg(n,sz){return `<svg class="lnf" width="${sz}" height="${sz}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="${sz>=100?2.1:1.8}">${LN[n]||LN.star}</svg>`;}
 function ico(k,sz=48){const [n,t]=ICK[k]||["star","l"];return `<span class="i3 fic t-${t}" style="width:${sz}px;height:${sz}px">${sg(n,Math.round(sz*.5))}</span>`;}
+function foundArt(){return `<svg class="fart" viewBox="0 0 240 220" aria-hidden="true"><g transform="rotate(-20 120 210)"><rect x="62" y="34" width="116" height="150" rx="20" fill="rgba(255,255,255,.07)" stroke="rgba(255,255,255,.22)" stroke-width="2.5"/></g><g transform="rotate(-6 120 210)"><rect x="62" y="30" width="116" height="150" rx="20" fill="rgba(255,255,255,.1)" stroke="rgba(255,255,255,.3)" stroke-width="2.5"/></g><g transform="rotate(9 120 210)"><rect x="62" y="26" width="116" height="150" rx="20" fill="#6E52F2" stroke="rgba(255,255,255,.55)" stroke-width="2.5"/><clipPath id="fac"><rect x="74" y="38" width="92" height="62" rx="12"/></clipPath><rect x="74" y="38" width="92" height="62" rx="12" fill="#C9F04B"/><g clip-path="url(#fac)" stroke="#071338" stroke-width="9" stroke-linecap="round"><path d="M60 92L104 30M84 112L128 50M108 132L152 70M132 152L176 90"/></g><circle cx="152" cy="50" r="7" fill="#FF6FAE"/><rect x="74" y="112" width="70" height="9" rx="4.5" fill="#fff" opacity=".9"/><rect x="74" y="128" width="46" height="8" rx="4" fill="#fff" opacity=".45"/><g fill="#C9F04B"><rect x="75" y="152" width="5" height="9" rx="2"/><rect x="83" y="148" width="5" height="13" rx="2"/><rect x="91" y="144" width="5" height="17" rx="2"/></g><circle cx="156" cy="156" r="6" fill="#C9F04B"/></g></svg>`;}
 function bart(n,t){return `<i class="bart t-${t}" aria-hidden="true">${sg(n,150)}</i>`;}
 function medal(t,on){const fs=t.length>2?8.5:t.length>1?10.5:13;return `<svg class="i3" width="48" height="48" viewBox="0 0 48 48" aria-hidden="true"><ellipse cx="24" cy="45.5" rx="12" ry="2.2" fill="#0B1F4D" opacity=".14"/><path d="M14 3h8l4 14h-8z" fill="${on?"url(#gB)":"#c7cede"}"/><path d="M34 3h-8l-4 14h8z" fill="${on?"url(#gP)":"#d9dee9"}"/><circle cx="24" cy="29" r="14.5" fill="url(#${on?"gG":"gS"})"/><circle cx="24" cy="29" r="10.5" fill="none" stroke="${on?"#d48a00":"#a9b2c7"}" stroke-opacity=".55" stroke-width="1.4"/><ellipse cx="18.5" cy="22.5" rx="5" ry="2.4" fill="url(#gH)" transform="rotate(-30 18.5 22.5)"/><text x="24" y="${(29+fs*.36).toFixed(1)}" text-anchor="middle" font-family="Unbounded,sans-serif" font-weight="700" font-size="${fs}" fill="${on?"#7a4600":"#8a93aa"}">${esc(t)}</text></svg>`;}
 const SKC={classic:["#13285E","#8fbaff","#ff2d87"],neon:["#05221a","#00ff9c","#e6ff00"],sonar:["#0d2b45","#7fd1ff","#ff8a5b"],pink:["#ff4f9a","#ffffff","#1a1aff"]};
@@ -2105,13 +2275,13 @@ function renderFound(){
   else if(st.view==="board")body=`<div class="board">${BOARD.map(([k,label])=>{const items=all.filter(j=>k==="fav"?isFav(j)&&effStatus(j)==="Новая":effStatus(j)===k);return `<section class="col"><h3>${esc(label)} <span class="muted">${items.length}</span></h3>${items.map(j=>`<button class="mini" data-open="${j.key}"><div class="cov">${cover(j)}</div><div><div class="role">${esc(j.role)}</div><div class="co">${esc(j.c)}</div></div></button>`).join("")||`<div class="none">${k==="fav"?"Жми сердечко на карточке, чтобы отложить":"Пока пусто"}</div>`}</section>`;}).join("")}</div>`;
   else{const list=filtered(),lay=st.view==="fav"&&st.layout==="swipe"?"grid":st.layout==="list"?"grid":st.layout;const tail=hidN&&!st.tags.has("hidden")?`<div class="tail"><button class="lnk" data-t="hidden">Скрытые (${hidN})</button></div>`:"";body=lay==="swipe"&&!st.tags.has("hidden")?deckHTML(list)+tail:list.length?gridHTML(list)+tail:(()=>{const bare=!af.length&&!st.q,e=st.view==="fav"&&bare?["heart","В избранном пусто","Жми сердечко на карточке, чтобы отложить",""]:bare?["radar","Свежих вакансий нет",`Найденные живут ${LIFE_DAYS} дня, потом уходят в архив. Новые принесёт следующий поиск радара.`,`<button class="btn ghost" data-t="closed">Открыть архив</button>`]:["lens","Ничего не нашлось","Сними пару фильтров или поменяй запрос",af.length?`<button class="btn ghost" id="freset">Сбросить фильтры</button>`:""];return `<div class="empty">${ico(e[0],72)}<strong>${e[1]}</strong>${e[2]}${e[3]?`<div style="margin-top:18px">${e[3]}</div>`:""}</div>`;})()+tail;}
   const label=acc==="personal"?(source==="live"?`Синхронизировано в ${syncAt?hhmm(syncAt):""}`:"Снимок таблицы"):"Тестовый аккаунт · демо из общей базы";
-  const compact=st.layout==="swipe"&&st.view==="feed"&&!st.tags.has("hidden");
-  const freshN=open.filter(j=>dayIdx(j)===0).length,hiN=open.filter(j=>j.m==="Высокое").length,unN=open.filter(unseen).length,side=st.view!=="board";
+  const compact=st.layout==="swipe"&&st.view==="feed"&&!st.tags.has("hidden")&&innerWidth<1000;
+  const freshN=open.filter(j=>dayIdx(j)===0).length,hiN=open.filter(j=>j.m==="Высокое").length,unN=open.filter(unseen).length,side=st.view!=="board"&&st.layout!=="swipe";
   return `<div class="wrap fhead ${compact?"compact":""}">${radars(P()).length>1?radarTabs():""}<div class="fhero">
-    <div class="fhtop"><h2>Найдено <span>${open.length}</span></h2><div class="sync"><span class="dot ${source==="live"&&acc==="personal"?"live":""}"></span><span>${esc(label)}</span>${syncErr&&acc==="personal"?`<span>· ${esc(syncErr)}</span>`:""}${acc==="personal"?`<button id="refresh">Обновить</button><a href="${SHEET_URL}">Таблица ↗</a>`:""}</div></div>
+    <div class="fhtop"><h2>Найдено <span>${open.length}</span></h2>${syncErr&&acc==="personal"?`<div class="sync"><span>${esc(syncErr)}</span></div>`:""}</div>
     <div class="fhs"><button class="fst ${freshN?"hot":""}" data-day="0" aria-pressed="${st.day==="0"}"><b>${freshN?"+"+freshN:0}</b><span>сегодня</span></button><button class="fst" data-m="Высокое" aria-pressed="${st.m==="Высокое"}"><b>${hiN}</b><span>подходят</span></button><button class="fst ${unN?"unc":""}" data-un aria-pressed="${st.unseen}"><b>${unN}</b><span>не открыты</span></button><button class="fst" data-v="fav" aria-pressed="${st.view==="fav"}"><b>${favN}</b><span>в избранном</span></button></div>
-    ${bart("radar","l")}</div></div>
-  <div class="bar"><div class="wrap">
+    ${foundArt()}</div></div>
+  <div class="bar ${st.view!=="board"&&st.layout==="swipe"?"noside":""}"><div class="wrap">
     <div class="frow"><div class="seg" role="group" aria-label="Раздел">${[["feed","Все",open.length],["fav","Избранное",favN],["board","Отклики",inproc]].map(([v,l,n])=>`<button data-v="${v}" aria-pressed="${st.view===v}">${l} <span class="n">${n}</span></button>`).join("")}</div><label class="search">${li("search",18)}<input id="q" type="search" placeholder="Компания, роль" value="${esc(st.q)}" autocomplete="off" aria-label="Фильтр найденного"></label>
       <div class="lay" role="group" aria-label="Вид ленты">${[["grid","Галерея","apps"],["swipe","Свайпы","swipe"]].map(([k,l,ic])=>`<button data-lay="${k}" aria-pressed="${st.layout===k}" aria-label="${l}" title="${l}">${li(ic,18)}</button>`).join("")}</div>
       <button class="fbtn" data-sheet="filters">${li("sliders",18)}<span class="fbl">Фильтры</span>${af.length?`<b>${af.length}</b>`:""}</button></div>
@@ -2193,7 +2363,7 @@ function liveText(j){
   if(!j.checked)return "Ссылку ещё не проверяли. Радар проверит при следующем поиске";
   const h=(Date.now()-j.checked)/3600e3;
   const when=h<1?"меньше часа назад":h<24?`${plural(Math.floor(h),"час","часа","часов")} назад`:`${plural(Math.floor(h/24),"день","дня","дней")} назад`;
-  return `Ссылка жива: радар проверил ${when}`;
+  return `Радар проверил ссылку ${when}`;
 }
 function careerUrl(u){
   try{const x=new URL(u),h=x.hostname,seg=x.pathname.split("/").filter(Boolean);
@@ -2213,29 +2383,29 @@ function renderJob(){
   const j=jobs.find(x=>x.key===openKey);if(!j)return "";
   const mk=mark(j),s=effStatus(j),u=safeUrl(j.url),cu=careerUrl(j.url),w=waveOf(j);
   const where=j.countries.slice(0,3).join(", ")||(j.t.remote?"Удалёнка":"");
-  const chips=[["Формат",j.fmt],["Зарплата",j.hasSal?j.sal:""],["Английский",j.en],["Домен",j.dom]].filter(x=>x[1]);
-  const facts=[["Русский",j.ru],["Опубликована",j.pub],["Добавлена",j.add]];
-  const ft=foundTime(j);
+  const facts=[["Зарплата",j.hasSal?j.sal:""],["Формат",j.fmt],["Английский",j.en],["Домен",j.dom],["Русский язык",j.ru]].filter(x=>x[1]);
+  const ft=foundTime(j),fresh=j.checked&&Date.now()-j.checked<48*3600e3;
   return sheetWrap(`<div class="cov">${cover(j)}</div><div class="dbody">
     <div class="jtop">${j.m?`<span class="jm" style="--mc:${MATCH_C[j.m]||"#8E9BC4"}">${meter(j.m)}${esc(MLL[j.m]||j.m)}</span>`:""}${ft?`<span>Найдена ${esc(dayName(dayIdx(j)).toLowerCase())}${dayIdx(j)<3?" в "+hhmm(ft):""}</span>`:""}</div>
     <h2>${esc(j.role)}</h2>
     <div class="jco"><b>${esc(j.c)}</b>${where?`<span>${esc(where)}</span>`:""}</div>
-    ${chips.length?`<div class="jchips">${chips.map(([k,v])=>`<span><small>${k}</small>${esc(v)}</span>`).join("")}</div>`:""}
+    ${facts.length?`<div class="jgrid">${facts.map(([k,v])=>`<div class="jf ${k==="Зарплата"?"sal":""} ${String(v).length>22?"wide":""}"><small>${k}</small><b>${esc(v)}</b></div>`).join("")}</div>`:""}
     ${mk.dead?`<div class="warn">Отмечена как мёртвая и убрана в архив. <button class="lnk" id="alive" data-key="${j.key}">Нет, она живая</button></div>`:j.status==="Закрыта"?`<div class="warn">Радар проверил: вакансия закрыта.</div>`:""}
-    <div class="jact">${u&&!isClosed(j)?`<a class="btn" href="${esc(u)}" target="_blank" rel="noopener">Открыть вакансию ↗</a>`:""}<button class="btn ghost" data-fav="${j.key}" aria-pressed="${!!mk.fav}">${li("heart",18)}${mk.fav?"В избранном":"В избранное"}</button><button class="btn ghost" id="sharebtn" aria-expanded="${shareOpen}">${li("share",18)}Переслать</button></div>
+    <div class="jact">${u&&!isClosed(j)?`<a class="btn jopen" href="${esc(u)}" target="_blank" rel="noopener">Открыть вакансию ↗</a>`:""}<button class="btn ghost" data-fav="${j.key}" aria-pressed="${!!mk.fav}">${li("heart",18)}${mk.fav?"В избранном":"В избранное"}</button><button class="btn ghost" id="sharebtn" aria-expanded="${shareOpen}">${li("share",18)}Переслать</button></div>
+    <div class="jmeta"><span class="live"><i class="${fresh?"ok":"old"}"></i>${esc(liveText(j))}${isClosed(j)?"":` <button class="lnk" id="deadq">Не открывается?</button>`}</span>${j.pub?`<span>Опубликована ${esc(j.pub)}</span>`:""}</div>
     ${shareOpen?`<div class="jshare"><label class="l" for="sharetxt">Готовое сообщение, можно поправить</label><textarea class="f" id="sharetxt" rows="5">${esc(shareText(j))}</textarea><div class="row">${u?`<a class="btn" id="sharetg" href="https://t.me/share/url?url=${encodeURIComponent(u)}" target="_blank" rel="noopener">${li("send",18)}В Telegram</a>`:""}<button class="btn ghost" id="sharecopy">Скопировать</button>${navigator.share?`<button class="btn ghost" id="sharesys">Другое приложение</button>`:""}</div></div>`:""}
-    <div class="live small"><i class="${j.checked&&Date.now()-j.checked<48*3600e3?"ok":"old"}"></i>${esc(liveText(j))}</div>
-    ${j.why?`<div class="jwhy"><h4>Почему подходит</h4><p>${esc(j.why)}</p><button class="chip" id="similar" data-key="${j.key}">Похожие вакансии</button></div>`:`<div class="row" style="margin-top:14px"><button class="chip" id="similar" data-key="${j.key}">Похожие вакансии</button></div>`}
+    ${j.why?`<div class="jwhy"><h4>Почему подходит</h4><p>${esc(j.why)}</p><button class="lnk" id="similar" data-key="${j.key}">Похожие вакансии →</button></div>`:`<div class="jwhy plain"><button class="lnk" id="similar" data-key="${j.key}">Похожие вакансии →</button></div>`}
     ${w>=1&&w<9?`<div class="wavebox"><b>Поймана ${["первым","вторым","третьим"][w]||"дополнительным"} поиском в ${hhmm(j.found)}</b><span>С одним утренним поиском пришла бы только завтра.</span></div>`:""}
-    <label class="l">Статус · +10 за отклик, +30 за собеседование, +100 за оффер</label>
-    <div class="stpick">${STATUSES.filter(x=>x!=="Не подходит"&&x!=="Отказ").map(x=>`<button data-st="${esc(x)}" aria-pressed="${x===s}">${esc(STL(x))}</button>`).join("")}</div>
-    <label class="l">Сопроводительное письмо</label>
-    ${mk.letter?`<div class="letter" id="letter">${esc(mk.letter)}</div><div class="row" style="margin-top:8px"><button class="btn ghost" data-copy="letter">Скопировать</button></div>`:`<div class="letter muted" id="letter">Напишем письмо под эту вакансию по твоему резюме.</div><div class="row" style="margin-top:8px"><button class="btn ink" id="mkletter" data-key="${j.key}">Написать · <i class="coin"></i> 25</button></div>`}
-    <label class="l" for="note">Заметка</label><textarea class="f" id="note" placeholder="Рекрутер, дата созвона, вопросы, ожидания по деньгам">${esc(mk.note||"")}</textarea>
-    <div class="small muted" id="saved">${db?"":"Сохраняется только в этом браузере"}</div>
-    ${facts.some(f=>f[1])?`<dl class="facts">${facts.filter(f=>f[1]).map(([k,v])=>`<dt>${k}</dt><dd>${esc(v)}</dd>`).join("")}</dl>`:""}
+    <section class="jsec"><h3>Мой отклик</h3>
+      <div class="jlab"><span>Статус</span><small>+10 за отклик · +30 за собеседование · +100 за оффер</small></div>
+      <div class="stpick">${STATUSES.filter(x=>x!=="Не подходит"&&x!=="Отказ").map(x=>`<button data-st="${esc(x)}" aria-pressed="${x===s}">${esc(STL(x))}</button>`).join("")}</div>
+      <div class="jlab"><span>Сопроводительное письмо</span></div>
+      ${mk.letter?`<div class="letter" id="letter">${esc(mk.letter)}</div><div class="row jrow"><button class="btn ghost" data-copy="letter">Скопировать</button></div>`:`<div class="letter muted" id="letter">Напишем письмо под эту вакансию по твоему резюме.</div><div class="row jrow"><button class="btn ink" id="mkletter" data-key="${j.key}">Написать · <i class="coin"></i> 25</button></div>`}
+      <div class="jlab"><label for="note">Заметка</label><small id="saved">${db?"":"Сохраняется только в этом браузере"}</small></div>
+      <textarea class="f" id="note" placeholder="Рекрутер, дата созвона, вопросы, ожидания по деньгам">${esc(mk.note||"")}</textarea>
+    </section>
     ${isClosed(j)?"":`<details class="more" id="more" ${moreOpen?"open":""}><summary>Ссылка не открывается?</summary><div class="deadbox">${ico("ghost",44)}<div><b>Пустая страница или 404</b><div class="small muted">Отметь, и вакансия уйдёт в архив.</div><div class="row" style="margin-top:10px"><button class="btn ink" id="deadbtn" data-key="${j.key}">Вакансия мертва · <i class="coin"></i> +3</button></div></div></div><div class="row alt">${cu?`<a class="chip" href="${esc(cu)}" target="_blank" rel="noopener">Все вакансии ${esc(j.c.slice(0,24))} ↗</a>`:""}<a class="chip" href="https://www.google.com/search?q=${encodeURIComponent(j.c+" "+j.role+" careers")}" target="_blank" rel="noopener">Найти в Google ↗</a></div></details>`}
-    ${isHidden(j)?`<div class="warn">Скрыта${mk.hideReason?": "+esc(mk.hideReason.toLowerCase()):""}. <button class="lnk" data-unhide="${j.key}">Вернуть в ленту</button></div>`:isClosed(j)?"":`<label class="l">Не подходит? Скрой и укажи причину</label><div class="chips">${REASONS.map(r=>`<button class="chip" data-hide="${j.key}" data-r="${esc(r)}">${esc(r)}</button>`).join("")}</div>`}
+    ${isHidden(j)?`<div class="warn">Скрыта${mk.hideReason?": "+esc(mk.hideReason.toLowerCase()):""}. <button class="lnk" data-unhide="${j.key}">Вернуть в ленту</button></div>`:isClosed(j)?"":`<details class="more"><summary>Не подходит? Скрыть с причиной</summary><div class="chips hidebox">${REASONS.map(r=>`<button class="chip" data-hide="${j.key}" data-r="${esc(r)}">${esc(r)}</button>`).join("")}</div></details>`}
   </div>`,"job");
 }
 async function makeLetter(key,btn){
@@ -2409,16 +2579,26 @@ function renderProfile(){
 /* ---------- magic (Катерина: a cringe-fun third tab. Pure entertainment: it must read as a joke, never as advice; no reproach, no gloom) ---------- */
 /* tarot: [name, what it means here, the line]. Art is a placeholder until Катерина picks real cards: put an image URL as the 4th item */
 const TAROT=[["Шут","новый старт","Отклик на позицию на ступень выше окупается чаще, чем кажется.",""],["Маг","сильное портфолио","Один кейс с понятным результатом убеждает быстрее десяти скриншотов.",""],["Жрица","первый фильтр","Резюме сначала читает система отбора. Ключевые слова из вакансии ей помогут.",""],["Императрица","достойный оффер","Рынок готов платить больше, чем кажется. Сравни вилки похожих вакансий.",""],["Император","будущий руководитель","Тимлиду важно, как ты принимаешь решения. Расскажи о них, а не только о результате.",""],["Влюблённые","взаимный интерес","Хорошее совпадение видно с обеих сторон. Ты тоже выбираешь команду.",""],["Колесница","быстрый ответ","Процесс идёт бодро. Оставь в календаре окна для созвонов на этой неделе.",""],["Отшельник","пауза","Рекрутер может быть в отпуске. Тишина пока не означает отказ.",""],["Колесо фортуны","второй шанс","Вакансию перевыложили. Значит, человека ещё ищут, и откликнуться можно снова.",""],["Сила","тестовое","Тестовое по силам. Ограничь его по времени и покажи ход мысли.",""],["Башня","перемены у них","У компании реорганизация. Это про их процессы, а не про тебя.",""],["Звезда","оффер","Хорошие новости близко. Проверь почту и папку «Спам».",""],["Луна","неопределённость","HR пока молчит. Обычно это значит, что решение ещё не принято.",""],["Солнце","да","Всё складывается. Подготовь вопросы для финального созвона.",""],["Мир","новая работа","Поиск близок к финалу. Скоро будешь рассказывать о новой команде.",""]];
-const TPOS=["Что было","Что думает HR","Чем кончится"];
+const TPOS=["Что было","Что сейчас","Чем кончится"];
+const TREV=[["поспешность","Отклик без подготовки. Перечитай вакансию и подстрой резюме, прежде чем отправлять."],["недосказанность","Сильные стороны не видны с первого взгляда. В резюме не хватает результата в цифрах."],["фильтр не пройден","Резюме могло не пройти автоматический отбор: не хватает слов из текста вакансии."],["условия ниже ожиданий","Деньги могут не совпасть с ожиданиями. Вилку лучше обсудить на первом созвоне."],["жёсткие требования","Руководитель ищет точное совпадение по опыту. Шанс есть, но конкурс плотный."],["не совпали","Интерес пока односторонний. Возможно, на эту роль ждут другой профиль."],["затянутый процесс","Найм идёт медленно: согласования, отпуска, бюджеты. Ответ задержится."],["тишина","Вакансию могли закрыть внутренним кандидатом. Не стоит ждать только её."],["не в этот раз","Момент неудачный: позицию заморозили или сдвинули. Через пару месяцев всё может поменяться."],["перегруз","Тестовое может оказаться объёмнее, чем стоит. О сроках лучше договориться заранее."],["затишье перед бурей","В компании неспокойно, найм могут поставить на паузу."],["завышенные надежды","Слишком много ожиданий от одной вакансии. Держи в работе ещё несколько."],["прояснение","Туман рассеивается. Скоро станет понятно, стоит ли ждать."],["не сейчас","Ответ будет, но позже, чем хочется, и, возможно, не тот."],["незавершённость","До финала ещё один шаг: дополнительный этап или ещё один кандидат в списке."]];
+const TPOL=[[1,-1],[2,-1],[0,-1],[2,-1],[1,-1],[1,-2],[2,-1],[-1,-2],[1,-2],[1,-1],[-2,-1],[2,-1],[-1,0],[2,-1],[2,-1]];
+const TLV=["Да","Скорее да","Пока неясно","Скорее нет","Нет"];
+const TQ=[["Ответит ли HR?",["Ответ придёт, и, судя по раскладу, с хорошими новостями.","Ответ будет, но не сразу. Понадобится неделя-другая терпения.","Карты не дают ясного ответа: решение ещё не принято.","Скорее всего, ответа не будет. Не держи паузу ради этой вакансии.","Ответа не будет. Карты советуют вложить силы в другие отклики."]],
+["Позовут на собес?",["Приглашение на созвон близко.","Шансы хорошие, но сначала может быть тестовое или анкета.","Пока неясно: отбор ещё идёт.","Скорее нет. Конкурс плотный, могут выбрать другой профиль.","Нет. На этот раз приглашения не будет."]],
+["Будет оффер?",["Карты видят оффер.","Оффер возможен, если пройти все этапы без спешки.","Пятьдесят на пятьдесят: в финале несколько кандидатов.","Скорее нет. Оффер может уйти другому кандидату.","Нет. Этот путь закончится без оффера."]],
+["Стоит откликаться?",["Да, откликайся. Расклад сильный.","Стоит, если подстроить резюме под вакансию.","Решать тебе: карты не видят ни явных плюсов, ни минусов.","Скорее нет. Есть вакансии, которые подходят лучше.","Нет. Карты советуют пропустить эту вакансию."]]];
+function tarotLevel(sp,rev){const W=[.5,1,1.5];let sc=0;sp.forEach((i,k)=>{sc+=W[k]*TPOL[i][rev&&rev[k]?1:0];});return sc>=2.5?0:sc>=1?1:sc>-1?2:sc>-2.5?3:4;}
 const SIGNS=["Овен","Телец","Близнецы","Рак","Лев","Дева","Весы","Скорпион","Стрелец","Козерог","Водолей","Рыбы"];
 const SIGNG=["♈","♉","♊","♋","♌","♍","♎","♏","♐","♑","♒","♓"].map(x=>x+"︎");
+const SIGND=["21 мар – 19 апр","20 апр – 20 мая","21 мая – 20 июн","21 июн – 22 июл","23 июл – 22 авг","23 авг – 22 сен","23 сен – 22 окт","23 окт – 21 ноя","22 ноя – 21 дек","22 дек – 19 янв","20 янв – 18 фев","19 фев – 20 мар"];
+const ZCH=d=>`<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="${d<0?"M14.5 6l-6 6 6 6":d>0?"M9.5 6l6 6-6 6":"M6 9.5l6 6 6-6"}" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 const HORO=["Хороший день, чтобы обновить заголовок профиля.","Звёзды советуют откликаться утром, пока голова свежая.","Удачный день для тестового. Начни с самого понятного.","Звёзды видят приглашение на созвон в ближайшие дни.","Сатурн за качество. Три сильных кейса лучше тридцати средних.","Юпитер предлагает расширить поиск. Добавь в радар ещё одну страну.","Меркурий не ретроградный, письма дойдут вовремя.","Венера за переговоры. Хороший день, чтобы обсудить условия.","Луна советует перечитать вакансию перед откликом.","Плутон за порядок. Убери из портфолио самый старый кейс.","Звёзды видят твоё имя в чьём-то шорт-листе.","Марс за смелые отклики, даже если опыта чуть меньше, чем просят.","Нептун за отдых. Вечер без вакансий тоже часть поиска.","Солнце в доме карьеры. Хороший день, чтобы написать знакомым из индустрии."];
 const ADVICE=["Откликнись на вакансию, которая кажется «не совсем про тебя».","Напиши бывшему коллеге. Просто так.","Обнови первую строчку резюме. Только её.","Добавь в кейс одну цифру: сколько, на сколько или за сколько.","Выйди на улицу на двадцать минут. Вакансии подождут.","Перечитай сопроводительное вслух и поправь место, где споткнёшься.","Сохрани в избранное три вакансии, даже если пока страшно.","Добавь в радар страну, где ещё не искали.","Не больше двух созвонов в день. Звёзды так сказали.","Похвали себя за вчерашний отклик. Можно не вслух.","Ответь на письмо, которое висит с прошлой недели.","Запиши три вещи, которые у тебя получаются лучше всего.","Сегодня никаких «я не подхожу». Это решает HR.","Подготовь минутный рассказ про любимый проект.","Ляг спать пораньше. Завтра хороший день для отклика.","Убери из резюме одно слово «ответственный»."];
 const LUCKC=[["лаймовый","#C9F04B"],["лиловый","#B9A6FF"],["розовый","#FF6FAE"],["голубой","#96C8FF"],["жёлтый","#FFD166"]];
 const BALL=["Да","Однозначно да","Без сомнений","Скорее да","Знаки говорят да","Да, и скоро","Смело рассчитывай","Да, откликайся","Похоже на оффер","Звёзды за","Ещё как","Сто процентов","Да, с хорошей вилкой","Звёзды кивают","Спроси позже","Пока туманно","Сейчас не скажу","Потряси ещё раз","Шар думает","Зависит от вилки","HR ещё читает","Нет","Скорее нет","Не в этот раз","Знаки говорят нет","Не рассчитывай на это","Весьма сомнительно","Звёзды против","Не сейчас","Шар говорит нет"];
 const BQ=["Ответят на отклик?","Позовут на собес?","Будет оффер?","Пройду тестовое?"];
 const COOKIE=["Завтра кто-то откроет твоё портфолио и скажет «ого».","Твой оффер уже где-то пишется в Notion.","Лучшая вакансия недели ещё не вышла. Радар караулит.","Скоро созвон, на котором твоя шутка зайдёт.","Ответ придёт, когда ты пойдёшь в душ.","Тестовое окажется короче, чем в описании.","Рекрутер запомнит тебя по кейсу, а не по фото.","Скоро ты будешь выбирать из двух офферов.","Вилка окажется выше, чем в вакансии.","На собесе спросят то, что ты точно знаешь.","Сегодня хороший день, чтобы поправить одну строчку в резюме.","Бывший коллега вспомнит о тебе в нужный момент.","Твоё сопроводительное прочитают до конца.","Скоро будет команда, где созвоны заканчиваются раньше.","Через месяц эта неделя станет смешной историей.","В пятницу придёт письмо, которое не испортит выходные.","С будущим тимлидом найдётся общий любимый сериал.","Одна из сегодняшних вакансий окажется лучше, чем выглядит.","Удача любит тех, кто откликается до обеда.","Скоро снова будешь объяснять родственникам, кем работаешь.","Скоро у тебя будет пропуск в новый офис. Или ссылка в новый Slack.","В новой команде кофе будет лучше. Печенька проверила.","Ноутбук на новой работе будет быстрее этого.","Скоро ты скажешь «у нас в команде» про новую команду.","Звонок с незнакомого номера окажется рекрутером, а не банком.","Вакансия мечты тоже ищет тебя. Просто у неё нет радара.","На собесе спросят про любимый проект. Готовь историю.","Скоро кто-то напишет «а вы ещё в поиске?».","Первый рабочий день начнётся с хорошего настроения.","Печенька не знает, кто ответит. Но она за тебя."];
-let mg={spread:null,ball:"",job:"",deal:false,busy:false,q:"",askedQ:"",asking:false,reveal:false,lastBall:"",ckAnim:false,zpick:false,zanim:false,zt:"day"};
+let mg={spread:null,ball:"",job:"",deal:false,busy:false,q:"",askedQ:"",asking:false,reveal:false,lastBall:"",ckAnim:false,zpick:false,zanim:false,zt:"day",tq:0,rev:[]};
 const reducedMo=()=>matchMedia("(prefers-reduced-motion: reduce)").matches;
 const seededShuffle=(a,seed)=>{const r=rng(seed),b=[...a];for(let i=b.length-1;i>0;i--){const k=Math.floor(r()*(i+1));[b[i],b[k]]=[b[k],b[i]];}return b;};
 const cookieOpen=()=>P().cookieDay===today();
@@ -2650,12 +2830,12 @@ function tBack(){const u=++tUid;let st="";[[18,20],[82,22],[16,104],[84,100],[26
   <circle cx="50" cy="70" r="3.2" fill="${TL}" stroke="${TI}" stroke-width="1"/>
   <text x="50" y="126" text-anchor="middle" font-family="Unbounded,sans-serif" font-weight="700" font-size="7.4" letter-spacing=".6" fill="${TPA}">БЛИП</text><text x="50" y="134.5" text-anchor="middle" font-family="Manrope,sans-serif" font-weight="800" font-size="4.6" letter-spacing="1.4" fill="${TV}">ТАРО</text></svg>`;}
 
-function tcard(i,k,has,deal){const c=TAROT[i];return `<div class="tslot" style="--d:${(deal?.15:0)+k*(deal?.38:.12)}s;--k:${k}"><small>${TPOS[k]}</small><div class="tcard ${has&&!deal?"open":""}" ${deal?"data-flip":""} ${has?`role="img" aria-label="${esc(c[0])}"`:""}><div class="tback">${tBack()}</div><div class="tface">${c[3]?`<img src="${esc(c[3])}" alt="">`:tSvg(i)}</div></div>${has?`<div class="cap ${deal?"late":""}"><b class="tm">${esc(c[1])}</b><p>${esc(c[2])}</p></div>`:""}</div>`;}
+function tcard(i,k,has,deal){const c=TAROT[i],rv=has&&mg.rev&&mg.rev[k],kw=rv?TREV[i][0]:c[1],tx=rv?TREV[i][1]:c[2];return `<div class="tslot" style="--d:${(deal?.15:0)+k*(deal?.38:.12)}s;--k:${k}"><small>${TPOS[k]}</small><div class="tcard ${has&&!deal?"open":""}" ${deal?"data-flip":""} ${has?`role="img" aria-label="${esc(c[0])}"`:""}><div class="tback">${tBack()}</div><div class="tface ${rv?"rev":""}">${c[3]?`<img src="${esc(c[3])}" alt="">`:tSvg(i)}</div></div>${has?`<div class="cap ${deal?"late":""}"><b class="tm">${esc(kw)}</b>${rv?`<small class="trv">перевёрнутая</small>`:""}<p>${esc(tx)}</p></div>`:""}</div>`;}
 
 function dealTarot(){
   if(mg.busy)return;
   const go=()=>{const d=[...TAROT.keys()];for(let i=d.length-1;i>0;i--){const k=Math.floor(Math.random()*(i+1));[d[i],d[k]]=[d[k],d[i]];}
-    mg.spread=d.slice(0,3);mg.busy=false;mg.deal=!reducedMo();render();
+    mg.spread=d.slice(0,3);mg.rev=[0,1,2].map(()=>Math.random()<.4);mg.busy=false;mg.deal=!reducedMo();render();
     if(mg.deal){mg.deal=false;requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelectorAll(".tcard[data-flip]").forEach(c=>c.classList.add("open"))));}};
   const sp=$(".tspread");if(reducedMo()||!sp){go();return;}
   mg.busy=true;const btn=$("#tarot");if(btn)btn.disabled=true;
@@ -2698,36 +2878,37 @@ function askBall(q){
   setTimeout(()=>{let a;do{a=BALL[Math.floor(Math.random()*BALL.length)];}while(a===mg.lastBall);mg.lastBall=a;mg.ball=a;mg.askedQ=q;mg.q="";mg.asking=false;mg.reveal=true;if(tab==="magic")render();mg.reveal=false;},reducedMo()?200:1100);
 }
 function zperHTML(h,kind){
-  return `<div class="zper"><small>${kind==="week"?"Неделя":"Месяц"}</small><b>${esc(h.label)}</b></div>
-    <p class="zlead">${esc(h.tone)}</p>
-    <dl class="zfx"><dt>Работа</dt><dd>${esc(h.work)}</dd><dt>Деньги</dt><dd>${esc(h.money)}</dd><dt>Силы</dt><dd>${esc(h.energy)}</dd></dl>
-    <div class="zdays"><small>${kind==="week"?"Благоприятные дни":"Удачные даты"}</small>${h.days.map(x=>`<span>${esc(x)}</span>`).join("")}</div>
+  return `<div class="ztile"><div class="zper"><small>${kind==="week"?"Неделя":"Месяц"}</small><b>${esc(h.label)}</b></div><p class="zlead">${esc(h.tone)}</p></div>
+    <div class="zfx">${[["Работа",h.work],["Деньги",h.money],["Силы",h.energy]].map(([k,v])=>`<div class="ztile zmini"><small>${k}</small><p>${esc(v)}</p></div>`).join("")}</div>
+    <div class="ztile"><small>${kind==="week"?"Благоприятные дни":"Удачные даты"}</small><div class="zdays">${h.days.map(x=>`<span>${esc(x)}</span>`).join("")}</div></div>
     <div class="zadv flat"><small>${kind==="week"?"Главное на неделе":"Главное в месяце"}</small><p>${esc(h.key)}</p></div>`;
 }
+function smooth(fn,after){if(document.startViewTransition&&!reducedMo()){try{const v=document.startViewTransition(fn);if(after)v.finished.then(after,after);return;}catch(e){}}fn();if(after)after();}
+/* swipe on a laptop: if the buttons end up under the tab bar, scroll just enough to show them */
+function revealDeck(){if(tab!=="found"||st.layout!=="swipe"||innerWidth<1000)return;const h=$(".swhint");if(!h)return;const r=h.getBoundingClientRect(),lim=innerHeight-104;if(r.bottom>lim)scrollBy({top:r.bottom-lim,behavior:reducedMo()?"auto":"smooth"});}
 function renderMagic(){
-  const p=P(),pool=myJobs().filter(visible).sort((a,b)=>(isFav(b)-isFav(a))||((APPLIED.includes(effStatus(b))?1:0)-(APPLIED.includes(effStatus(a))?1:0))).slice(0,3);
-  const job=mg.job&&jobs.find(j=>j.key===mg.job),sp=mg.spread,good=sp&&![7,10,12].includes(sp[2]);
-  const verdict=sp?(good?`ответ${job?" от "+esc(job.c):""} будет, и, похоже, хороший.`:`ответ${job?" от "+esc(job.c):""} будет, но понадобится терпение.`):"";
+  const p=P();
+  const sp=mg.spread,tq=TQ[mg.tq||0],lv=sp?tarotLevel(sp,mg.rev):2;
   const sign=p.zodiac||"",si=SIGNS.indexOf(sign),rn=((p.roles||[])[0]||p.role||"твоя работа").replace(/^(senior|lead|head of|junior|middle)\s+/i,"");
-  const rr=rng(sign+rn+today()),pct=sign?71+Math.floor(rng(sign+rn)()*28):0,bars=["Дедлайны","Созвоны","Команда","Удача"].map(x=>[x,35+Math.floor(rr()*65)]);
+  const rr=rng(sign+rn+today()),pct=sign?62+Math.floor(rng(sign+today()+"pct")()*36):0,bars=["Дедлайны","Созвоны","Команда","Удача"].map(x=>[x,35+Math.floor(rr()*65)]);
   const horo=sign?HORO[Math.floor(rng(sign+today())()*HORO.length)]:"",adv=sign?ADVICE[Math.floor(rng(sign+today()+"adv")()*ADVICE.length)]:"";
   const lr=rng(sign+today()+"luck"),lh=9+Math.floor(lr()*9),lm=["05","10","15","20","25","30","40","45","50","55"][Math.floor(lr()*10)],lc=LUCKC[Math.floor(lr()*LUCKC.length)];
-  const zt=mg.zt||"day",za=mg.zanim?"anim":"",zword=pct>=90?"Звёздный мэтч":pct>=80?"Отличная пара":"Сработаетесь";
+  const zt=mg.zt||"day",za=mg.zanim?"anim":"",zword=pct>=88?"Сильный день":pct>=76?"Хороший день":"Спокойный день",zdl=(d=>d[0].toUpperCase()+d.slice(1))(new Date().toLocaleDateString("ru-RU",{weekday:"long",day:"numeric",month:"long"})),zi=["day","week","month"].indexOf(zt);
   const picker=`<div class="chips zs">${SIGNS.map((x,k)=>`<button class="chip" data-zs="${x}" aria-pressed="${sign===x}"><i>${SIGNG[k]}</i>${x}</button>`).join("")}</div>`;
   return `<div class="wrap mgrid">
-  <section class="mhero"><h2>Магия</h2><p>Перерыв между откликами: таро, гороскоп, шар и печенька. Всё понарошку.</p></section>
-  <section class="mcard tarot"><div class="mh"><div><b>Ответит ли HR?</b><span>Три карты про отклик</span></div></div>
-    ${pool.length?`<div class="chips mjobs"><span class="small muted">Гадаем про</span><button class="chip" data-mjob="" aria-pressed="${!mg.job}">любую вакансию</button>${pool.map(j=>`<button class="chip" data-mjob="${j.key}" aria-pressed="${mg.job===j.key}">${esc(j.c.slice(0,22))}</button>`).join("")}</div>`:""}
+  <section class="mhero"><h2>Магия</h2><p>Перерыв между откликами: таро, гороскоп, шар и печенька.</p></section>
+  <section class="mcard tarot"><div class="mh"><div><b>Таро</b><span>Выбери вопрос и разложи три карты</span></div></div>
+    <div class="chips tqs" role="group" aria-label="Вопрос">${TQ.map((q,k)=>`<button class="chip" data-tq="${k}" aria-pressed="${(mg.tq||0)===k}">${q[0]}</button>`).join("")}</div>
     <div class="tspread ${mg.deal?"deal":""}">${(sp||[0,1,2]).map((i,k)=>tcard(i,k,!!sp,mg.deal)).join("")}</div>
-    ${sp?`<div class="tverdict ${mg.deal?"late":""}"><b>Вердикт карт:</b> ${verdict}</div>`:""}
-    <div class="row"><button class="btn" id="tarot" ${mg.busy?"disabled":""}>${sp?"Перетасовать":"Разложить карты"}</button></div></section>
+    ${sp?`<div class="tverdict v${lv} ${mg.deal?"late":""}"><small>${esc(tq[0])}</small><b>${TLV[lv]}</b><p>${esc(tq[1][lv])}</p></div>`:`<div class="tverdict empty"><small>${esc(tq[0])}</small><b>Карты в колоде</b><p>Разложи карты, и ответ появится здесь.</p></div>`}
+    <div class="row"><button class="btn" id="tarot" ${mg.busy?"disabled":""}>${sp?"Разложить заново":"Разложить карты"}</button></div></section>
   <section class="mcard zod"><div class="mh"><div><b>Гороскоп</b><span>Работа, деньги и силы по знаку</span></div></div>
-    ${sign?`<div class="zhead"><span class="zg">${SIGNG[si]}</span><div><b>${esc(sign)}</b><small>× ${esc(rn)}</small></div><button class="zchg" data-zchg aria-expanded="${mg.zpick}">${mg.zpick?"Готово":"Сменить"}</button></div>${mg.zpick?picker:""}
-    <div class="seg ztabs" role="group" aria-label="Период">${[["day","Сегодня"],["week","Неделя"],["month","Месяц"]].map(([k,l])=>`<button data-zt="${k}" aria-pressed="${zt===k}">${l}</button>`).join("")}</div>
-    ${zt==="day"?`<div class="zrow"><div class="zring ${za}" style="--p:${pct}"><b>${pct}%</b></div><div class="zbars ${za}"><b class="zw">${zword}</b>${bars.map(([k,v])=>`<div class="zbar"><span>${k}</span><i><em style="width:${v}%"></em></i><small>${v}%</small></div>`).join("")}</div></div>
-    <div class="zline"><small>Гороскоп на сегодня</small><p>${esc(horo)}</p></div>
-    <div class="zadv"><small>Напутствие дня</small><p>${esc(adv)}</p></div>
-    <div class="zluck"><span>Время для отклика <b>${lh}:${lm}</b></span><span>Цвет дня <b><i style="background:${lc[1]}"></i>${lc[0]}</b></span></div>`:zperHTML(horoPeriod(sign,zt),zt)}`:`<p class="small muted">Выбери знак.</p>${picker}`}</section>
+    ${sign?`<div class="zsel"><button class="zarr" data-zstep="-1" aria-label="Предыдущий знак">${ZCH(-1)}</button><button class="zcur" data-zchg aria-expanded="${mg.zpick}" aria-haspopup="true"><span class="zg">${SIGNG[si]}</span><span class="zn"><b>${esc(sign)}</b><small>${SIGND[si]}</small></span><i class="zdd">${ZCH(0)}</i></button><button class="zarr" data-zstep="1" aria-label="Следующий знак">${ZCH(1)}</button>${mg.zpick?`<div class="zpop ${mg.zpin?"in":""}" role="group" aria-label="Знак">${SIGNS.map((x,k)=>`<button data-zs="${x}" aria-pressed="${sign===x}"><i>${SIGNG[k]}</i>${x}</button>`).join("")}</div>`:""}</div>
+    <div class="seg ztabs" role="group" aria-label="Период"><i class="zind" style="--i:${zi}"></i>${[["day","Сегодня"],["week","Неделя"],["month","Месяц"]].map(([k,l])=>`<button data-zt="${k}" aria-pressed="${zt===k}">${l}</button>`).join("")}</div>
+    <div class="zbody">${zt==="day"?`<div class="ztile zrow"><div class="zring ${za}" style="--p:${pct}"><b>${pct}%</b></div><div class="zbars ${za}"><small class="zdl">${esc(zdl)}</small><b class="zw">${zword}</b>${bars.map(([k,v])=>`<div class="zbar"><span>${k}</span><i><em style="width:${v}%"></em></i><small>${v}%</small></div>`).join("")}</div></div>
+    <div class="ztile zline"><small>Гороскоп на сегодня</small><p>${esc(horo)}</p></div>
+    <div class="zpair"><div class="ztile zmini"><small>Время для отклика</small><b>${lh}:${lm}</b></div><div class="ztile zmini"><small>Цвет дня</small><b><i style="background:${lc[1]}"></i>${lc[0]}</b></div></div>
+    <div class="zadv flat"><small>Напутствие дня</small><p>${esc(adv)}</p></div>`:zperHTML(horoPeriod(sign,zt),zt)}</div>`:`<p class="small muted">Выбери знак.</p>${picker}`}</section>
   <section class="mcard ball"><div class="mh"><div><b>Шар судьбы</b><span>Задай вопрос и потряси</span></div></div>
     <div class="bqf"><input id="bq" type="text" maxlength="80" autocomplete="off" placeholder="Твой вопрос" value="${esc(mg.q)}" aria-label="Вопрос шару"><button class="btn" id="ball" ${mg.asking?"disabled":""}>Спросить</button></div>
     <div class="chips bqs">${BQ.map(q=>`<button class="chip" data-bq="${esc(q)}">${esc(q)}</button>`).join("")}</div>
@@ -2834,6 +3015,7 @@ function endGame(){
 /* Все клики, ввод, отправка форм, перетаскивание файлов (один общий обработчик) */
 document.addEventListener("click",async e=>{
   const T=x=>e.target.closest(x);let b;
+  if(mg.zpick&&!T(".zsel")){mg.zpick=false;const z=$(".zpop");if(z)z.remove();const c=$(".zcur");if(c)c.setAttribute("aria-expanded","false");}
   if(b=T("[data-rmrole]")){const p=P();p.roles=(p.roles||[]).filter(x=>x!==b.dataset.rmrole);saveProf();if(sheet)renderSheet();else renderOnb();render();return;}
   if(b=T("[data-addrole]")){const p=P();p.roles=[...new Set([...(p.roles||[]),b.dataset.addrole])];saveProf();if(sheet)renderSheet();else renderOnb();render();return;}
   if(b=T("[data-q]")){answerCard(+b.dataset.q);return;}
@@ -2841,6 +3023,7 @@ document.addEventListener("click",async e=>{
   if(b=T("[data-scount]")){const k=+b.dataset.scount,d=schedDraft||[...(P().sched||[9])];const pool=(d[0]||9)<15?[19,14,22,10,8,12,16]:[10,14,8,12,16,22,19];while(d.length<k){d.push(pool.find(x=>!d.includes(x)));}schedDraft=d.slice(0,k);renderSheet();return;}
   if(b=T("#schedsave")){saveSchedule(b);return;}
   if(b=T("#deadbtn")){reportDead(b.dataset.key);return;}
+  if(T("#deadq")){const d=$("#more");if(d){d.open=true;moreOpen=true;d.scrollIntoView({behavior:reducedMo()?"auto":"smooth",block:"center"});}return;}
   if(b=T("#alive")){reportAlive(b.dataset.key);return;}
   if(b=T("#similar")){const j=jobs.find(x=>x.key===b.dataset.key);if(j){st.q=j.role.replace(/\(.*?\)/g,"").replace(/\b(senior|lead|middle|junior|principal|staff|head of|sr\.?|jr\.?)\b/gi,"").replace(/\s+/g," ").trim();st.view="feed";st.tags.delete("closed");st.tags.delete("hidden");closeSheet();tab="found";saveUI();render();window.scrollTo(0,0);}return;}
   if(b=T("[data-swipe]")){commitSwipe(b.dataset.swipe);return;}
@@ -2848,7 +3031,7 @@ document.addEventListener("click",async e=>{
   if(b=T("[data-reason]")){setReason(b.dataset.key,b.dataset.reason);return;}
   if(b=T("[data-hide]")){e.stopPropagation();const k=b.dataset.hide,r=b.dataset.r||"";if(sheet==="job"){closeSheet();}hideJob(k,r);return;}
   if(b=T("[data-unhide]")){e.stopPropagation();unhide(b.dataset.unhide);return;}
-  if(b=T("[data-lay]")){st.layout=b.dataset.lay;saveUI();render();return;}
+  if(b=T("[data-lay]")){if(st.layout===b.dataset.lay)return;st.layout=b.dataset.lay;saveUI();smooth(render,revealDeck);return;}
   if(b=T("[data-fav]")){e.stopPropagation();const k=b.dataset.fav;saveMark(k,{fav:!(marks()[k]||{}).fav});return;}
   if(b=T("[data-open]")){const k=b.dataset.open;openKey=k;openSheet("job");if(!(marks()[k]||{}).seen)saveMark(k,{seen:1});return;}
   if(T("[data-close]")){if(sheet==="resume")grabResume(),saveProf();closeSheet();render();return;}
@@ -2887,13 +3070,14 @@ document.addEventListener("click",async e=>{
   if(b=T("[data-copy]")){const k=b.dataset.copy;let t="";if(k==="letter")t=$("#letter").textContent;else t=`Меняю работу с Блипом: его радар сам находит вакансии по миру под резюме. Заходи, тебе +50 монет на старте: ${APP_URL}#${b.dataset.code}`;try{await navigator.clipboard.writeText(t);toast("Скопировано");}catch(x){toast("Не дали скопировать, выдели текст вручную");}return;}
   if(b=T("[data-mjob]")){mg.job=b.dataset.mjob;render();return;}
   if(T("#tarot")){dealTarot();return;}
-  if(b=T("[data-zs]")){P().zodiac=b.dataset.zs;saveProf();mg.zpick=false;mg.zanim=true;render();mg.zanim=false;return;}
+  if(b=T("[data-zs]")){const z=b.dataset.zs,was=P().zodiac;P().zodiac=z;saveProf();mg.zpick=false;if(was===z){render();return;}mg.zanim=true;smooth(()=>{render();mg.zanim=false;});return;}
+  if(b=T("[data-zstep]")){const i=(SIGNS.indexOf(P().zodiac)+(+b.dataset.zstep)+12)%12;P().zodiac=SIGNS[i];saveProf();mg.zpick=false;mg.zanim=true;smooth(()=>{render();mg.zanim=false;});return;}
   if(T("#ball")){askBall(($("#bq")||{}).value||mg.q);return;}
   if(b=T("[data-bq]")){askBall(b.dataset.bq);return;}
   if(T("[data-ckopen]")){openCookie();render();mg.ckAnim=false;return;}
   if(T("#mcook")){openCookie();openSheet("cookie");render();mg.ckAnim=false;return;}
   if(T("[data-ckmore]")){if(spend(1)){const p=P();p.cookieN=(p.cookieN||1)+1;saveProf();mg.ckAnim=true;render();mg.ckAnim=false;}return;}
-  if(T("[data-zchg]")){mg.zpick=!mg.zpick;render();return;}   if(b=T("[data-zt]")){mg.zt=b.dataset.zt;render();return;}
+  if(T("[data-zchg]")){mg.zpick=!mg.zpick;mg.zpin=mg.zpick;render();mg.zpin=false;return;}   if(b=T("[data-tq]")){mg.tq=+b.dataset.tq;mg.spread=null;mg.rev=[];render();return;}   if(b=T("[data-zt]")){if(mg.zt===b.dataset.zt)return;mg.zt=b.dataset.zt;mg.zpick=false;smooth(render);return;}
   if(b=T("[data-radar]")){useRadar(b.dataset.radar);st.day="";st.unseen=false;render();return;}
   if(b=T("[data-nr]")){const i=$("#nrrole");if(i){i.value=b.dataset.nr;i.focus();}return;}
   if(T("#nrgo")){const role=(($("#nrrole")||{}).value||"").trim(),p=P();if(!role){$("#nrmsg").textContent="Напиши, кого ищет новый радар";return;}if(radars(p).length>=RADAR_MAX){closeSheet();return;}if(!spend(RADAR_PRICE))return;syncRadar(p);const id="r"+Date.now().toString(36);p.radars.push({id,roles:[role],countries:[...(p.countries||[])],formats:[...(p.formats||[])],focus:""});useRadar(id);closeSheet();tab="radar";saveUI();render();toast(`Радар «${radarName(p.radars.find(r=>r.id===id),p)}» готов. Включи его, и он поищет`);return;}
@@ -2925,6 +3109,7 @@ document.addEventListener("submit",e=>{
   if(e.target.id==="invform"){const v=$("#invname").value.trim();if(!v)return;const p=P();p.invites=[...(p.invites||[]),{name:v.slice(0,40),at:Date.now(),joined:false}];saveProf();renderSheet();}
 });
 document.addEventListener("keydown",e=>{
+  if(e.key==="Escape"&&mg.zpick&&!sheet){mg.zpick=false;render();const c=$(".zcur");if(c)c.focus();return;}
   if(e.key==="Enter"&&e.target.id==="bq"){e.preventDefault();askBall(e.target.value);return;}
   if(game&&game.mode==="scam"&&$("#qcard")){if(e.key==="ArrowLeft"){answerCard(1);return;}if(e.key==="ArrowRight"){answerCard(0);return;}}
   if(tab==="found"&&st.layout==="swipe"&&!sheet&&!/INPUT|TEXTAREA|SELECT/.test((e.target.tagName||""))){if(e.key==="ArrowRight"){commitSwipe("right");return;}if(e.key==="ArrowLeft"){commitSwipe("left");return;}}

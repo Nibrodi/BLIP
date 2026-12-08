@@ -10,14 +10,14 @@ R,tail=rules(css); assert ''.join(R)+tail==css and tail.strip()==''
 # ---------- zones ----------
 Z=['tokens','shell','ui','radar','game','found','job','resume','profile','magic','onboarding','system']
 KEY={
-'magic':'zper zlead zfx zdays ztabs #bq zhead zg zchg zrow zring zbars zw zline zadv zluck bqf bqs b8box b8w b8sh b8d b8q cap late ckpop ckfoot ckmore shuf deal crack mgrid mhero mstk mcard mh mtag mjobs tspread tslot tcard tback tface tsvg tm tverdict zs zres zpct zbar b8 ck ckt mfoot',
+'magic':'zsel zarr zcur zn zdd zpop zind zbody zdl tverdict trv tjob ztile zmini zpair zper zlead zfx zdays ztabs #bq zhead zg zchg zrow zring zbars zw zline zadv zluck bqf bqs b8box b8w b8sh b8d b8q cap late ckpop ckfoot ckmore shuf deal crack mgrid mhero mstk mcard mh mtag mjobs tspread tslot tcard tback tface tsvg tm tverdict zs zres zpct zbar b8 ck ckt mfoot',
 'shell':'topbar topin logo spacer coins coin me av tabs tab tabind wrap #main',
-'job':'jtop jm jco jchips jact jshare jwhy dbody why facts stpick letter deadbox alt more live',
+'job':'jgrid jf jopen jmeta jsec jlab jtop jm jco jchips jact jshare jwhy dbody why facts stpick letter deadbox alt more live',
 'game':'tgt popf qcard',
 'resume':'fb fbh fbs fx2 fbe score ring cl',
 'onboarding':'#onb steps hello nav ok drop',
 'profile':'face phead fc xl dayc dline dtr dpt dsm dcp credit accs acc achs ach shop item sw price lvl lvtop lvc lvbar lvsub lvinv fhint ptabs waves wavebox wrow slots slot sbar',
-'found':'frow fbl fph fg fmore fhs fhtop fst unc flay fside fmain fp fopt dayg dayh un unseen mt fhead fhero fstats sync dot bar search sortb fbtn grid card badge meta closed board col list lrowj ltags lact tail swipe deck dcard dinfo stamp dbtns db rbar learn lrow swhint none empty sk hs stats stat',
+'found':'noside fart frow fbl fph fg fmore fhs fhtop fst unc flay fside fmain fp fopt dayg dayh un unseen mt fhead fhero fstats sync dot bar search sortb fbtn grid card badge meta closed board col list lrowj ltags lact tail swipe deck dcard dinfo stamp dbtns db rbar learn lrow swhint none empty sk hs stats stat',
 'radar':'mcook mcs rtab rtabs rmr cgs rqs zones rgrid rhead rleft rright radar legend sweep scanning blip halo rcap rbtns hero where cta qbar task tck tt trw tgo lhint htop hst hlast beam peek pk pm pb btip rlab rq rqh rqg rqc rqin rqx rqok minis mini xp hi bento tile tl ts tbar hscroll nudge ni blk',
 'ui':'bd s t-l t-v t-p t-s bart bnr bt fic uic hrt h0 h1 btn chip chips panel f l row between lnk seg lay sh pill fav cov ib toast scrim sheet sx warn msg i3 kicker muted small',
 }

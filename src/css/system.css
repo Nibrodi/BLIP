@@ -144,3 +144,172 @@ h1,h2,h3,.mh b,.rqc b,.meta .role,.tt b,.dinfo h3,.tile.lilac strong,.lvtop b,.m
 .zdays small{flex-basis:100%;font-size:13px;font-weight:700;color:var(--mute)}
 .zdays span{background:rgba(255,255,255,.07);border-radius:999px;padding:7px 12px;font-size:13px;font-weight:700}
 .zadv.flat{transform:none}
+
+/* ==== batch 2026-12-08 16:30: comments on Magic, Found, radar, job sheet ==== */
+.mhero p{max-width:none}
+/* tarot: questions and honest answers */
+.chips.tqs .chip{font-size:14px}
+.tjob{display:flex;align-items:center;gap:10px;font-size:14px;color:var(--mute)}
+.tjob select.f{width:auto;min-height:40px;padding:6px 36px 6px 14px;border-radius:999px;font-size:14px;font-weight:600;color:#fff;background:rgba(255,255,255,.07) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 14px center;border:0;-webkit-appearance:none;appearance:none}
+.tjob select.f option{color:#071338}
+.tface.rev>svg,.tface.rev>img{transform:rotate(180deg)}
+.tslot .trv{display:block;text-align:center;font-size:12px;font-weight:700;color:#FF6FAE;margin-top:-4px}
+.tverdict{display:grid;gap:4px;text-align:left!important;padding:16px 20px;border-radius:20px}
+.tverdict small{font-size:13px;font-weight:700;opacity:.75}
+.tverdict b{font:700 22px/1.15 Unbounded,sans-serif;letter-spacing:-.02em;color:inherit}
+.tverdict p{margin:0;font-size:15px;line-height:1.45}
+.tverdict.v0,.tverdict.v1{background:var(--lime);color:var(--navy);box-shadow:none}
+.tverdict.v1{background:rgba(201,240,75,.14);color:#fff;box-shadow:inset 0 0 0 1.5px var(--lime)}
+.tverdict.v1 b{color:var(--lime)}
+.tverdict.v2{background:rgba(185,166,255,.14);color:#fff;box-shadow:inset 0 0 0 1.5px #B9A6FF}
+.tverdict.v2 b{color:#B9A6FF}
+.tverdict.v3{background:rgba(255,111,174,.12);color:#fff;box-shadow:inset 0 0 0 1.5px #FF6FAE}
+.tverdict.v3 b{color:#FF6FAE}
+.tverdict.v4{background:#FF6FAE;color:var(--navy);box-shadow:none}
+/* horoscope: small separate blocks */
+.ztile{display:grid;gap:6px;padding:14px 16px;border-radius:16px;background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px var(--line)}
+.ztile>small,.zmini small{font-size:13px;font-weight:700;color:var(--mute)}
+.ztile p{margin:0;font-size:14px;line-height:1.45}
+.ztile.zrow{display:grid;grid-template-columns:96px 1fr;gap:16px;align-items:center}
+.zpair{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.zmini b{font:700 18px/1.2 Unbounded,sans-serif;letter-spacing:-.02em;display:flex;align-items:center;gap:8px}
+.zmini b i{width:12px;height:12px;border-radius:50%;display:inline-block;flex:none}
+.zfx{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;padding:0;border:0;margin:0}
+.zdays{display:flex;flex-wrap:wrap;gap:6px}
+.zdays span{background:rgba(255,255,255,.08)}
+.zadv{border-radius:16px}
+/* Found hero picture */
+.fhero .fart{position:absolute;right:-6px;bottom:-56px;width:250px;height:230px;z-index:0;pointer-events:none}
+.fhead.compact .fhero .fart{display:none}
+@media(max-width:640px){.fhero .fart{width:170px;height:156px;right:-18px;bottom:-40px}}
+/* radar: blocks in the right column don't lift on hover (they were clipped by the scroll area) */
+body.rt .rright .nudge:hover,body.rt .rright .tile:hover,body.rt .rright .task:hover{transform:none}
+body.rt .rright .nudge:hover,body.rt .rright .tile:hover{filter:brightness(1.08)}
+.nudge.dayc{min-height:128px;padding:22px 22px 34px}
+/* smooth switches */
+.fhero{view-transition-name:fhero}
+.bar{view-transition-name:fbar}
+::view-transition-group(fhero){overflow:clip;border-radius:28px}
+::view-transition-group(*){animation-duration:.32s;animation-timing-function:cubic-bezier(.2,.8,.2,1)}
+/* job sheet */
+.sheet.job .dbody>h2{margin:12px 0 6px}
+.jgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:20px}
+.jf{display:grid;gap:4px;align-content:start;padding:12px 14px;border-radius:16px;background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px var(--line)}
+.jf small{font-size:13px;font-weight:700;color:var(--mute)}
+.jf b{font-size:15px;font-weight:700;line-height:1.3}
+.jf.sal{background:rgba(201,240,75,.12);box-shadow:inset 0 0 0 1px rgba(201,240,75,.3)}
+.jf.sal b{color:var(--lime)}
+.jact{margin:20px 0 0;gap:8px}
+.jact .jopen{flex:1 1 220px}
+.jmeta{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:12px;font-size:13px;color:var(--mute)}
+.jmeta .live{font-size:13px}
+.jshare{margin:16px 0 0}
+.jwhy{margin-top:24px}
+.jwhy p{margin:4px 0 8px}
+.jwhy .lnk{padding:4px 0;font-size:15px}
+.jwhy.plain{padding:0;background:none;box-shadow:none;margin-top:16px}
+.sheet.job .wavebox{margin-top:16px}
+.jsec{margin-top:24px;padding:20px;border-radius:20px;background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1px var(--line)}
+.jsec h3{font-size:18px;margin:0 0 4px}
+.jlab{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 12px;margin:18px 0 8px;font-size:13px;font-weight:700;color:var(--mute)}
+.jlab small{font-size:13px;font-weight:600}
+.jlab label{font:inherit;color:inherit}
+.jsec .jrow{margin-top:8px}
+.jsec textarea.f{min-height:96px}
+.sheet.job details.more{margin-top:12px}
+.sheet.job details.more:first-of-type{margin-top:24px}
+.hidebox{padding:0 12px 14px}
+@media(max-width:640px){
+ .jgrid{grid-template-columns:1fr 1fr}
+ .jact .btn{flex:1 1 0;min-width:0}
+ .jf.wide{grid-column:1/-1}
+ .jact .jopen{flex-basis:100%}
+ .jsec{padding:16px}
+ .tverdict b{font-size:20px}
+}
+@media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
+
+/* ==== patch33: tarot is the main block, horoscope sign bar, radar counter ==== */
+.tverdict.empty{background:rgba(255,255,255,.04);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.12);color:var(--mute)}
+.tverdict.empty b{color:#fff}
+.zsel{position:relative;display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:8px;align-items:center}
+.zarr{width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.07);color:#fff;display:grid;place-items:center;cursor:pointer;transition:background .15s}
+.zarr:hover{background:rgba(255,255,255,.13)}
+.zcur{display:flex;align-items:center;gap:12px;min-width:0;border:0;border-radius:var(--r-tile);background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px var(--line);padding:6px 14px 6px 6px;color:#fff;cursor:pointer;text-align:left;font:inherit;transition:background .15s}
+.zcur:hover,.zcur[aria-expanded=true]{background:rgba(255,255,255,.09)}
+.zcur .zg{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,#6446F0,#3B26AE);font-size:24px;flex:none}
+.zcur .zn{display:grid;gap:2px;min-width:0;flex:1}
+.zcur .zn b{font:700 var(--fs-d4)/1.15 Unbounded,sans-serif;letter-spacing:-.02em}
+.zcur .zn small{font-size:13px;font-weight:700;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.zcur .zdd{display:grid;color:var(--mute);transition:transform .2s;flex:none}
+.zcur[aria-expanded=true] .zdd{transform:rotate(180deg)}
+.zpop{position:absolute;z-index:20;top:calc(100% + 8px);left:0;right:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:10px;border-radius:var(--r-in);background:#14266A;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12),0 28px 56px -18px rgba(0,0,0,.75)}
+.zpop.in{animation:zpin .18s ease-out both}
+@keyframes zpin{from{opacity:0;transform:translateY(-6px)}}
+.zpop button{display:grid;justify-items:center;gap:4px;padding:10px 4px;border:0;border-radius:14px;background:rgba(255,255,255,.05);color:#fff;font:600 13px Manrope,sans-serif;cursor:pointer}
+.zpop button i{font-style:normal;font-size:20px;line-height:1}
+.zpop button:hover{background:rgba(255,255,255,.11)}
+.zpop button[aria-pressed=true]{background:var(--lime);color:var(--navy)}
+.seg.ztabs{position:relative;isolation:isolate}
+.seg.ztabs button,.seg.ztabs button[aria-pressed=true]{background:none!important;box-shadow:none!important;position:relative;z-index:1;transition:color .2s}
+.seg.ztabs button[aria-pressed=true]{color:var(--navy)}
+.zind{position:absolute;z-index:0;top:4px;bottom:4px;left:4px;width:calc((100% - 8px)/3);border-radius:999px;background:#fff;transform:translateX(calc(var(--i)*100%));view-transition-name:zind}
+.zbody{display:grid;gap:12px;view-transition-name:zbody}
+.zbars .zdl{font-size:13px;font-weight:700;color:var(--mute)}
+::view-transition-group(zbody){animation-duration:.3s}
+::view-transition-group(zind){animation-duration:.28s;animation-timing-function:cubic-bezier(.3,.8,.3,1)}
+::view-transition-old(zbody){animation:.16s ease-in both zout}
+::view-transition-new(zbody){animation:.24s ease-out .06s both zin}
+@keyframes zout{to{opacity:0}}
+@keyframes zin{from{opacity:0;transform:translateY(6px)}}
+@media(prefers-reduced-motion:reduce){.zpop.in{animation:none}::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
+/* radar counter as a neat badge on the bottom edge */
+.radar .rcap{bottom:0;transform:translate(-50%,50%);display:flex;align-items:center;gap:8px;padding:9px 16px 9px 13px;border-radius:999px;background:#0C1B4E;box-shadow:inset 0 0 0 1px rgba(255,255,255,.13),0 14px 30px -14px rgba(0,0,0,.8);opacity:1;color:rgba(255,255,255,.74);font-size:13px;font-weight:700;line-height:1}
+.radar .rcap::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 4px rgba(201,240,75,.16);flex:none}
+.radar .rcap strong{display:inline;font:700 20px/1 Unbounded,sans-serif;letter-spacing:-.02em;color:#fff}
+.scanning .rcap strong{color:var(--lime)}
+.hero .cta{margin-top:46px}
+@media(min-width:900px) and (min-height:680px){
+  body.rt .rgrid{--off:426px}
+  body.rt .rgrid.has-task{--off:542px}
+}
+.ztile{align-content:start}
+@media(max-width:640px){.zpair .zmini b{font-size:16px}}
+/* job sheet: way to the dead-link box right from the status */
+.jmeta .live .lnk{font-size:13px;font-weight:700;margin-left:4px;padding:0}
+/* desktop magic: tarot full width, horoscope + ball, cookie strip */
+@media(min-width:1000px){
+  .mgrid>.mcard.tarot{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);grid-template-rows:auto auto 1fr auto;column-gap:48px;row-gap:20px;align-items:start}
+  .mgrid>.mcard.tarot>.mh{grid-column:1;grid-row:1}
+  .mgrid>.mcard.tarot>.mh b{font-size:var(--fs-d2)}
+  .mgrid>.mcard.tarot>.tqs{grid-column:1;grid-row:2;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .mgrid>.mcard.tarot>.tqs .chip{justify-content:center;text-align:center}
+  .mgrid>.mcard.tarot>.tverdict{grid-column:1;grid-row:3}
+  .mgrid>.mcard.tarot>.row{grid-column:1;grid-row:4;margin-top:0;justify-content:flex-start}
+  .mgrid>.mcard.tarot>.tspread{grid-column:2;grid-row:1/5;gap:24px}
+  .mgrid>.mcard.tarot .tcard{width:min(100%,220px)}
+  .mgrid>.mcard.zod{grid-column:span 7}
+  .mgrid>.mcard.ball{grid-column:span 5;display:flex;flex-direction:column;gap:16px}
+  .mgrid>.mcard.ball>.b8box{margin-block:auto}
+  .mgrid>.mcard.cookie{grid-column:1/-1;flex-direction:row;align-items:center;gap:32px}
+  .mgrid>.mcard.cookie>.mh{flex:0 0 220px;align-self:center}
+  .mgrid>.mcard.cookie>.ck{margin:0;flex:none}
+  .mgrid>.mcard.cookie>.ckt{flex:0 1 auto;max-width:520px;text-align:left}
+  .mgrid>.mcard.cookie>.ckt.hint{background:none;color:var(--mute);transform:none;padding:0}
+  .mgrid>.mcard.cookie>:last-child{margin-bottom:0}
+  .mgrid .zfx{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .zpop{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+
+/* ==== patch33b: swipe on desktop: no filter column, deck centred, buttons at the sides, header stays put ==== */
+@media(min-width:1000px){
+  .bar.noside .fbtn{display:inline-flex}
+  .fmain .swipe{display:grid;grid-template-columns:minmax(0,1fr) 440px minmax(0,1fr);column-gap:32px;row-gap:14px;max-width:none;padding-block:24px 110px;align-items:center}
+  .fmain .swipe .deck{grid-column:2;grid-row:1;height:clamp(300px,calc(100svh - 540px),540px);min-height:0}
+  .fmain .swipe .dbtns{display:contents}
+  .fmain .swipe .db.no{grid-column:1;grid-row:1;justify-self:end;width:76px;height:76px}
+  .fmain .swipe .db.yes{grid-column:3;grid-row:1;justify-self:start;width:76px;height:76px}
+  .fmain .swipe .db.undo{grid-column:1;grid-row:2;justify-self:end}
+  .fmain .swipe .db.info{grid-column:3;grid-row:2;justify-self:start}
+  .fmain .swipe .swhint{grid-column:2;grid-row:2}
+}
