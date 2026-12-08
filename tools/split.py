@@ -15,14 +15,14 @@ KEY={
 'game':'tgt popf qcard',
 'resume':'fb fbh fbs fx2 fbe score ring cl',
 'onboarding':'#onb steps hello nav ok drop',
-'profile':'credit accs acc achs ach shop item sw price lvl lvtop lvc lvbar lvsub lvinv fhint ptabs waves wavebox wrow slots slot sbar',
+'profile':'dayc dline dtr dpt dsm dcp credit accs acc achs ach shop item sw price lvl lvtop lvc lvbar lvsub lvinv fhint ptabs waves wavebox wrow slots slot sbar',
 'found':'mt fhead fhero fstats sync dot bar search sortb fbtn grid card badge meta closed board col list lrowj ltags lact tail swipe deck dcard dinfo stamp dbtns db rbar learn lrow swhint none empty sk hs stats stat',
-'radar':'rqs zones rgrid rhead rleft rright radar legend sweep scanning blip halo rcap rbtns hero where cta qbar task tck tt trw tgo lhint htop hst hlast beam peek pk pm pb btip rlab rq rqh rqg rqc rqin rqx rqok minis mini xp hi bento tile tl ts tbar hscroll nudge ni blk',
-'ui':'s t-l t-v t-p t-s bart bnr bt fic uic hrt h0 h1 btn chip chips panel f l row between lnk seg lay sh pill fav cov ib toast scrim sheet sx warn msg i3 kicker muted small',
+'radar':'cgs rqs zones rgrid rhead rleft rright radar legend sweep scanning blip halo rcap rbtns hero where cta qbar task tck tt trw tgo lhint htop hst hlast beam peek pk pm pb btip rlab rq rqh rqg rqc rqin rqx rqok minis mini xp hi bento tile tl ts tbar hscroll nudge ni blk',
+'ui':'bd s t-l t-v t-p t-s bart bnr bt fic uic hrt h0 h1 btn chip chips panel f l row between lnk seg lay sh pill fav cov ib toast scrim sheet sx warn msg i3 kicker muted small',
 }
 PRI=['job','game','resume','onboarding','profile','found','radar','shell','ui']
 KF={'spin':'radar','ping':'radar','boop':'radar','bpop':'radar','beam':'radar','ring':'radar','hst':'radar','pk':'radar',
-    'tgt':'game','popf':'game','qin':'game','qt':'game','sheetup':'ui','fadein':'ui','popin':'ui','toastin':'ui','shim':'found','inr':'shell','inl':'shell'}
+    'tgt':'game','popf':'game','qin':'game','qt':'game','sheetup':'ui','fadein':'ui','popin':'ui','dpulse':'profile','toastin':'ui','shim':'found','inr':'shell','inl':'shell'}
 KS={z:set(v.split()) for z,v in KEY.items()}
 def toks(sel):
     return set(re.findall(r'\.([\w-]+)',sel))|set('#'+x for x in re.findall(r'#([\w-]+)',sel))

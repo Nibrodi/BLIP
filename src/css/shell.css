@@ -64,3 +64,4 @@
 @keyframes inr{from{opacity:0;transform:translateX(18px)}}
 @keyframes inl{from{opacity:0;transform:translateX(-18px)}}
 @media(prefers-reduced-motion:reduce){.tabind{transition:none}#main.in-r,#main.in-l{animation:none}}
+.tab[aria-pressed=true] .bd{fill:#fff}.tab[aria-pressed=true] .bd{fill:var(--navy)}

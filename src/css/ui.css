@@ -117,7 +117,8 @@ input.f,textarea.f,select.f,select.s{background:rgba(255,255,255,.07);border-col
 .sx{background:rgba(255,255,255,.08);color:#fff}
 .toast{background:#fff;color:var(--navy);border-radius:20px;font-weight:700}
 .sheet.tabbed{height:min(82svh,740px)}
-/* icons: UIcons (Flaticon), flat feature tiles, banner cards with a big glyph in the corner */
+/* icons: Блип line set, flat feature tiles, banner cards with a big glyph in the corner */
+.bd{fill:var(--lime)}.t-l .bd{fill:#fff}
 .uic{display:inline-block;vertical-align:middle;flex:none}
 .hrt .h1{display:none}
 .on .hrt .h0,[aria-pressed=true] .hrt .h0{display:none}

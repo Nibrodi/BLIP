@@ -5,7 +5,7 @@ document.addEventListener("click",async e=>{
   if(b=T("[data-addrole]")){const p=P();p.roles=[...new Set([...(p.roles||[]),b.dataset.addrole])];saveProf();if(sheet)renderSheet();else renderOnb();render();return;}
   if(b=T("[data-q]")){answerCard(+b.dataset.q);return;}
   if(b=T("#roleai")){suggestRoles(b);return;}
-  if(b=T("[data-scount]")){const k=+b.dataset.scount,d=schedDraft||[...(P().sched||[9])];const pool=[10,19,14,22,8,12,16];while(d.length<k){d.push(pool.find(x=>!d.includes(x)));}schedDraft=d.slice(0,k);renderSheet();return;}
+  if(b=T("[data-scount]")){const k=+b.dataset.scount,d=schedDraft||[...(P().sched||[9])];const pool=(d[0]||9)<15?[19,14,22,10,8,12,16]:[10,14,8,12,16,22,19];while(d.length<k){d.push(pool.find(x=>!d.includes(x)));}schedDraft=d.slice(0,k);renderSheet();return;}
   if(b=T("#schedsave")){saveSchedule(b);return;}
   if(b=T("#deadbtn")){reportDead(b.dataset.key);return;}
   if(b=T("#alive")){reportAlive(b.dataset.key);return;}
@@ -21,7 +21,7 @@ document.addEventListener("click",async e=>{
   if(T("[data-close]")){if(sheet==="resume")grabResume(),saveProf();closeSheet();render();return;}
   if(b=T("[data-tab]")){tab=b.dataset.tab;saveUI();render();window.scrollTo(0,0);return;}
   if(b=T("[data-rtab]")){if(sheet==="resume"){grabResume();saveProf();}rtab=b.dataset.rtab;renderSheet();return;}
-  if(b=T("[data-sheet]")){if(sheet==="resume")grabResume();if(b.dataset.sheet==="resume")rtab=b.dataset.rt||"cv";openSheet(b.dataset.sheet);return;}
+  if(b=T("[data-sheet]")){if(sheet==="resume")grabResume();if(b.dataset.s2){openSheet("schedule");schedDraft=[...(P().sched||[9])].slice(0,1).concat(+b.dataset.s2);renderSheet();return;}if(b.dataset.sheet==="resume")rtab=b.dataset.rt||"cv";openSheet(b.dataset.sheet);return;}
   if(b=T("[data-st]")){if(openKey)saveMark(openKey,{status:b.dataset.st});return;}
   if(b=T("[data-acc]")){switchAcc(b.dataset.acc);return;}
   if(T("#home")){e.preventDefault();tab="radar";saveUI();closeSheet();render();return;}

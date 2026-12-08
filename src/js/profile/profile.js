@@ -27,5 +27,5 @@ function renderProfile(){
   <div class="row" style="margin-top:14px"><input class="f" readonly value="${esc(APP_URL+"#"+code)}" aria-label="Ссылка-приглашение" style="flex:1 1 220px"><button class="btn" data-copy="invite" data-code="${code}">Скопировать</button></div>
   <form class="row" id="invform" style="margin-top:10px"><input class="f" id="invname" maxlength="40" placeholder="Имя друга, чтобы не забыть" style="flex:1 1 200px"><button class="btn ghost" type="submit">Добавить</button></form>
   <div class="minis">${(p.invites||[]).map((x,i)=>`<div class="mini" style="grid-template-columns:1fr auto;cursor:default"><div><div class="role">${esc(x.name)}</div><div class="co">${x.joined?"Пришёл · +50":"Ждём, пока пройдёт знакомство"}</div></div>${!x.joined&&acc==="test"?`<button class="chip" data-join="${i}">Тест: пришёл</button>`:""}</div>`).join("")}</div>`;
-  return sheetWrap(`<h2>Профиль</h2>${tabs}${body}<p class="credit">Иконки: UIcons от Flaticon</p>`,"tabbed");
+  return sheetWrap(`<h2>Профиль</h2>${tabs}${body}`,"tabbed");
 }

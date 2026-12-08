@@ -237,7 +237,7 @@
 .rqs input{font-weight:600}
 .rqin input::placeholder{color:rgba(255,255,255,.72);opacity:1}
 /* radar zones: lit inner circle = best match */
-.zones{pointer-events:none}
+.zones{pointer-events:none}.task .bart .bd{fill:var(--navy)}
 .nudge.bnr{display:block;text-align:left;padding:18px 150px 18px 20px;min-height:128px}
 .task .tgo{display:inline-flex;align-items:center;margin-top:10px;border-radius:999px;padding:9px 16px;font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;background:#fff;color:var(--navy)}
 .nudge[data-sheet=resume].bnr .pill,.task .tgo{background:var(--navy);color:#fff}
@@ -245,3 +245,8 @@
 .task.bnr .tt{position:relative;z-index:1}
 .task.bnr .tgo{justify-self:start;width:max-content;grid-column:auto}
 @media(max-width:520px){.nudge.bnr{padding-right:118px}.task.bnr{padding-right:112px;grid-template-columns:1fr}.task.bnr .tck{display:none}.task.bnr .tgo{grid-column:1}}
+/* countries tile: two-letter codes in overlapping dots */
+.cgs{display:flex;margin-top:7px}
+.cgs i{width:25px;height:25px;border-radius:50%;display:grid;place-items:center;font:800 9.5px/1 Manrope,sans-serif;letter-spacing:.03em;font-style:normal;color:var(--navy);box-shadow:0 0 0 2.5px #1b2a5d;margin-left:-3px}
+.cgs i:first-child{margin-left:0}
+.cgs .c0{background:var(--lime)}.cgs .c1{background:#B9A6FF}.cgs .c2{background:#96C8FF}.cgs .c3{background:#FF6FAE}.cgs .c4{background:#fff}
