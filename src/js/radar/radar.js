@@ -10,7 +10,17 @@ function blips(){
     return {j,h,x:200+Math.cos(ang)*r,y:200+Math.sin(ang)*r,c:j.m==="Высокое"?"var(--d1)":j.m==="Среднее"?"var(--d2)":"var(--d3)",fresh:!mark(j).seen&&effStatus(j)==="Новая"&&(dayIdx(j)===0||j.add===today()||(p.justFound||[]).includes(j.key))};
   });
 }
-function beam(){const d=scanning?2.4:8;const dl=((Date.now()%(d*1000))/1000).toFixed(2);return `<i class="beam" aria-hidden="true" style="-webkit-animation-duration:${d}s;animation-duration:${d}s;-webkit-animation-delay:-${dl}s;animation-delay:-${dl}s"></i>`;}
+/* the server search after a manual run: on while it goes (until rows arrive or 35 min), then a short "done" card */
+function runState(){if(acc!=="personal"||!lastRun||scanning)return null;const p=P();if(lastRunR&&p.ar&&lastRunR!==p.ar)return null;const now=Date.now(),el=now-lastRun;
+  if(runEnd&&runEnd.at===lastRun)return now-runEnd.t<15*60000?{done:true,n:runEnd.n,t:runEnd.t}:null;
+  if(el<SEARCH_MS)return {on:true,el};if(el<SEARCH_MS+15*60000)return {done:true,n:0,t:lastRun};return null;}
+function runMin(el){const m=Math.floor(el/60000);return m<1?"только что начал":"идёт "+m+" мин";}
+function runBox(rs){if(!rs)return "";
+  if(rs.on){const fr=Math.min(.96,Math.max(.03,rs.el/RUN_TYP));return `<div class="runbox" role="status"><div class="rbh"><span class="rspin" aria-hidden="true"></span><b>Радар ищет вакансии</b><span class="rbt" id="runel">${runMin(rs.el)}</span></div><div class="rprog" aria-hidden="true"><i style="animation-delay:-${(rs.el/1000).toFixed(1)}s;--p:${fr.toFixed(3)}"></i></div><p>${rs.el<RUN_TYP?"Обычно это 10–20 минут. Можно закрыть приложение, новые вакансии появятся здесь сами.":"Сегодня дольше обычного. Новые вакансии появятся здесь сами."}</p></div>`;}
+  return `<div class="runbox done" role="status"><div class="rbh"><span class="rok" aria-hidden="true">${li("check",14)}</span><b>${rs.n?"Поиск закончен: +"+plural(rs.n,"вакансия","вакансии","вакансий"):"Новых вакансий нет"}</b><span class="rbt">${rs.n?"в "+hhmm(rs.t):"искал с "+hhmm(rs.t)}</span></div>${rs.n?`<button class="lnk" data-tab="found">Смотреть ${li("arrow",16)}</button>`:`<p>Если что-то найдётся позже, появится здесь.</p>`}</div>`;}
+setInterval(()=>{const e=document.getElementById("runel");if(e&&lastRun)e.textContent=runMin(Date.now()-lastRun);},30000);
+Object.assign(LN,{check:"<path d=\"M5 12.5l4.5 4.5L19 7.5\"/>"});
+function beam(seek){const d=scanning?2.4:seek?4:8;const dl=((Date.now()%(d*1000))/1000).toFixed(2);return `<i class="beam" aria-hidden="true" style="-webkit-animation-duration:${d}s;animation-duration:${d}s;-webkit-animation-delay:-${dl}s;animation-delay:-${dl}s"></i>`;}
 function radarSVG(small){
   const b=small?[]:blips();
   return `<svg viewBox="0 0 400 400" aria-hidden="${small?"true":"false"}" role="${small?"presentation":"group"}" aria-label="Радар: ${b.length} целей">
@@ -60,7 +70,8 @@ function renderRadar(){
   const last=acc==="personal"?(lastRun||p.lastScan):p.lastScan;
   const fresh=myJobs().filter(visible).sort((x,y)=>(y.add||"").localeCompare(x.add||"")||({"Высокое":0,"Среднее":1}[x.m]??2)-({"Высокое":0,"Среднее":1}[y.m]??2)).slice(0,4);
   const capped=acc==="personal"&&p.runDay===today()&&(p.runN||0)>=RUN_CAP;
-  const label=scanning?(radars(p).length>1?`Ищет «${radarName(radars(p).find(r=>r.id===p.ar)||{},p)}»…`:"Радар ищет…"):capped?"Лимит поисков на сегодня":cooling?(p.boosts?"Искать сейчас с бустом":"Радар ищет до "+hhmm(lastRun+COOLDOWN)):p.focus?"Искать «"+esc(p.focus.slice(0,22))+"»":"Включить радар";
+  const rs=runState(),seek=!!(rs&&rs.on);
+  const label=scanning?(radars(p).length>1?`Ищет «${radarName(radars(p).find(r=>r.id===p.ar)||{},p)}»…`:"Радар ищет…"):capped?"Лимит поисков на сегодня":cooling?(p.boosts?"Искать сейчас с бустом":"Следующий поиск в "+hhmm(lastRun+COOLDOWN)):p.focus?"Искать «"+esc(p.focus.slice(0,22))+"»":"Включить радар";
   const rl=p.roles||[],rtxt=rl.length?rl[0]+(rl.length>1?" и ещё\u00a0"+(rl.length-1):""):"";
   const where=sel.length||rl.length?`<span>Ищем:</span> <b>${esc([rtxt,sel.slice(0,2).join(", ")+(sel.length>2?" и ещё "+(sel.length-2):"")].filter(Boolean).join(", "))}</b>`:`<b>Выбери должности и страны</b>`;
   const e=economy(),open=myJobs().filter(visible),freshN=open.filter(j=>j.add===today()||(p.justFound||[]).includes(j.key)).length;
@@ -78,9 +89,9 @@ function renderRadar(){
   else cv=`<button class="nudge bnr" data-sheet="resume" data-rt="fb"><span class="bt"><b>Резюме загружено</b><span class="small muted">${esc(p.resume.name)}, разбора ещё нет</span><span class="pill">Разобрать</span></span>${bart("sparkles","v")}</button>`;
   return `<div class="wrap rgrid${task?" has-task":""}">${task}${radarTabs()}
   <section class="rleft">
-    <div class="hero"><div class="htop"><span>${esc((d=>d[0].toUpperCase()+d.slice(1))(new Date().toLocaleDateString("ru-RU",{weekday:"long",day:"numeric",month:"long"})))}</span><span class="hrt">${!cookieOpen()&&P().onboarded?`<button class="mcook" id="mcook" aria-label="Печенька с предсказанием"><span class="mcs" style="animation-delay:${-(Date.now()%5000)/1000}s">${cookieSVG(34)}</span><em style="animation-delay:${-(Date.now()%5000)/1000}s">открой меня</em></button>`:""}${p.boosts?`<span class="hboost" title="Буст: один поиск без паузы в 10 минут, не сгорает">${li("bolt",14)}<span class="hbw">Буст</span>${p.boosts>1?" ×"+p.boosts:""}</span>`:""}<span class="hst ${scanning?"on":""}"><i></i>${scanning?"Ищет":"Готов"}</span></span></div><div class="radar ${esc(p.skin||"classic")} ${scanning?"scanning":""}" id="radar">${skinDeco(p.skin)}${radarSVG(false)}${beam()}${peek&&!scanning?peekHTML():""}<div class="rcap">${scanning?`<strong id="gs">${game?game.score:0}</strong>${game&&game.mode==="scam"?"угадано":"поймано офферов"}`:`<strong>${b.length}</strong>${b.length?"на радаре":"пока пусто"}`}</div></div>
+    <div class="hero"><div class="htop"><span>${esc((d=>d[0].toUpperCase()+d.slice(1))(new Date().toLocaleDateString("ru-RU",{weekday:"long",day:"numeric",month:"long"})))}</span><span class="hrt">${!cookieOpen()&&P().onboarded?`<button class="mcook" id="mcook" aria-label="Печенька с предсказанием"><span class="mcs" style="animation-delay:${-(Date.now()%5000)/1000}s">${cookieSVG(34)}</span><em style="animation-delay:${-(Date.now()%5000)/1000}s">открой меня</em></button>`:""}${p.boosts?`<span class="hboost" title="Буст: один поиск без паузы в 10 минут, не сгорает">${li("bolt",14)}<span class="hbw">Буст</span>${p.boosts>1?" ×"+p.boosts:""}</span>`:""}<span class="hst ${scanning||seek?"on":""}"><i></i>${scanning||seek?"Ищет":"Готов"}</span></span></div><div class="radar ${esc(p.skin||"classic")} ${scanning?"scanning":""} ${seek?"seeking":""}" id="radar" ${seek?`style="--rph:-${((Date.now()%3200)/1000).toFixed(2)}s"`:""}>${skinDeco(p.skin)}${radarSVG(false)}${beam(seek)}${peek&&!scanning?peekHTML():""}<div class="rcap">${scanning?`<strong id="gs">${game?game.score:0}</strong>${game&&game.mode==="scam"?"угадано":"поймано офферов"}`:seek?(b.length?`<strong>${b.length}</strong>на радаре, ищет ещё`:`<span class="rspin" aria-hidden="true"></span>ищет вакансии`):`<strong>${b.length}</strong>${b.length?"на радаре":"пока пусто"}`}</div></div>
     <div class="cta"><button class="btn big wide" id="scan" ${scanning||capped||cooling&&!p.boosts?"disabled":""}>${label}</button>
-      <div class="msg" id="scanmsg">${esc(busy)}</div><div class="hlast">${last?"Последний поиск в "+hhmm(last):"Радар ещё не включали"}</div></div></div>
+      ${runBox(rs)}<div class="msg" id="scanmsg">${esc(busy)}</div>${rs?"":`<div class="hlast">${last?"Последний поиск в "+hhmm(last):"Радар ещё не включали"}</div>`}</div></div>
   </section>
   <section class="rright">
     ${waveBlock(p)}

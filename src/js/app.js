@@ -11,6 +11,7 @@ function fRender(){
 }
 function render(){
   const p=P(),e=economy();
+  {const r=runState();document.body.classList.toggle("rseek",scanning||!!(r&&r.on));}
   $("#coinsN").textContent=e.coins;
   $("#meAv").innerHTML=faceSVG(faceSeed(p),32);$("#meAv").className="av fc";
   $("#meName").textContent=acc==="test"?"Тестовый":"Личный";

@@ -18,7 +18,7 @@ KEY={
 'onboarding':'#onb steps hello nav ok drop',
 'profile':'invh cvp cvr cvi cvwho invf inv invl face phead fc xl dayc dline dtr dpt dsm dcp credit accs acc achs ach shop item sw price lvl lvtop lvc lvbar lvsub lvinv fhint ptabs waves wavebox wrow slots slot sbar',
 'found':'dtab dtabs mtog fbento fbig fbn frg fminis fmi fdays fdc fmx mrow mrl mch salt cw lsal swk swc fnew fd fview fswipe fsi fsum info noside fart frow fbl fph fg fmore fhs fhtop fst unc flay fside fmain fp fopt dayg dayh un unseen mt fhead fhero fstats sync dot bar search sortb fbtn grid card badge meta closed board col list lrowj ltags lact tail swipe deck dcard dinfo stamp dbtns db rbar learn lrow swhint none empty sk hs stats stat',
-'radar':'rtx hasx rticks hboost hbw rqplus nring bdot mcook mcs rtab rtabs rmr cgs rqs zones rgrid rhead rleft rright radar legend sweep scanning blip halo rcap rbtns hero where cta qbar task tck tt trw tgo lhint htop hst hlast beam peek pk pm pb btip rlab rq rqh rqg rqc rqin rqx rqok minis mini xp hi bento tile tl ts tbar hscroll nudge ni blk',
+'radar':'runbox rbh rspin rprog rok seeking rseek rtx hasx rticks hboost hbw rqplus nring bdot mcook mcs rtab rtabs rmr cgs rqs zones rgrid rhead rleft rright radar legend sweep scanning blip halo rcap rbtns hero where cta qbar task tck tt trw tgo lhint htop hst hlast beam peek pk pm pb btip rlab rq rqh rqg rqc rqin rqx rqok minis mini xp hi bento tile tl ts tbar hscroll nudge ni blk',
 'ui':'danger cost sfree bd s t-l t-v t-p t-s bart bnr bt fic uic hrt h0 h1 btn chip chips panel f l row between lnk seg lay sh pill fav cov ib toast scrim sheet sx warn msg i3 kicker muted small',
 }
 PRI=['magic','job','game','resume','onboarding','profile','found','radar','shell','ui']
