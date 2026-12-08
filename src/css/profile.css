@@ -92,3 +92,14 @@
 .dayc:hover .dpt.add i,.dayc:focus-visible .dpt.add i{background:#B9A6FF;color:var(--navy);border-style:solid}
 @keyframes dpulse{0%{box-shadow:0 0 0 0 rgba(185,166,255,.45)}70%,100%{box-shadow:0 0 0 10px rgba(185,166,255,0)}}
 @media(prefers-reduced-motion:reduce){.dpt.add i{animation:none}}
+/* ---- batch 2026-12-08 13:20: rounded corners in one system, Found digest, day groups, filters at the left ---- */
+.nudge.dayc{border-radius:28px}
+/* ---- funny faces ---- */
+.av.fc{background:rgba(255,255,255,.08);box-shadow:none;overflow:hidden;padding:0;border:0}
+.av.fc svg{width:100%;height:100%;display:block}
+.phead{display:flex;align-items:center;gap:14px;margin:2px 0 16px}
+.phead>div{flex:1;display:grid;gap:2px}.phead b{font:700 17px Unbounded,sans-serif;letter-spacing:-.02em}.phead small{color:var(--mute);font-size:13px}
+.av.fc.xl{width:60px;height:60px;cursor:pointer;transition:transform .2s}
+.av.fc.xl:hover{transform:rotate(-8deg) scale(1.05)}
+.phead .chip{display:inline-flex;align-items:center;gap:6px}
+.minis .av.fc{width:36px;height:36px}

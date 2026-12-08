@@ -34,9 +34,18 @@ const foundTime=j=>j.found||(P().foundAt||{})[j.key]||(/^\d{4}-\d\d-\d\d$/.test(
 const isOld=j=>{const t=foundTime(j);return !!t&&effStatus(j)==="Новая"&&!isFav(j)&&Date.now()-t>LIFE_DAYS*864e5;};
 const isArchived=j=>isClosed(j)||isOld(j);
 const visible=j=>!isArchived(j)&&!isHidden(j);
+/* day the radar found it: 0 today, 1 yesterday, 2 the day before, 3 earlier */
+const dayIdx=j=>{const t=foundTime(j);if(!t)return 3;const a=new Date(),b=new Date(t);a.setHours(0,0,0,0);b.setHours(0,0,0,0);return Math.min(3,Math.max(0,Math.round((a-b)/864e5)));};
+const dayName=i=>["Сегодня","Вчера","Позавчера"][i]||"Раньше";
+/* Катерина: highlight vacancies I have not opened when a day has passed since the radar found them */
+const unseen=j=>!mark(j).seen&&visible(j)&&effStatus(j)==="Новая"&&dayIdx(j)>=1;
+function unseenText(j){const left=LIFE_DAYS*864e5-(Date.now()-foundTime(j));return left>0&&left<864e5?"Не открыта · уйдёт через "+Math.max(1,Math.round(left/36e5))+" ч":"Не открыта";}
 function inSel(j,sel){return j.countries.some(c=>sel.includes(c))||(j.any&&sel.includes("Удалёнка отовсюду"))||(j.eu&&sel.some(c=>EU.has(c)));}
-function myJobs(){return acc==="personal"?jobs:jobs.filter(j=>P().found.includes(j.key));}
-
+function baseJobs(){return acc==="personal"?jobs:jobs.filter(j=>P().found.includes(j.key));}
+function myJobs(){const b=baseJobs(),p=P();return p.radars&&p.radars.length>1?b.filter(j=>radarOf(j,p)===p.ar):b;}
+/* several radars (Катерина: a designer radar and a product-manager radar side by side, not in one pile; extra radars for coins).
+   The active radar's settings live in p.roles/countries/formats/focus as before, so search and the task keep working; p.radars keeps each radar's copy.
+   A vacancy belongs to the radar whose roles match its title best. */
 function initials(name){if(/скрыта|NDA|рекрутер/i.test(name))return "NDA";const w=name.replace(/\(.*?\)/g,"").replace(/[«»".]/g," ").trim().split(/[\s\-]+/).filter(Boolean);if(!w.length)return "?";return (w.length>1&&w[0].length<=6?w[0][0]+w[1][0]:w[0].slice(0,2)).toUpperCase();}
 function cover(j){
   let s=0;for(const ch of j.c+j.role)s=(s*31+ch.charCodeAt(0))%2147483647;s=s||7;

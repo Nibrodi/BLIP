@@ -2,7 +2,7 @@
 let ptab="progress";
 function renderProfile(){
   const e=economy(),p=P(),code="invite-"+hash(acc+(p.name||"x")).slice(1,7);
-  const accBtn=(a,lab,sub)=>{const pr=profs[a],ea=economy(a);return `<button class="acc" data-acc="${a}" aria-pressed="${acc===a}"><span class="row"><span class="av ${a==="test"?"t":""}">${esc((pr.name||"Т")[0].toUpperCase())}</span><b>${lab}</b></span><small>${esc(pr.name||sub)} · ${ea.coins} монет</small></button>`;};
+  const accBtn=(a,lab,sub)=>{const pr=profs[a],ea=economy(a);return `<button class="acc" data-acc="${a}" aria-pressed="${acc===a}"><span class="row"><span class="av fc">${faceSVG(faceSeed(pr,a),30)}</span><b>${lab}</b></span><small>${esc(pr.name||sub)} · ${ea.coins} монет</small></button>`;};
   const tabs=`<div class="seg ptabs" role="group" aria-label="Раздел профиля">${[["progress","Прогресс"],["shop","Магазин"],["friends","Друзья"]].map(([k,l])=>`<button data-ptab="${k}" aria-pressed="${ptab===k}">${l}</button>`).join("")}</div>`;
   const pct=e.to?Math.round((e.xp-e.from)/(e.to-e.from)*100):100,next=e.to?LEVELS[e.li+1][1]:"";
   let body="";
@@ -17,7 +17,7 @@ function renderProfile(){
     <h3 class="sh">Настройки</h3><div class="row"><button class="btn ghost" data-sheet="resume">Резюме</button><button class="btn ghost" data-sheet="countries">Должности и страны</button><button class="btn ghost" data-sheet="schedule">Автопоиск</button><button class="btn ghost" id="reonb">Знакомство заново</button></div>
     <h3 class="sh">Аккаунт</h3><div class="accs">${accBtn("personal","Личный","Катерина")}${accBtn("test","Тестовый","Новый пользователь")}</div>${acc==="test"?`<div class="row" style="margin-top:10px"><button class="btn ghost" id="wipe">Сбросить тестовый</button></div>`:""}`;
   else if(ptab==="shop")body=`<div class="between" style="margin-top:4px"><span class="small muted">Монетки дают за отклики, собеседования, офферы, ачивки и друзей</span><span class="price"><i class="coin"></i>${e.coins}</span></div>
-  <h3 class="sh">Скины радара</h3><div class="shop">${SKINS.map(([id,name,desc,price])=>{const own=(p.owned||[]).includes(id);return `<div class="item"><span class="sw">${skinIco(id)}</span><div><b>${esc(name)}</b><span>${esc(desc)}</span></div>${p.skin===id?`<span class="small ok">Надет</span>`:own?`<button class="chip" data-skin="${id}">Надеть</button>`:`<button class="chip" data-buy="${id}" data-price="${price}"><i class="coin"></i>${price}</button>`}</div>`;}).join("")}</div>
+  <h3 class="sh">Скины радара</h3><div class="shop">${SKINS.map(([id,name,desc,price])=>{const own=(p.owned||[]).includes(id);return `<div class="item"><span class="sw">${skinIco(id)}</span><div><b>${esc(name)}</b><span>${esc(desc)}</span></div>${p.skin===id?`<span class="small ok">Применён</span>`:own?`<button class="chip" data-skin="${id}">Применить</button>`:`<button class="chip" data-buy="${id}" data-price="${price}"><i class="coin"></i>${price}</button>`}</div>`;}).join("")}</div>
   <h3 class="sh">Полезное</h3><div class="shop">
     <div class="item"><span class="sw">${ico("bolt",52)}</span><div><b>Буст радара</b><span>Поиск без ожидания 10 минут${p.boosts?` · в запасе ${p.boosts}`:""}</span></div><button class="chip" data-buy="boost" data-price="40"><i class="coin"></i>40</button></div>
     <div class="item"><span class="sw">${ico("lens",52)}</span><div><b>Глубокий разбор резюме</b><span>Правки с примерами строк</span></div><button class="chip" data-sheet="resume" data-rt="fb"><i class="coin"></i>80</button></div>
@@ -26,6 +26,7 @@ function renderProfile(){
   else body=`<div class="fhint">${ico("gift",56)}<div><b>+50 монет за друга</b><div class="small muted">Друг получает +50 на старте, а ты, когда он пройдёт знакомство.</div></div></div>
   <div class="row" style="margin-top:14px"><input class="f" readonly value="${esc(APP_URL+"#"+code)}" aria-label="Ссылка-приглашение" style="flex:1 1 220px"><button class="btn" data-copy="invite" data-code="${code}">Скопировать</button></div>
   <form class="row" id="invform" style="margin-top:10px"><input class="f" id="invname" maxlength="40" placeholder="Имя друга, чтобы не забыть" style="flex:1 1 200px"><button class="btn ghost" type="submit">Добавить</button></form>
-  <div class="minis">${(p.invites||[]).map((x,i)=>`<div class="mini" style="grid-template-columns:1fr auto;cursor:default"><div><div class="role">${esc(x.name)}</div><div class="co">${x.joined?"Пришёл · +50":"Ждём, пока пройдёт знакомство"}</div></div>${!x.joined&&acc==="test"?`<button class="chip" data-join="${i}">Тест: пришёл</button>`:""}</div>`).join("")}</div>`;
-  return sheetWrap(`<h2>Профиль</h2>${tabs}${body}`,"tabbed");
+  <div class="minis">${(p.invites||[]).map((x,i)=>`<div class="mini" style="grid-template-columns:auto 1fr auto;cursor:default"><span class="av fc">${faceSVG("friend"+x.name,36)}</span><div><div class="role">${esc(x.name)}</div><div class="co">${x.joined?"Пришёл · +50":"Ждём, пока пройдёт знакомство"}</div></div>${!x.joined&&acc==="test"?`<button class="chip" data-join="${i}">Тест: пришёл</button>`:""}</div>`).join("")}</div>`;
+  const head=`<div class="phead"><button class="av fc xl" id="reface" aria-label="Новая мордочка" title="Новая мордочка">${faceSVG(faceSeed(p),60)}</button><div><b>${esc(p.name||"Без имени")}</b><small>${acc==="test"?"Тестовый аккаунт":"Личный аккаунт"}</small></div><button class="chip" id="reface2">${li("shuffle",16)}Новая мордочка</button></div>`;
+  return sheetWrap(`<h2>Профиль</h2>${head}${tabs}${body}`,"tabbed");
 }

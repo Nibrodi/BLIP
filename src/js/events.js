@@ -17,7 +17,7 @@ document.addEventListener("click",async e=>{
   if(b=T("[data-unhide]")){e.stopPropagation();unhide(b.dataset.unhide);return;}
   if(b=T("[data-lay]")){st.layout=b.dataset.lay;saveUI();render();return;}
   if(b=T("[data-fav]")){e.stopPropagation();const k=b.dataset.fav;saveMark(k,{fav:!(marks()[k]||{}).fav});return;}
-  if(b=T("[data-open]")){openKey=b.dataset.open;openSheet("job");return;}
+  if(b=T("[data-open]")){const k=b.dataset.open;openKey=k;openSheet("job");if(!(marks()[k]||{}).seen)saveMark(k,{seen:1});return;}
   if(T("[data-close]")){if(sheet==="resume")grabResume(),saveProf();closeSheet();render();return;}
   if(b=T("[data-tab]")){tab=b.dataset.tab;saveUI();render();window.scrollTo(0,0);return;}
   if(b=T("[data-rtab]")){if(sheet==="resume"){grabResume();saveProf();}rtab=b.dataset.rtab;renderSheet();return;}
@@ -52,13 +52,30 @@ document.addEventListener("click",async e=>{
   if(b=T("[data-buy]")){const id=b.dataset.buy,pr=+b.dataset.price;if(!spend(pr))return;const p=P();if(id==="boost"){p.boosts=(p.boosts||0)+1;toast("Буст в запасе");}else{p.owned=[...new Set([...(p.owned||[]),id])];p.skin=id;toast("Скин надет");}saveProf();renderSheet();render();return;}
   if(b=T("[data-join]")){const p=P();p.invites[+b.dataset.join].joined=true;saveProf();renderSheet();render();return;}
   if(b=T("[data-copy]")){const k=b.dataset.copy;let t="";if(k==="letter")t=$("#letter").textContent;else t=`Меняю работу с Блипом: его радар сам находит вакансии по миру под резюме. Заходи, тебе +50 монет на старте: ${APP_URL}#${b.dataset.code}`;try{await navigator.clipboard.writeText(t);toast("Скопировано");}catch(x){toast("Не дали скопировать, выдели текст вручную");}return;}
-  if(b=T("[data-m]")){st.m=b.dataset.m;render();return;}
-  if(b=T("[data-v]")){st.view=b.dataset.v;saveUI();render();return;}
+  if(b=T("[data-mjob]")){mg.job=b.dataset.mjob;render();return;}
+  if(T("#tarot")){const d=[...TAROT.keys()];for(let i=d.length-1;i>0;i--){const k=Math.floor(Math.random()*(i+1));[d[i],d[k]]=[d[k],d[i]];}mg.spread=d.slice(0,3);render();return;}
+  if(b=T("[data-zs]")){P().zodiac=b.dataset.zs;saveProf();render();return;}
+  if(T("#ball")){let a;do{a=BALL[Math.floor(Math.random()*BALL.length)];}while(a===mg.ball&&BALL.length>1);mg.ball=a;mg.shake++;render();setTimeout(()=>{const x=$(".b8");if(x)x.classList.remove("shake");},700);return;}
+  if(T("#cookie")){const p=P();if(p.cookieDay!==today()){p.cookieDay=today();saveProf();render();}return;}
+  if(b=T("[data-radar]")){useRadar(b.dataset.radar);st.day="";st.unseen=false;render();return;}
+  if(b=T("[data-nr]")){const i=$("#nrrole");if(i){i.value=b.dataset.nr;i.focus();}return;}
+  if(T("#nrgo")){const role=(($("#nrrole")||{}).value||"").trim(),p=P();if(!role){$("#nrmsg").textContent="Напиши, кого ищет новый радар";return;}if(radars(p).length>=RADAR_MAX){closeSheet();return;}if(!spend(RADAR_PRICE))return;syncRadar(p);const id="r"+Date.now().toString(36);p.radars.push({id,roles:[role],countries:[...(p.countries||[])],formats:[...(p.formats||[])],focus:""});useRadar(id);closeSheet();tab="radar";saveUI();render();toast(`Радар «${radarName(p.radars.find(r=>r.id===id),p)}» готов. Включи его, и он поищет`);return;}
+  if(T("#rmgo")){const p=P(),R=radars(p);if(R.length<2){closeSheet();return;}const cur=p.ar;useRadar(R.find(r=>r.id!==cur).id);p.radars=p.radars.filter(r=>r.id!==cur);saveProf();closeSheet();render();toast("Радар снят");return;}
+  if(T("#reface")||T("#reface2")){const p=P();p.face=Math.random().toString(36).slice(2,10);saveProf();render();renderSheet();return;}
+  if(T("#sharebtn")){shareOpen=!shareOpen;renderSheet();if(shareOpen){const t=$("#sharetxt");if(t)t.focus();}return;}
+  if(b=T("#sharetg")){const t=$("#sharetxt"),j=jobs.find(x=>x.key===openKey);if(t&&j){const u=safeUrl(j.url);b.href="https://t.me/share/url?url="+encodeURIComponent(u)+"&text="+encodeURIComponent(t.value.replace(u,"").replace(/\n{3,}/g,"\n\n").trim());}return;}
+  if(T("#sharecopy")){const t=$("#sharetxt");if(t){try{await navigator.clipboard.writeText(t.value);toast("Сообщение скопировано");}catch(x){t.select();try{document.execCommand("copy");toast("Сообщение скопировано");}catch(y){toast("Выдели текст и скопируй вручную");}}}return;}
+  if(T("#sharesys")){const t=$("#sharetxt");if(t&&navigator.share){try{await navigator.share({text:t.value});}catch(x){}}return;}
+  if(b=T("[data-day]")){const d=b.dataset.day;st.day=b.classList.contains("fst")&&st.day===d?"":d;render();return;}
+  if(T("[data-un]")){st.unseen=!st.unseen;render();return;}
+  if(T("[data-allc]")){st.allC=!st.allC;render();return;}
+  if(b=T("[data-m]")){st.m=b.classList.contains("fst")&&st.m===b.dataset.m?"":b.dataset.m;render();return;}
+  if(b=T("[data-v]")){st.view=b.classList.contains("fst")&&st.view===b.dataset.v?"feed":b.dataset.v;saveUI();render();return;}
   if(b=T("[data-t]")){const k=b.dataset.t;st.tags.has(k)?st.tags.delete(k):st.tags.add(k);render();return;}
   if(b=T("[data-fc]")){st.country=b.dataset.fc;render();return;}
   if(b=T("[data-sort]")){st.sort=b.dataset.sort;saveUI();render();return;}
-  if(b=T("[data-rm]")){const k=b.dataset.rm;if(k==="m")st.m="";else if(k==="c")st.country="";else st.tags.delete(k.slice(2));render();return;}
-  if(T("#freset")){st.m="";st.country="";st.tags.clear();render();return;}
+  if(b=T("[data-rm]")){const k=b.dataset.rm;if(k==="d")st.day="";else if(k==="un")st.unseen=false;else if(k==="m")st.m="";else if(k==="c")st.country="";else st.tags.delete(k.slice(2));render();return;}
+  if(T("#freset")){st.m="";st.country="";st.day="";st.unseen=false;st.tags.clear();render();return;}
   if(T("#refresh")){if(Date.now()-refAt<8000)return;refAt=Date.now();loadLive(true);return;}
 });
 let refAt=0;

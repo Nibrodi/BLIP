@@ -34,3 +34,4 @@
 .qcard .qb .no{background:#FFE3EF;color:#C8175F}
 .qcard .qb .yes{background:#EEFFC2;color:#2E5A00}
 .radar .tgt,.radar .popf,.radar .qcard{z-index:3}
+.tgt{animation-duration:2.1s}

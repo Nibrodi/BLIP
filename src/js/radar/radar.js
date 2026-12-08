@@ -2,7 +2,7 @@
 /* ---------- radar ---------- */
 function blips(){
   const p=P(),sel=p.countries||[];
-  const list=acc==="personal"?jobs.filter(j=>visible(j)&&inSel(j,sel)):myJobs().filter(visible);
+  const list=acc==="personal"?myJobs().filter(j=>visible(j)&&inSel(j,sel)):myJobs().filter(visible);
   return list.slice(0,80).map(j=>{
     let h=0;for(const ch of j.key)h=(h*33+ch.charCodeAt(0))%100000;
     const ang=(h%360)*Math.PI/180;const band={"Высокое":[.27,.48],"Среднее":[.53,.73]}[j.m]||[.78,.95];
@@ -62,8 +62,8 @@ function renderRadar(){
   const pct=e.to?Math.max(4,Math.round((e.xp-e.from)/(e.to-e.from)*100)):100;
   const bento=`<div class="bento"><button class="tile lime" data-tab="found"><span class="tl">Улов</span><span class="go" aria-hidden="true">${li("arrow",18)}</span><strong>${freshN?"+"+freshN:open.length}</strong><span class="ts">${freshN?"новых сегодня":plural(open.length,"вакансия","вакансии","вакансий").replace(/^\d+ /,"")+" в ленте"}</span></button><button class="tile lilac" data-lvl><span class="tl">Уровень ${e.li+1}</span><strong>${esc(e.level)}</strong><span class="tbar"><i style="width:${pct}%"></i></span><span class="ts">${e.to?`${e.xp} из ${e.to} опыта`:"Высший уровень"}</span></button></div>`;
   const cs=p.countries||[],fm=p.formats||[];
-  const rq=`<div class="rq"><div class="rqh"><b>Что ищет радар</b></div>
-    <div class="rqg"><button class="rqc" data-sheet="roles"><small>Должность</small><b>${esc(rtxt||p.role||"Любая")}</b></button><button class="rqc" data-sheet="geo"><small>Страны</small><b>${esc(geoText(cs))}</b>${geoDots(cs)}</button><button class="rqc" data-sheet="formats"><small>Формат</small><b>${esc(fm.length?fm.join(", "):"Любой")}</b></button><button class="rqc" data-sheet="schedule"><small>Автопоиск</small><b>${esc(schedText(p))}</b></button></div>
+  const rq=`<div class="rq"><div class="rqh"><b>Что ищет радар</b>${radars(p).length>1?`<button class="lnk rmr" data-sheet="rmradar">Снять радар</button>`:""}</div>
+    <div class="rqg"><button class="rqc" data-sheet="roles"><small>Должность</small><b>${esc(rtxt||p.role||"Любая")}</b></button><button class="rqc" data-sheet="geo"><small>Страны</small><b>${esc(geoText(cs))}</b>${geoDots(cs)}</button><button class="rqc" data-sheet="formats"><small>Формат</small><b>${esc(fm.length?fm.join(", "):"Любой")}</b></button>${radars(p)[0].id===p.ar?`<button class="rqc" data-sheet="schedule"><small>Автопоиск</small><b>${esc(schedText(p))}</b></button>`:`<div class="rqc off"><small>Автопоиск</small><b>по кнопке «Включить радар»</b></div>`}</div>
     </div>`;
   const rqs=`<form class="rqin rqs" id="rqform" role="search">${li("search",18)}<input id="rqq" maxlength="120" enterkeyhint="done" placeholder="Что ищем? Например, финтех или Дубай" value="${esc(p.focus||"")}" aria-label="Что ищет радар">${p.focus?`<button type="button" class="rqx" id="rqclear" aria-label="Убрать уточнение">×</button>`:""}</form>`;
   const task=p.resume?"":`<button class="task bnr" data-sheet="resume"><span class="tck" aria-hidden="true"></span><span class="tt"><small>Задание · не выполнено</small><b>Загрузи резюме <em class="trw"><i class="coin"></i>+20</em></b><span>Без него радар ищет только по должности</span><span class="tgo">Загрузить</span></span>${bart("file-user","p")}</button>`;
@@ -71,7 +71,7 @@ function renderRadar(){
   if(!p.resume)cv="";
   else if(p.feedback)cv=`<button class="nudge bnr" data-sheet="resume" data-rt="fb"><span class="bt"><b>Разбор резюме</b><span class="small muted">${esc(p.feedback.fixes&&p.feedback.fixes[0]?"Главное: "+p.feedback.fixes[0]:p.feedback.summary)}</span><span class="pill">Открыть</span></span>${bart("file-user","p")}</button>`;
   else cv=`<button class="nudge bnr" data-sheet="resume" data-rt="fb"><span class="bt"><b>Резюме загружено</b><span class="small muted">${esc(p.resume.name)} · разбора ещё нет</span><span class="pill">Разобрать</span></span>${bart("sparkles","v")}</button>`;
-  return `<div class="wrap rgrid${task?" has-task":""}">${task}
+  return `<div class="wrap rgrid${task?" has-task":""}">${task}${radarTabs()}
   <section class="rleft">
     <div class="hero"><div class="htop"><span>${esc((d=>d[0].toUpperCase()+d.slice(1))(new Date().toLocaleDateString("ru-RU",{weekday:"long",day:"numeric",month:"long"})))}</span><span class="hst ${scanning?"on":""}"><i></i>${scanning?"Ищет":"Готов"}</span></div><div class="radar ${esc(p.skin||"classic")} ${scanning?"scanning":""}" id="radar">${radarSVG(false)}${beam()}${peek&&!scanning?peekHTML():""}<div class="rcap">${scanning?`<strong id="gs">${game?game.score:0}</strong>${game&&game.mode==="scam"?"угадано":"поймано офферов"}`:`<strong>${b.length}</strong>${b.length?"на радаре":"пока пусто"}`}</div></div>
     <div class="cta"><button class="btn big wide" id="scan" ${scanning||capped||cooling&&!p.boosts?"disabled":""}>${label}</button>
