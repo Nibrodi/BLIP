@@ -17,7 +17,7 @@ document.addEventListener("click",async e=>{
   if(b=T("[data-reason]")){setReason(b.dataset.key,b.dataset.reason);return;}
   if(b=T("[data-hide]")){e.stopPropagation();const k=b.dataset.hide,r=b.dataset.r||"";if(sheet==="job"){closeSheet();}hideJob(k,r);return;}
   if(b=T("[data-unhide]")){e.stopPropagation();unhide(b.dataset.unhide);return;}
-  if(b=T("[data-lay]")){if(st.layout===b.dataset.lay)return;st.layout=b.dataset.lay;saveUI();smooth(render,revealDeck);return;}
+  if(b=T("[data-lay]")){if(st.layout===b.dataset.lay)return;const vt=!!document.startViewTransition&&!reducedMo();if(vt)vtCards();st.layout=b.dataset.lay;saveUI();smooth(()=>{render();if(vt)vtCards();},()=>{vtClear();revealDeck();});return;}
   if(b=T("[data-fav]")){e.stopPropagation();const k=b.dataset.fav;saveMark(k,{fav:!(marks()[k]||{}).fav});return;}
   if(b=T("[data-open]")){const k=b.dataset.open;openKey=k;openSheet("job");if(!(marks()[k]||{}).seen)saveMark(k,{seen:1});return;}
   if(T("[data-close]")){if(sheet==="resume")grabResume(),saveProf();closeSheet();render();return;}
@@ -58,12 +58,13 @@ document.addEventListener("click",async e=>{
   if(T("#tarot")){dealTarot();return;}
   if(b=T("[data-zs]")){const z=b.dataset.zs,was=P().zodiac;P().zodiac=z;saveProf();mg.zpick=false;if(was===z){render();return;}mg.zanim=true;smooth(()=>{render();mg.zanim=false;});return;}
   if(b=T("[data-zstep]")){const i=(SIGNS.indexOf(P().zodiac)+(+b.dataset.zstep)+12)%12;P().zodiac=SIGNS[i];saveProf();mg.zpick=false;mg.zanim=true;smooth(()=>{render();mg.zanim=false;});return;}
-  if(T("#ball")){askBall(($("#bq")||{}).value||mg.q);return;}
+  if(T("#ball")){askBall();return;}
   if(b=T("[data-bq]")){askBall(b.dataset.bq);return;}
   if(T("[data-ckopen]")){openCookie();render();mg.ckAnim=false;return;}
   if(T("#mcook")){openCookie();openSheet("cookie");render();mg.ckAnim=false;return;}
+  if(T("#mhcook")){if(!cookieOpen())openCookie();openSheet("cookie");render();mg.ckAnim=false;return;}
   if(T("[data-ckmore]")){if(spend(1)){const p=P();p.cookieN=(p.cookieN||1)+1;saveProf();mg.ckAnim=true;render();mg.ckAnim=false;}return;}
-  if(T("[data-zchg]")){mg.zpick=!mg.zpick;mg.zpin=mg.zpick;render();mg.zpin=false;return;}   if(b=T("[data-tq]")){mg.tq=+b.dataset.tq;mg.spread=null;mg.rev=[];render();return;}   if(b=T("[data-zt]")){if(mg.zt===b.dataset.zt)return;mg.zt=b.dataset.zt;mg.zpick=false;smooth(render);return;}
+  if(T("[data-zchg]")){mg.zpick=!mg.zpick;mg.zpin=mg.zpick;render();mg.zpin=false;return;}   if(b=T("[data-tq]")){mg.tq=+b.dataset.tq;mg.tqText="";mg.spread=null;mg.rev=[];mg.open=[];render();return;}   if(b=T("[data-tflip]")){flipTarot([+b.dataset.tflip]);return;}   if(T("#topen")){flipTarot([0,1,2]);return;}   if(b=T("[data-zt]")){if(mg.zt===b.dataset.zt)return;mg.zt=b.dataset.zt;mg.zpick=false;smooth(render);return;}
   if(b=T("[data-radar]")){useRadar(b.dataset.radar);st.day="";st.unseen=false;render();return;}
   if(b=T("[data-nr]")){const i=$("#nrrole");if(i){i.value=b.dataset.nr;i.focus();}return;}
   if(T("#nrgo")){const role=(($("#nrrole")||{}).value||"").trim(),p=P();if(!role){$("#nrmsg").textContent="Напиши, кого ищет новый радар";return;}if(radars(p).length>=RADAR_MAX){closeSheet();return;}if(!spend(RADAR_PRICE))return;syncRadar(p);const id="r"+Date.now().toString(36);p.radars.push({id,roles:[role],countries:[...(p.countries||[])],formats:[...(p.formats||[])],focus:""});useRadar(id);closeSheet();tab="radar";saveUI();render();toast(`Радар «${radarName(p.radars.find(r=>r.id===id),p)}» готов. Включи его, и он поищет`);return;}
@@ -97,6 +98,8 @@ document.addEventListener("submit",e=>{
 document.addEventListener("keydown",e=>{
   if(e.key==="Escape"&&mg.zpick&&!sheet){mg.zpick=false;render();const c=$(".zcur");if(c)c.focus();return;}
   if(e.key==="Enter"&&e.target.id==="bq"){e.preventDefault();askBall(e.target.value);return;}
+  if(e.key==="Enter"&&e.target.id==="tqin"){e.preventDefault();dealTarot();return;}
+  if((e.key==="Enter"||e.key===" ")&&e.target.dataset&&e.target.dataset.tflip!=null){e.preventDefault();flipTarot([+e.target.dataset.tflip]);return;}
   if(game&&game.mode==="scam"&&$("#qcard")){if(e.key==="ArrowLeft"){answerCard(1);return;}if(e.key==="ArrowRight"){answerCard(0);return;}}
   if(tab==="found"&&st.layout==="swipe"&&!sheet&&!/INPUT|TEXTAREA|SELECT/.test((e.target.tagName||""))){if(e.key==="ArrowRight"){commitSwipe("right");return;}if(e.key==="ArrowLeft"){commitSwipe("left");return;}}
   if(e.key==="Escape"&&sheet){closeSheet();render();}
@@ -105,6 +108,7 @@ document.addEventListener("keydown",e=>{
 });
 let noteTimer;
 document.addEventListener("input",e=>{
+  if(e.target.id==="tqin"){mg.tqText=e.target.value;if(e.target.value.trim()){mg.tq=-1;document.querySelectorAll("[data-tq]").forEach(x=>x.setAttribute("aria-pressed","false"));}return;}
   if(e.target.id==="bq")mg.q=e.target.value;
   if(e.target.id==="rqq"){const b=$("#scan"),v=e.target.value.trim();if(b&&!b.disabled)b.textContent=v?"Искать «"+v.slice(0,22)+"»":"Включить радар";}
   if(e.target.id==="q"){st.q=e.target.value;render();}

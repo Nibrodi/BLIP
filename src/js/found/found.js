@@ -63,9 +63,9 @@ function renderFound(){
   if(st.layout==="swipe"&&all.length)return viewNav+`<div class="wrap fswipe">${deckHTML(swipeList())}</div>`;
   const freshN=open.filter(j=>dayIdx(j)===0).length,hiN=open.filter(j=>j.m==="Высокое").length,unN=open.filter(unseen).length,side=st.view!=="board";
   return `${viewNav}<div class="wrap fhead">${radars(P()).length>1?radarTabs():""}<div class="fhero">
-    <div class="fhtop"><h2>Найдено <span>${open.length}</span></h2>${syncErr&&acc==="personal"?`<div class="sync"><span>${esc(syncErr)}</span></div>`:""}</div>
+    <div class="fhtop"><h2>Найдено <span>${open.length}</span></h2>${freshN?`<span class="fnew">+${freshN} сегодня</span>`:""}${syncErr&&acc==="personal"?`<div class="sync"><span>${esc(syncErr)}</span></div>`:""}</div>
     <p class="fsum">Вакансии за последние ${LIFE_DAYS} дня, потом они уходят в архив.</p>
-    <div class="fhs info" role="list"><div class="fsi ${freshN?"hot":""}" role="listitem"><b>${freshN?"+"+freshN:0}</b><span>сегодня</span></div><div class="fsi" role="listitem"><b>${hiN}</b><span>подходят</span></div><div class="fsi ${unN?"unc":""}" role="listitem"><b>${unN}</b><span>не открыты</span></div><div class="fsi" role="listitem"><b>${favN}</b><span>в избранном</span></div></div>
+    <div class="fhs info" role="list"><div class="fsi" role="listitem"><b><i class="fd lime"></i>${hiN}</b><span>подходят<em> под резюме</em></span></div><div class="fsi" role="listitem"><b><i class="fd pink"></i>${unN}</b><span><em>ещё </em>не открыты</span></div><div class="fsi" role="listitem"><b>${li("heart",16)}${favN}</b><span>в избранном</span></div></div>
     ${foundArt()}</div></div>
   <div class="bar"><div class="wrap">
     <div class="frow"><div class="seg" role="group" aria-label="Раздел">${[["feed","Все",open.length],["fav","Избранное",favN],["board","Отклики",inproc]].map(([v,l,n])=>`<button data-v="${v}" aria-pressed="${st.view===v}">${l} <span class="n">${n}</span></button>`).join("")}</div><label class="search">${li("search",18)}<input id="q" type="search" placeholder="Компания, роль" value="${esc(st.q)}" autocomplete="off" aria-label="Фильтр найденного"></label>

@@ -362,3 +362,99 @@ body.rt .rright .nudge:hover,body.rt .rright .tile:hover{filter:brightness(1.08)
   .fswipe .swipe .swhint{grid-column:2;grid-row:2}
   .fswipe .dinfo h3{font-size:var(--fs-d3)}
 }
+
+/* ==== patch36: tarot one by one, dark starry magic hero, Found banner polish ==== */
+.tqf{display:block}
+.tqf input{width:100%;height:46px;border:0;border-radius:var(--r-tile);background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px var(--line);color:#fff;padding:0 16px;font:500 15px Manrope,sans-serif}
+.tqf input::placeholder{color:rgba(255,255,255,.55)}
+.tqf input:focus{outline:none;box-shadow:inset 0 0 0 1.5px var(--lime)}
+.tcard.closed{cursor:pointer}
+.tcard.closed .tback{transition:filter .2s,box-shadow .2s}
+.tcard.closed:hover .tback{filter:brightness(1.15);box-shadow:0 0 0 2px var(--lime),0 18px 34px -12px rgba(201,240,75,.45)}
+.tcard.closed:focus-visible{outline:none}
+.tcard.closed:focus-visible .tback{box-shadow:0 0 0 2px var(--lime)}
+.tadv{display:grid;gap:4px;padding:14px 18px;border-radius:var(--r-in);background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px var(--line)}
+.tadv small{font-size:13px;font-weight:700;color:var(--lime)}
+.tadv p{margin:0;font-size:15px;line-height:1.45}
+.tadv.late{animation:tcap .45s ease both}
+.tadv.fade{opacity:0;transition:opacity .25s}
+.mcard.tarot .row{gap:10px;flex-wrap:wrap}
+@media(min-width:1000px){
+  .mgrid>.mcard.tarot{grid-template-rows:auto auto auto auto auto 1fr}
+  .mgrid>.mcard.tarot>.tqf{grid-column:1;grid-row:3}
+  .mgrid>.mcard.tarot>.tverdict{grid-column:1;grid-row:4}
+  .mgrid>.mcard.tarot>.tadv{grid-column:1;grid-row:5}
+  .mgrid>.mcard.tarot>.row{grid-column:1;grid-row:6;align-self:end}
+  .mgrid>.mcard.tarot>.tspread{grid-row:1/7}
+}
+.mhero{background:radial-gradient(80% 130% at 92% -20%,rgba(124,92,255,.6),transparent 60%),radial-gradient(60% 110% at -5% 120%,rgba(255,111,174,.26),transparent 60%),linear-gradient(140deg,#0C1550 0%,#120C44 55%,#1F0E4C 100%)!important;background-size:auto!important;animation:none!important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.mhero::before{inset:-40% -20% auto 45%;height:180%;background:radial-gradient(closest-side,rgba(100,70,240,.32),transparent)!important;filter:blur(8px);animation:none!important}
+.mhero::after{display:none}
+.mhero h2,.mhero p{text-shadow:none!important}
+.mhero p{color:rgba(255,255,255,.78)!important}
+.mstars{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.mstars .tw{animation:mtw 4s ease-in-out infinite}
+.mstars .spk{transform-box:fill-box;transform-origin:center;animation:mspk 2.8s ease-in-out infinite}
+@keyframes mtw{0%,100%{opacity:.18}50%{opacity:1}}
+@keyframes mspk{0%,100%{opacity:.5;transform:scale(.7)}50%{opacity:1;transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.mstars .tw,.mstars .spk{animation:none}}
+.fhero{background:radial-gradient(55% 90% at 100% 0%,rgba(185,166,255,.5),transparent 62%),radial-gradient(45% 80% at 0% 110%,rgba(255,111,174,.24),transparent 60%),linear-gradient(118deg,#6A4CF5 0%,#4C30D8 48%,#36219F 100%)}
+.fhero::after{content:"";position:absolute;inset:0 0 0 42%;z-index:-1;pointer-events:none;background-image:radial-gradient(rgba(255,255,255,.2) 1px,transparent 1.6px);background-size:16px 16px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 70%);mask-image:linear-gradient(90deg,transparent,#000 70%)}
+.fhero .fhtop{display:flex;align-items:center;justify-content:flex-start;flex-wrap:wrap;gap:10px 14px;position:relative;z-index:1}
+.fhero .fhtop h2{flex:none}
+.fsi span em{font-style:normal}
+.fhero .fnew{display:inline-flex;align-items:center;height:32px;padding:0 14px;border-radius:999px;background:var(--lime);color:var(--navy);font:700 14px Manrope,sans-serif}
+.fhs.info{display:inline-grid;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:max-content;gap:0;max-width:none;margin-top:22px;padding:16px 4px;border-radius:var(--r-in);background:rgba(16,8,70,.28);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.fsi{display:grid;gap:6px;padding:0 24px;border-left:1px solid rgba(255,255,255,.16)}
+.fsi:first-child{padding-left:24px;border-left:0}
+.fsi b{display:flex;align-items:center;gap:8px;font:700 26px/1 Unbounded,sans-serif;letter-spacing:-.025em;color:#fff}
+.fsi b svg{color:#FF6FAE}
+.fsi .fd{width:9px;height:9px;border-radius:50%;flex:none}
+.fsi .fd.lime{background:var(--lime);box-shadow:0 0 0 4px rgba(201,240,75,.18)}
+.fsi .fd.pink{background:#FF6FAE;box-shadow:0 0 0 4px rgba(255,111,174,.2)}
+.fsi span{font-size:13px;font-weight:600;color:rgba(255,255,255,.75);white-space:nowrap}
+@media(max-width:600px){
+  .fhero .fhtop,.fhero .fsum{padding-right:84px}
+  .fhero .fart{top:-14px;bottom:auto;right:-30px;width:150px;height:138px}
+  .fhs.info{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-flow:row;max-width:none;width:100%;padding:14px 2px;margin-top:18px}
+  .fsi,.fsi:first-child{padding:0 12px}
+  .fsi:first-child{border-left:0}
+  .fsi:nth-child(odd){padding-left:12px}
+  .fsi:nth-child(3){border-left:1px solid rgba(255,255,255,.16)}
+  .fsi b{font-size:22px;gap:6px}
+  .fsi span{font-size:12px}
+  .fsi span em{display:none}
+  .fhero .fnew{height:28px;font-size:13px;padding:0 12px}
+}
+
+/* ==== patch37: ball is just a tap with sparkles, cookie in the hero, cards gather into a deck ==== */
+button.b8{border:0;padding:0;cursor:pointer;font:inherit;color:inherit}
+button.b8:disabled{cursor:default}
+button.b8:focus-visible{outline:2px solid var(--lime);outline-offset:6px}
+.b8box{position:relative}
+.b8hint{margin:0;text-align:center;font-size:14px;color:var(--mute);text-wrap:balance}
+.b8fx{position:absolute;left:50%;top:96px;width:0;height:0;pointer-events:none;z-index:2}
+.b8fx i{position:absolute;left:0;top:0;width:var(--s);height:var(--s);margin:calc(var(--s)/-2) 0 0 calc(var(--s)/-2);display:block;opacity:0;animation:b8p 1.1s cubic-bezier(.15,.8,.3,1) var(--dl) both}
+.b8fx svg{display:block}
+@keyframes b8p{0%{transform:translate(0,0) scale(.2) rotate(0);opacity:0}12%{opacity:1}70%{opacity:1}100%{transform:translate(var(--x),var(--y)) scale(1) rotate(var(--r));opacity:0}}
+.mcard.ball .b8box{padding-top:8px}
+.mhcook{position:absolute;right:36px;top:50%;transform:translateY(-50%);z-index:3;border:0;background:none;padding:0;cursor:pointer;display:grid;justify-items:center;gap:8px;color:#fff}
+.mhcook .mcs{display:grid;transform-origin:50% 85%;animation:ckw 5s ease-in-out infinite;filter:drop-shadow(0 10px 18px rgba(0,0,0,.45))}
+.mhcook em{font:700 12px Manrope,sans-serif;font-style:normal;white-space:nowrap;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.12);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16)}
+.mhcook:not(.done) em{background:var(--lime);color:var(--navy);box-shadow:none}
+.mhcook:hover .mcs{filter:drop-shadow(0 0 16px rgba(255,209,102,.55))}
+.mhcook.done .mcs{animation:none}
+.mhero h2,.mhero p{padding-right:150px}
+@media(max-width:600px){
+  .mhcook{right:16px;top:20px;transform:none;gap:6px}
+  .mhcook svg{width:48px;height:38px}
+  .mhcook em{font-size:11px;padding:4px 8px}
+  .mhero h2,.mhero p{padding-right:92px}
+}
+@media(prefers-reduced-motion:reduce){.mhcook .mcs,.b8fx i{animation:none}.b8fx{display:none}}
+.dghost{position:absolute;inset:0;border-radius:30px;opacity:0;pointer-events:none}
+::view-transition-group(vc0),::view-transition-group(vc1),::view-transition-group(vc2),::view-transition-group(vc3),::view-transition-group(vc4),::view-transition-group(vc5){animation-duration:.52s;animation-timing-function:cubic-bezier(.3,.8,.25,1)}
+::view-transition-group(vc1),::view-transition-group(vc4){animation-delay:.03s}
+::view-transition-group(vc2),::view-transition-group(vc5){animation-delay:.06s}
+@media(min-width:1000px){.mgrid>.mcard.ball>.b8hint{margin-bottom:8px}}
+::view-transition-old(fbar),::view-transition-old(fhero){animation-duration:.14s}
