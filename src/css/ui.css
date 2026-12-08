@@ -142,3 +142,5 @@ input.f,textarea.f,select.f,select.s{background:rgba(255,255,255,.07);border-col
 .sheet.in{animation:popin .24s cubic-bezier(.2,.9,.25,1)}
 @keyframes popin{from{opacity:0;transform:translateY(14px) scale(.98)}}
 @media(prefers-reduced-motion:reduce){.sheet.in{animation:none}}
+.sheet.cookie{max-width:420px;text-align:center}
+.hrt{display:inline-flex;align-items:center;gap:10px}

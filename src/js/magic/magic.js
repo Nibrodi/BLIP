@@ -1,13 +1,28 @@
 /* Вкладка Магия: таро (свои рисунки карт), гороскоп, шар, печенька */
 /* ---------- magic (Катерина: a cringe-fun third tab. Pure entertainment: it must read as a joke, never as advice; no reproach, no gloom) ---------- */
 /* tarot: [name, what it means here, the line]. Art is a placeholder until Катерина picks real cards: put an image URL as the 4th item */
-const TAROT=[["Шут","смелый отклик","Отклик ушёл в два часа ночи. Смело, засчитано.",""],["Маг","портфолио","Кейс в портфолио светится так, что рекрутер щурится.",""],["Жрица","тайный робот","Резюме прочитал робот. Робот впечатлён.",""],["Императрица","щедрая вилка","Где-то уже пишут вилку побольше.",""],["Император","будущий тимлид","Будущий тимлид пьёт кофе и думает о тебе. Наверное.",""],["Влюблённые","мэтч","Ты и вакансия смотрите друг на друга через экран.",""],["Колесница","быстрый ответ","HR несётся быстрее, чем уведомление в Slack.",""],["Отшельник","HR в отпуске","Рекрутер в горах без связи. Вернётся с загаром и ответом.",""],["Колесо фортуны","перевыложили","Вакансию перевыложили: того самого человека ещё ищут.",""],["Сила","тестовое","Тестовое сделаешь одной левой. Правой будешь пить чай.",""],["Башня","реорг","У них реорг. Это про их оргструктуру, а не про тебя.",""],["Звезда","оффер","Звезда шепчет: проверь почту. И папку «Спам».",""],["Луна","тишина","HR молчит, как кот у холодильника: думает.",""],["Солнце","да!","Созвон будет, камеру можно не выключать.",""],["Мир","новая работа","Скоро прощальный торт на старой работе.",""]];
+const TAROT=[["Шут","новый старт","Отклик на позицию на ступень выше окупается чаще, чем кажется.",""],["Маг","сильное портфолио","Один кейс с понятным результатом убеждает быстрее десяти скриншотов.",""],["Жрица","первый фильтр","Резюме сначала читает система отбора. Ключевые слова из вакансии ей помогут.",""],["Императрица","достойный оффер","Рынок готов платить больше, чем кажется. Сравни вилки похожих вакансий.",""],["Император","будущий руководитель","Тимлиду важно, как ты принимаешь решения. Расскажи о них, а не только о результате.",""],["Влюблённые","взаимный интерес","Хорошее совпадение видно с обеих сторон. Ты тоже выбираешь команду.",""],["Колесница","быстрый ответ","Процесс идёт бодро. Оставь в календаре окна для созвонов на этой неделе.",""],["Отшельник","пауза","Рекрутер может быть в отпуске. Тишина пока не означает отказ.",""],["Колесо фортуны","второй шанс","Вакансию перевыложили. Значит, человека ещё ищут, и откликнуться можно снова.",""],["Сила","тестовое","Тестовое по силам. Ограничь его по времени и покажи ход мысли.",""],["Башня","перемены у них","У компании реорганизация. Это про их процессы, а не про тебя.",""],["Звезда","оффер","Хорошие новости близко. Проверь почту и папку «Спам».",""],["Луна","неопределённость","HR пока молчит. Обычно это значит, что решение ещё не принято.",""],["Солнце","да","Всё складывается. Подготовь вопросы для финального созвона.",""],["Мир","новая работа","Поиск близок к финалу. Скоро будешь рассказывать о новой команде.",""]];
 const TPOS=["Что было","Что думает HR","Чем кончится"];
 const SIGNS=["Овен","Телец","Близнецы","Рак","Лев","Дева","Весы","Скорпион","Стрелец","Козерог","Водолей","Рыбы"];
-const HORO=["Звёзды советуют обновить заголовок профиля и съесть что-нибудь вкусное.","Удачный день, чтобы включить радар и пойти пить чай.","Венера во втором доме, а ты во втором раунде. Ну почти.","Луна в Figma: сегодня всё выравнивается с первого раза.","Звёзды видят созвон в четверг. Часовой пояс не уточнили.","Марс заряжает смелостью: отклик на вакансию мечты засчитан заранее.","Сатурн говорит: три сильных кейса лучше тридцати средних.","Юпитер расширяет горизонты: загляни в страну, которой ещё нет у радара."];
-const BALL=["Однозначно да. Правда, шар не HR.","Скорее да, если в резюме есть цифры.","Спроси после обеда, шар на созвоне.","Звёзды говорят да, рекрутер пока не в курсе.","Туманно. Потряси ещё раз.","Да, и с хорошей вилкой.","Шар думает. Пока он думает, откликнись ещё куда-нибудь.","Ответ придёт во вторник. Какой вторник, шар не сказал.","Нет, но только потому что шар ревнует."];
-const COOKIE=["Твой оффер уже где-то пишется в Notion.","Сегодня кто-то откроет твоё портфолио и скажет «ого».","Лучшая вакансия недели ещё не вышла. Радар караулит.","Кто откликается, тому отвечают. Иногда даже быстро.","В будущем видна хорошая команда и средний кофе.","Удача любит тех, кто включает радар до десяти утра.","Скоро снова будешь объяснять родственникам, кем работаешь."];
-let mg={spread:null,ball:"",shake:0,job:""};
+const SIGNG=["♈","♉","♊","♋","♌","♍","♎","♏","♐","♑","♒","♓"].map(x=>x+"︎");
+const HORO=["Хороший день, чтобы обновить заголовок профиля.","Звёзды советуют откликаться утром, пока голова свежая.","Удачный день для тестового. Начни с самого понятного.","Звёзды видят приглашение на созвон в ближайшие дни.","Сатурн за качество. Три сильных кейса лучше тридцати средних.","Юпитер предлагает расширить поиск. Добавь в радар ещё одну страну.","Меркурий не ретроградный, письма дойдут вовремя.","Венера за переговоры. Хороший день, чтобы обсудить условия.","Луна советует перечитать вакансию перед откликом.","Плутон за порядок. Убери из портфолио самый старый кейс.","Звёзды видят твоё имя в чьём-то шорт-листе.","Марс за смелые отклики, даже если опыта чуть меньше, чем просят.","Нептун за отдых. Вечер без вакансий тоже часть поиска.","Солнце в доме карьеры. Хороший день, чтобы написать знакомым из индустрии."];
+const ADVICE=["Откликнись на вакансию, которая кажется «не совсем про тебя».","Напиши бывшему коллеге. Просто так.","Обнови первую строчку резюме. Только её.","Добавь в кейс одну цифру: сколько, на сколько или за сколько.","Выйди на улицу на двадцать минут. Вакансии подождут.","Перечитай сопроводительное вслух и поправь место, где споткнёшься.","Сохрани в избранное три вакансии, даже если пока страшно.","Добавь в радар страну, где ещё не искали.","Не больше двух созвонов в день. Звёзды так сказали.","Похвали себя за вчерашний отклик. Можно не вслух.","Ответь на письмо, которое висит с прошлой недели.","Запиши три вещи, которые у тебя получаются лучше всего.","Сегодня никаких «я не подхожу». Это решает HR.","Подготовь минутный рассказ про любимый проект.","Ляг спать пораньше. Завтра хороший день для отклика.","Убери из резюме одно слово «ответственный»."];
+const LUCKC=[["лаймовый","#C9F04B"],["лиловый","#B9A6FF"],["розовый","#FF6FAE"],["голубой","#96C8FF"],["жёлтый","#FFD166"]];
+const BALL=["Да","Однозначно да","Без сомнений","Скорее да","Знаки говорят да","Да, и скоро","Смело рассчитывай","Да, откликайся","Похоже на оффер","Да, но не сегодня","Звёзды за","Ещё как","Сто процентов","Да, с хорошей вилкой","Звёзды кивают","Шар подмигивает","Спроси позже","Пока туманно","Шар на созвоне","Сейчас не скажу","Потряси ещё раз","Шар думает","Ответ во вторник","Спроси после обеда","Зависит от вилки","HR ещё читает","Шар сомневается","Не в этот раз","Шар против, радар за","Нет, но шар часто врёт"];
+const BQ=["Ответят на отклик?","Позовут на собес?","Будет оффер?","Пройду тестовое?"];
+const COOKIE=["Завтра кто-то откроет твоё портфолио и скажет «ого».","Твой оффер уже где-то пишется в Notion.","Лучшая вакансия недели ещё не вышла. Радар караулит.","Скоро созвон, на котором твоя шутка зайдёт.","Ответ придёт, когда ты пойдёшь в душ.","Тестовое окажется короче, чем в описании.","Рекрутер запомнит тебя по кейсу, а не по фото.","Скоро ты будешь выбирать из двух офферов.","Вилка окажется выше, чем в вакансии.","На собесе спросят то, что ты точно знаешь.","Сегодня хороший день, чтобы поправить одну строчку в резюме.","Бывший коллега вспомнит о тебе в нужный момент.","Твоё сопроводительное прочитают до конца.","Скоро будет команда, где созвоны заканчиваются раньше.","Через месяц эта неделя станет смешной историей.","В пятницу придёт письмо, которое не испортит выходные.","С будущим тимлидом найдётся общий любимый сериал.","Одна из сегодняшних вакансий окажется лучше, чем выглядит.","Удача любит тех, кто откликается до обеда.","Скоро снова будешь объяснять родственникам, кем работаешь.","Скоро у тебя будет пропуск в новый офис. Или ссылка в новый Slack.","В новой команде кофе будет лучше. Печенька проверила.","Ноутбук на новой работе будет быстрее этого.","Скоро ты скажешь «у нас в команде» про новую команду.","Звонок с незнакомого номера окажется рекрутером, а не банком.","Вакансия мечты тоже ищет тебя. Просто у неё нет радара.","На собесе спросят про любимый проект. Готовь историю.","Скоро кто-то напишет «а вы ещё в поиске?».","Первый рабочий день начнётся с хорошего настроения.","Печенька не знает, кто ответит. Но она за тебя."];
+let mg={spread:null,ball:"",job:"",deal:false,busy:false,q:"",askedQ:"",asking:false,reveal:false,lastBall:"",ckAnim:false,zpick:false,zanim:false};
+const reducedMo=()=>matchMedia("(prefers-reduced-motion: reduce)").matches;
+const seededShuffle=(a,seed)=>{const r=rng(seed),b=[...a];for(let i=b.length-1;i>0;i--){const k=Math.floor(r()*(i+1));[b[i],b[k]]=[b[k],b[i]];}return b;};
+const cookieOpen=()=>P().cookieDay===today();
+const cookieText=n=>seededShuffle(COOKIE,acc+"ck"+today())[(Math.max(1,n||1)-1)%COOKIE.length];
+function openCookie(){const p=P();if(p.cookieDay!==today()){p.cookieDay=today();p.cookieN=1;saveProf();}mg.ckAnim=true;}
+const cookieSVG=(sz=30)=>`<svg width="${sz}" height="${Math.round(sz*.8)}" viewBox="0 0 40 32" aria-hidden="true"><path d="M19.6 10.4l9.8-7.2 1.7 2.4-9.6 7.1z" fill="#fff" stroke="#071338" stroke-width="1.1" stroke-linejoin="round"/><path d="M3.5 21C3 11.8 10.6 5.4 19.6 6.6 28.6 7.8 36.6 14.4 36.5 23 31.2 19 24.6 19.6 20.6 25.8 16.6 20.4 9.6 18.6 3.5 21z" fill="#F6C25B" stroke="#071338" stroke-width="1.4" stroke-linejoin="round"/><path d="M20.6 25.8C19.8 19.4 16.4 13.8 11.4 11" fill="none" stroke="#071338" stroke-width="1.2" stroke-linecap="round"/><circle cx="29" cy="14" r="1.1" fill="#C27A1E"/><circle cx="12.4" cy="18" r="1" fill="#C27A1E"/></svg>`;
+function cookieHTML(where){const p=P(),open=cookieOpen(),a=mg.ckAnim&&open;
+  return `<button class="ck ${open?"open":"idle"} ${a?"crack":""}" style="animation-delay:${-(Date.now()%4500)/1000}s" ${open?'tabindex="-1" aria-hidden="true"':`data-ckopen aria-label="Открыть печеньку"`}><i class="ckl"></i><i class="ckr"></i></button>
+    <p class="ckt ${a?"pop":""} ${open?"":"hint"}">${open?esc(cookieText(p.cookieN)):"Нажми на печеньку"}</p>
+    ${open?`<button class="btn ghost ckmore" data-ckmore>Ещё одна · 1 <i class="coin"></i></button>`:""}`;}
+function renderCookieSheet(){return sheetWrap(`<h2>Печенька дня</h2><div class="ckpop">${cookieHTML("pop")}</div><p class="small muted ckfoot">Это шутка, а не прогноз 🙂</p>`,"cookie");}
 /* ---------- tarot art: own cards in the spirit of an old printed deck ---------- */
 const TI="#071338",TPA="#F4EEDD",TY="#FFD166",TL="#C9F04B",TV="#B9A6FF",TP="#FF6FAE",TB="#96C8FF",TW="#FFFFFF";
 const tS=(w=1.5)=>`stroke="${TI}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"`;
@@ -228,31 +243,58 @@ function tBack(){const u=++tUid;let st="";[[18,20],[82,22],[16,104],[84,100],[26
   <circle cx="50" cy="70" r="3.2" fill="${TL}" stroke="${TI}" stroke-width="1"/>
   <text x="50" y="126" text-anchor="middle" font-family="Unbounded,sans-serif" font-weight="700" font-size="7.4" letter-spacing=".6" fill="${TPA}">БЛИП</text><text x="50" y="134.5" text-anchor="middle" font-family="Manrope,sans-serif" font-weight="800" font-size="4.6" letter-spacing="1.4" fill="${TV}">ТАРО</text></svg>`;}
 
-function tcard(i,k,open){const c=TAROT[i];return `<div class="tslot"><small>${TPOS[k]}</small><div class="tcard ${open?"open":""}" style="--d:${k*.18}s" ${open?`role="img" aria-label="${esc(c[0])}"`:""}><div class="tback">${tBack()}</div><div class="tface">${c[3]?`<img src="${esc(c[3])}" alt="">`:tSvg(i)}</div></div>${open?`<b class="tm">${esc(c[1])}</b><p>${esc(c[2])}</p>`:""}</div>`;}
+function tcard(i,k,has,deal){const c=TAROT[i];return `<div class="tslot" style="--d:${(deal?.15:0)+k*(deal?.38:.12)}s;--k:${k}"><small>${TPOS[k]}</small><div class="tcard ${has&&!deal?"open":""}" ${deal?"data-flip":""} ${has?`role="img" aria-label="${esc(c[0])}"`:""}><div class="tback">${tBack()}</div><div class="tface">${c[3]?`<img src="${esc(c[3])}" alt="">`:tSvg(i)}</div></div>${has?`<div class="cap ${deal?"late":""}"><b class="tm">${esc(c[1])}</b><p>${esc(c[2])}</p></div>`:""}</div>`;}
+
+function dealTarot(){
+  if(mg.busy)return;
+  const go=()=>{const d=[...TAROT.keys()];for(let i=d.length-1;i>0;i--){const k=Math.floor(Math.random()*(i+1));[d[i],d[k]]=[d[k],d[i]];}
+    mg.spread=d.slice(0,3);mg.busy=false;mg.deal=!reducedMo();render();
+    if(mg.deal){mg.deal=false;requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelectorAll(".tcard[data-flip]").forEach(c=>c.classList.add("open"))));}};
+  const sp=$(".tspread");if(reducedMo()||!sp){go();return;}
+  mg.busy=true;const btn=$("#tarot");if(btn)btn.disabled=true;
+  const shuffle=()=>{sp.classList.add("shuf");setTimeout(go,560);};
+  const opened=sp.querySelectorAll(".tcard.open");
+  if(opened.length){sp.classList.add("back");opened.forEach(c=>c.classList.remove("open"));document.querySelectorAll(".tslot .cap,.tverdict").forEach(x=>x.classList.add("fade"));setTimeout(shuffle,480);}
+  else shuffle();
+}
+function askBall(q){
+  q=(q||"").trim();
+  if(!q){const i=$("#bq");if(i){i.focus();i.classList.remove("need");void i.offsetWidth;i.classList.add("need");}toast("Сначала задай вопрос");return;}
+  if(mg.asking)return;
+  mg.q=q;mg.asking=true;mg.ball="";render();
+  setTimeout(()=>{let a;do{a=BALL[Math.floor(Math.random()*BALL.length)];}while(a===mg.lastBall);mg.lastBall=a;mg.ball=a;mg.askedQ=q;mg.q="";mg.asking=false;mg.reveal=true;if(tab==="magic")render();mg.reveal=false;},reducedMo()?200:1100);
+}
 function renderMagic(){
   const p=P(),pool=myJobs().filter(visible).sort((a,b)=>(isFav(b)-isFav(a))||((APPLIED.includes(effStatus(b))?1:0)-(APPLIED.includes(effStatus(a))?1:0))).slice(0,4);
   const job=mg.job&&jobs.find(j=>j.key===mg.job),sp=mg.spread,good=sp&&![7,10,12].includes(sp[2]);
-  const verdict=sp?(good?`Ответит${job?" в "+esc(job.c):""}, и, кажется, с хорошими новостями.`:`Ответит${job?" в "+esc(job.c):""} не сразу, но карты держат кулачки.`):"";
-  const sign=p.zodiac||"",rr=rng(sign+((p.roles||[])[0]||p.role||"")+today()),rn=((p.roles||[])[0]||p.role||"твоя работа").replace(/^(senior|lead|head of|junior|middle)\s+/i,"");
-  const pct=sign?71+Math.floor(rng(sign+rn)()*28):0,bars=[["Дедлайны"],["Созвоны"],["Кофе"]].map(x=>[x[0],35+Math.floor(rr()*65)]);
-  const horo=sign?HORO[Math.floor(rng(sign+today())()*HORO.length)]:"",cookieOpen=p.cookieDay===today(),fortune=COOKIE[Math.floor(rng(acc+today())()*COOKIE.length)];
+  const verdict=sp?(good?`ответ${job?" от "+esc(job.c):""} будет, и, похоже, хороший.`:`ответ${job?" от "+esc(job.c):""} будет, но понадобится терпение.`):"";
+  const sign=p.zodiac||"",si=SIGNS.indexOf(sign),rn=((p.roles||[])[0]||p.role||"твоя работа").replace(/^(senior|lead|head of|junior|middle)\s+/i,"");
+  const rr=rng(sign+rn+today()),pct=sign?71+Math.floor(rng(sign+rn)()*28):0,bars=["Дедлайны","Созвоны","Команда","Удача"].map(x=>[x,35+Math.floor(rr()*65)]);
+  const horo=sign?HORO[Math.floor(rng(sign+today())()*HORO.length)]:"",adv=sign?ADVICE[Math.floor(rng(sign+today()+"adv")()*ADVICE.length)]:"";
+  const lr=rng(sign+today()+"luck"),lh=9+Math.floor(lr()*9),lm=["05","10","15","20","25","30","40","45","50","55"][Math.floor(lr()*10)],lc=LUCKC[Math.floor(lr()*LUCKC.length)];
+  const za=mg.zanim?"anim":"",zword=pct>=90?"Звёздный мэтч":pct>=80?"Отличная пара":"Сработаетесь";
+  const picker=`<div class="chips zs">${SIGNS.map((x,k)=>`<button class="chip" data-zs="${x}" aria-pressed="${sign===x}"><i>${SIGNG[k]}</i>${x}</button>`).join("")}</div>`;
   return `<div class="wrap mgrid">
-  <section class="mhero"><span class="mstk">чисто по приколу</span><h2>Магия</h2><p>Гадаем на отклики, звёзды и печеньки. Всё выдумано и ни на что не влияет: вакансии ищет радар, а здесь просто поднимаем настроение.</p>${bart("sparkles","v")}</section>
-  <section class="mcard tarot"><div class="mh"><div><b>Ответит ли HR?</b><span>Расклад на три карты</span></div><span class="mtag">таро-шутка</span></div>
+  <section class="mhero"><h2>Магия</h2><p>Таро, гороскоп и печеньки про работу. Всё понарошку.</p></section>
+  <section class="mcard tarot"><div class="mh"><div><b>Ответит ли HR?</b><span>Три карты про отклик</span></div></div>
     ${pool.length?`<div class="chips mjobs"><span class="small muted">Гадаем про</span><button class="chip" data-mjob="" aria-pressed="${!mg.job}">любую вакансию</button>${pool.map(j=>`<button class="chip" data-mjob="${j.key}" aria-pressed="${mg.job===j.key}">${esc(j.c.slice(0,22))}</button>`).join("")}</div>`:""}
-    <div class="tspread">${(sp||[0,1,2]).map((i,k)=>tcard(i,k,!!sp)).join("")}</div>
-    ${sp?`<div class="tverdict"><b>Вердикт карт:</b> ${verdict}</div>`:""}
-    <div class="row"><button class="btn" id="tarot">${sp?"Перетасовать":"Разложить карты"}</button></div></section>
-  <section class="mcard zod"><div class="mh"><div><b>Знак и работа</b><span>Совместимость по звёздам</span></div><span class="mtag">астро-шутка</span></div>
-    <div class="chips zs">${SIGNS.map(x=>`<button class="chip" data-zs="${x}" aria-pressed="${sign===x}">${x}</button>`).join("")}</div>
-    ${sign?`<div class="zres"><div class="zpct"><b>${pct}%</b><span>${esc(sign)} + ${esc(rn)}</span></div>${bars.map(([k,v])=>`<div class="zbar"><span>${k}</span><i><em style="width:${v}%"></em></i><small>${v}%</small></div>`).join("")}<p>${esc(horo)}</p></div>`:`<p class="small muted">Выбери знак, звёзды уже ждут.</p>`}</section>
-  <section class="mcard ball"><div class="mh"><div><b>Шар судьбы</b><span>Задай вопрос про отклик и потряси</span></div><span class="mtag">шар-шутка</span></div>
-    <div class="b8 ${mg.shake?"shake":""}" aria-live="polite"><span class="${mg.ball?"":"q"}">${mg.ball?esc(mg.ball):"8"}</span></div>
-    <button class="btn wide" id="ball">Потрясти шар</button></section>
-  <section class="mcard cookie"><div class="mh"><div><b>Печенька дня</b><span>Одна в день</span></div><span class="mtag">печенька-шутка</span></div>
-    <button class="ck ${cookieOpen?"open":""}" id="cookie" aria-label="${cookieOpen?"Печенька уже открыта":"Открыть печеньку"}"><i class="ckl"></i><i class="ckr"></i></button>
-    <p class="ckt">${cookieOpen?esc(fortune):"Нажми на печеньку"}</p>${cookieOpen?`<span class="small muted">Новая печенька завтра</span>`:""}</section>
-  <p class="mfoot">Это развлечение. Карты, звёзды и печеньки не знают, кто ответит. Зато радар знает, где вакансии.</p>
+    <div class="tspread ${mg.deal?"deal":""}">${(sp||[0,1,2]).map((i,k)=>tcard(i,k,!!sp,mg.deal)).join("")}</div>
+    ${sp?`<div class="tverdict ${mg.deal?"late":""}"><b>Вердикт карт:</b> ${verdict}</div>`:""}
+    <div class="row"><button class="btn" id="tarot" ${mg.busy?"disabled":""}>${sp?"Перетасовать":"Разложить карты"}</button></div></section>
+  <section class="mcard zod"><div class="mh"><div><b>Знак и работа</b><span>Ты и профессия по звёздам</span></div></div>
+    ${sign?`<div class="zhead"><span class="zg">${SIGNG[si]}</span><div><b>${esc(sign)}</b><small>× ${esc(rn)}</small></div><button class="zchg" data-zchg aria-expanded="${mg.zpick}">${mg.zpick?"Готово":"Сменить"}</button></div>${mg.zpick?picker:""}
+    <div class="zrow"><div class="zring ${za}" style="--p:${pct}"><b>${pct}%</b></div><div class="zbars ${za}"><b class="zw">${zword}</b>${bars.map(([k,v])=>`<div class="zbar"><span>${k}</span><i><em style="width:${v}%"></em></i><small>${v}%</small></div>`).join("")}</div></div>
+    <div class="zline"><small>Гороскоп на сегодня</small><p>${esc(horo)}</p></div>
+    <div class="zadv"><small>Напутствие дня</small><p>${esc(adv)}</p></div>
+    <div class="zluck"><span>Время для отклика <b>${lh}:${lm}</b></span><span>Цвет дня <b><i style="background:${lc[1]}"></i>${lc[0]}</b></span></div>`:`<p class="small muted">Выбери знак.</p>${picker}`}</section>
+  <section class="mcard ball"><div class="mh"><div><b>Шар судьбы</b><span>Задай вопрос и потряси</span></div></div>
+    <div class="bqf"><input id="bq" type="text" maxlength="80" autocomplete="off" placeholder="Твой вопрос" value="${esc(mg.q)}" aria-label="Вопрос шару"><button class="btn" id="ball" ${mg.asking?"disabled":""}>Спросить</button></div>
+    <div class="chips bqs">${BQ.map(q=>`<button class="chip" data-bq="${esc(q)}">${esc(q)}</button>`).join("")}</div>
+    <div class="b8box"><div class="b8 ${mg.asking?"shake":""}" aria-live="polite"><span class="b8w ${mg.asking?"dark":mg.ball?"ans":""} ${mg.reveal?"rev":""}">${mg.asking?`<i class="b8d"></i>`:mg.ball?`<em>${esc(mg.ball)}</em>`:`<b>8</b>`}</span></div><i class="b8sh"></i></div>
+    ${mg.ball&&!mg.asking&&mg.askedQ?`<p class="b8q">${esc(mg.askedQ)}</p>`:""}</section>
+  <section class="mcard cookie"><div class="mh"><div><b>Печенька дня</b><span>Первая за день бесплатно</span></div></div>
+    ${cookieHTML("m")}</section>
+  <p class="mfoot">Это развлечение. Карты, звёзды и печеньки не знают, кто ответит, а радар знает, где вакансии 🙂</p>
   </div>`;
 }
 

@@ -53,10 +53,14 @@ document.addEventListener("click",async e=>{
   if(b=T("[data-join]")){const p=P();p.invites[+b.dataset.join].joined=true;saveProf();renderSheet();render();return;}
   if(b=T("[data-copy]")){const k=b.dataset.copy;let t="";if(k==="letter")t=$("#letter").textContent;else t=`Меняю работу с Блипом: его радар сам находит вакансии по миру под резюме. Заходи, тебе +50 монет на старте: ${APP_URL}#${b.dataset.code}`;try{await navigator.clipboard.writeText(t);toast("Скопировано");}catch(x){toast("Не дали скопировать, выдели текст вручную");}return;}
   if(b=T("[data-mjob]")){mg.job=b.dataset.mjob;render();return;}
-  if(T("#tarot")){const d=[...TAROT.keys()];for(let i=d.length-1;i>0;i--){const k=Math.floor(Math.random()*(i+1));[d[i],d[k]]=[d[k],d[i]];}mg.spread=d.slice(0,3);render();return;}
-  if(b=T("[data-zs]")){P().zodiac=b.dataset.zs;saveProf();render();return;}
-  if(T("#ball")){let a;do{a=BALL[Math.floor(Math.random()*BALL.length)];}while(a===mg.ball&&BALL.length>1);mg.ball=a;mg.shake++;render();setTimeout(()=>{const x=$(".b8");if(x)x.classList.remove("shake");},700);return;}
-  if(T("#cookie")){const p=P();if(p.cookieDay!==today()){p.cookieDay=today();saveProf();render();}return;}
+  if(T("#tarot")){dealTarot();return;}
+  if(b=T("[data-zs]")){P().zodiac=b.dataset.zs;saveProf();mg.zpick=false;mg.zanim=true;render();mg.zanim=false;return;}
+  if(T("#ball")){askBall(($("#bq")||{}).value||mg.q);return;}
+  if(b=T("[data-bq]")){askBall(b.dataset.bq);return;}
+  if(T("[data-ckopen]")){openCookie();render();mg.ckAnim=false;return;}
+  if(T("#mcook")){openCookie();openSheet("cookie");render();mg.ckAnim=false;return;}
+  if(T("[data-ckmore]")){if(spend(1)){const p=P();p.cookieN=(p.cookieN||1)+1;saveProf();mg.ckAnim=true;render();mg.ckAnim=false;}return;}
+  if(T("[data-zchg]")){mg.zpick=!mg.zpick;render();return;}
   if(b=T("[data-radar]")){useRadar(b.dataset.radar);st.day="";st.unseen=false;render();return;}
   if(b=T("[data-nr]")){const i=$("#nrrole");if(i){i.value=b.dataset.nr;i.focus();}return;}
   if(T("#nrgo")){const role=(($("#nrrole")||{}).value||"").trim(),p=P();if(!role){$("#nrmsg").textContent="Напиши, кого ищет новый радар";return;}if(radars(p).length>=RADAR_MAX){closeSheet();return;}if(!spend(RADAR_PRICE))return;syncRadar(p);const id="r"+Date.now().toString(36);p.radars.push({id,roles:[role],countries:[...(p.countries||[])],formats:[...(p.formats||[])],focus:""});useRadar(id);closeSheet();tab="radar";saveUI();render();toast(`Радар «${radarName(p.radars.find(r=>r.id===id),p)}» готов. Включи его, и он поищет`);return;}
@@ -88,6 +92,7 @@ document.addEventListener("submit",e=>{
   if(e.target.id==="invform"){const v=$("#invname").value.trim();if(!v)return;const p=P();p.invites=[...(p.invites||[]),{name:v.slice(0,40),at:Date.now(),joined:false}];saveProf();renderSheet();}
 });
 document.addEventListener("keydown",e=>{
+  if(e.key==="Enter"&&e.target.id==="bq"){e.preventDefault();askBall(e.target.value);return;}
   if(game&&game.mode==="scam"&&$("#qcard")){if(e.key==="ArrowLeft"){answerCard(1);return;}if(e.key==="ArrowRight"){answerCard(0);return;}}
   if(tab==="found"&&st.layout==="swipe"&&!sheet&&!/INPUT|TEXTAREA|SELECT/.test((e.target.tagName||""))){if(e.key==="ArrowRight"){commitSwipe("right");return;}if(e.key==="ArrowLeft"){commitSwipe("left");return;}}
   if(e.key==="Escape"&&sheet){closeSheet();render();}
@@ -96,6 +101,7 @@ document.addEventListener("keydown",e=>{
 });
 let noteTimer;
 document.addEventListener("input",e=>{
+  if(e.target.id==="bq")mg.q=e.target.value;
   if(e.target.id==="rqq"){const b=$("#scan"),v=e.target.value.trim();if(b&&!b.disabled)b.textContent=v?"Искать «"+v.slice(0,22)+"»":"Включить радар";}
   if(e.target.id==="q"){st.q=e.target.value;render();}
   if(e.target.id==="note"){clearTimeout(noteTimer);const k=openKey,v=e.target.value;const el=$("#saved");if(el)el.textContent="…";noteTimer=setTimeout(()=>{if((marks()[k]||{}).note!==v)saveMark(k,{note:v});},700);}

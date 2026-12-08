@@ -48,7 +48,6 @@ function filterPanel(){
   <div class="fg"><h4>Что важно</h4>${TAGS.map(([t,l])=>fopt(`data-t="${t}"`,st.tags.has(t),l,open.filter(j=>j.t[t]).length,"cb")).join("")}</div>
   ${counts.length?`<div class="fg"><h4>Страна</h4>${fopt('data-fc=""',!st.country,"Любая",open.length,"rd")}${cs.map(([c,k])=>fopt(`data-fc="${esc(c)}"`,st.country===c,esc(c),k,"rd")).join("")}${counts.length>6?`<button class="lnk fmore" data-allc>${st.allC?"Свернуть":"Ещё "+(counts.length-6)}</button>`:""}</div>`:""}
   <div class="fg arc"><h4>Архив</h4>${fopt('data-t="hidden"',st.tags.has("hidden"),"Скрытые мной",hidN,"cb")}${fopt('data-t="closed"',st.tags.has("closed"),`Старше ${LIFE_DAYS} дней и закрытые`,arcN,"cb")}</div>
-  ${learnedHTML()}
   </div>`;
 }
 function renderFound(){

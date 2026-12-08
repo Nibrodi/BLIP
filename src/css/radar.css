@@ -274,3 +274,11 @@
 @media(min-width:900px) and (min-height:680px){
   body.rt .rgrid{grid-template-rows:auto minmax(0,1fr);--off:410px}
   body.rt .rgrid.has-task{grid-template-rows:auto auto minmax(0,1fr);--off:526px}}
+.mcook{position:relative;border:0;background:none;padding:0;cursor:pointer;display:grid;place-items:center;width:38px;height:32px}
+.mcook .mcs{display:grid;transform-origin:50% 85%;animation:ckw 5s ease-in-out infinite}
+.mcook em{position:absolute;top:calc(100% + 6px);left:50%;transform:translateX(-50%);white-space:nowrap;font:800 11px Manrope,sans-serif;font-style:normal;color:var(--navy);background:#fff;border-radius:999px;padding:4px 9px;opacity:0;pointer-events:none;animation:ckb 5s ease-in-out infinite;z-index:4;box-shadow:0 6px 16px -6px rgba(0,0,0,.5)}
+.mcook em::before{content:"";position:absolute;left:50%;top:-4px;width:8px;height:8px;background:#fff;transform:translateX(-50%) rotate(45deg);border-radius:2px}
+@keyframes ckb{0%,76%{opacity:0;transform:translate(-50%,-4px)}80%,95%{opacity:1;transform:translate(-50%,0)}100%{opacity:0}}
+.mcook:hover em,.mcook:focus-visible em{opacity:1;animation:none}
+@media(prefers-reduced-motion:reduce){
+.mcook .mcs,.mcook em{animation:none}.mcook em{opacity:0}}
