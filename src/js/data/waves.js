@@ -19,10 +19,11 @@ function geoDots(cs){
 }
 function waveAdd(hs){if(hs.length===1)return hs[0]<15?19:10;const b=[7,...hs,23];let best=0,at=14;for(let i=1;i<b.length;i++){const g=b[i]-b[i-1];if(g>best&&!(i===1&&b[1]===7)){best=g;at=Math.round((b[i]+b[i-1])/2);}}return hs.includes(at)?[8,12,14,16,22,10,19].find(h=>!hs.includes(h)):at;}
 function waveBlock(p){
-  const hs=[...(p.sched||[9])].sort((a,b)=>a-b),n=hs.length,add=n<3?waveAdd(hs):null,x=h=>((Math.min(23,Math.max(7,h))-6)/18*100).toFixed(1)+"%";
+  const hs=[...(p.sched||[9])].sort((a,b)=>a-b),n=hs.length,adds=[];let cur=[...hs];while(cur.length<3){const h=waveAdd(cur);if(h==null)break;adds.push(h);cur=[...cur,h].sort((a,b)=>a-b);}
+  const add=adds.length?adds[0]:null,k=adds.length,x=h=>((Math.min(23,Math.max(7,h))-6)/18*100).toFixed(1)+"%";
   const pt=(h,on)=>`<span class="dpt ${on?"on":"add"}" style="left:${x(h)}"><i>${on?"":li("plus",13)}</i><small>${pad2(h)}:00</small></span>`;
-  const t=plural(Math.min(3,n+(add!=null?1:0)),"поиск","поиска","поисков")+" в день",lbl=add!=null?`${t}: добавить поиск к ${pad2(add)}:00 за ${plural(n,"монетку","монетки","монеток")} в день`:`${t}: поменять время`;
-  return `<button class="nudge dayc ${add==null?"full":""}" data-sheet="schedule" ${add!=null?`data-s2="${add}"`:""} aria-label="${lbl}"><span class="dch"><b>${t}</b>${add!=null?`<span class="dcp"><i class="coin"></i>${n} в день</span>`:`<span class="dcp on">Все включены</span>`}</span><span class="dline" aria-hidden="true"><span class="dsm s">${sg("sun",16)}</span><span class="dtr">${hs.map(h=>pt(h,1)).join("")}${add!=null?pt(add,0):""}</span><span class="dsm m">${sg("moon",15)}</span></span></button>`;
+  const t=plural(n,"поиск","поиска","поисков")+" в день",lbl=add!=null?`${t}, свободно слотов: ${k}. Добавить поиск к ${pad2(add)}:00 за 1 монетку в день`:`${t}, все слоты заняты. Поменять время`;
+  return `<button class="nudge dayc ${add==null?"full":""}" data-sheet="schedule" ${add!=null?`data-s2="${add}"`:""} aria-label="${lbl}"><span class="dch"><b>${t}</b>${k?`<span class="dcp">Ещё ${k===1?"1 слот":"2 слота"}, ${k>1?"по ":""}<i class="coin"></i>1 в день</span>`:`<span class="dcp on">Все слоты заняты</span>`}</span><span class="dline" aria-hidden="true"><span class="dsm s">${sg("sun",16)}</span><span class="dtr">${hs.map(h=>pt(h,1)).join("")}${adds.map(h=>pt(h,0)).join("")}</span><span class="dsm m">${sg("moon",15)}</span></span></button>`;
 }
 function searchHistory(p){
   const week=Date.now()-7*864e5,list=myJobs().filter(j=>{const t=j.found||(p.foundAt||{})[j.key]||0;return t>week;});

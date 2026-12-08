@@ -1875,6 +1875,13 @@ small.sfree{margin-left:6px;padding:2px 8px;border-radius:999px;background:rgba(
 .dayc .dcp.on{background:rgba(201,240,75,.16);color:var(--lime)}
 .mcard.tarot.tlock .tqs .chip[aria-disabled=true]:not([aria-pressed=true]){opacity:.4;cursor:not-allowed}
 .mcard.tarot.tlock .tqf input{opacity:.5;cursor:not-allowed}
+
+/* ==== patch43: one-row task, strip slots ==== */
+.task.slim{grid-template-columns:auto minmax(0,1fr) auto;gap:14px;padding:12px 12px 12px 18px;min-height:0}
+.task.slim .tt{gap:1px}
+.task.slim .tt b{font-size:17px}
+.task.slim .tgo{margin:0;grid-column:auto;justify-self:end}
+@media(max-width:520px){.task.slim{grid-template-columns:auto minmax(0,1fr) auto;padding:10px 10px 10px 14px;gap:10px}.task.slim .tt>span{display:none}.task.slim .tgo{padding:9px 14px}}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
 <linearGradient id="gB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fb0ff"/><stop offset=".55" stop-color="#2a6bff"/><stop offset="1" stop-color="#0a3fc0"/></linearGradient>
@@ -2134,10 +2141,11 @@ function geoDots(cs){
 }
 function waveAdd(hs){if(hs.length===1)return hs[0]<15?19:10;const b=[7,...hs,23];let best=0,at=14;for(let i=1;i<b.length;i++){const g=b[i]-b[i-1];if(g>best&&!(i===1&&b[1]===7)){best=g;at=Math.round((b[i]+b[i-1])/2);}}return hs.includes(at)?[8,12,14,16,22,10,19].find(h=>!hs.includes(h)):at;}
 function waveBlock(p){
-  const hs=[...(p.sched||[9])].sort((a,b)=>a-b),n=hs.length,add=n<3?waveAdd(hs):null,x=h=>((Math.min(23,Math.max(7,h))-6)/18*100).toFixed(1)+"%";
+  const hs=[...(p.sched||[9])].sort((a,b)=>a-b),n=hs.length,adds=[];let cur=[...hs];while(cur.length<3){const h=waveAdd(cur);if(h==null)break;adds.push(h);cur=[...cur,h].sort((a,b)=>a-b);}
+  const add=adds.length?adds[0]:null,k=adds.length,x=h=>((Math.min(23,Math.max(7,h))-6)/18*100).toFixed(1)+"%";
   const pt=(h,on)=>`<span class="dpt ${on?"on":"add"}" style="left:${x(h)}"><i>${on?"":li("plus",13)}</i><small>${pad2(h)}:00</small></span>`;
-  const t=plural(Math.min(3,n+(add!=null?1:0)),"поиск","поиска","поисков")+" в день",lbl=add!=null?`${t}: добавить поиск к ${pad2(add)}:00 за ${plural(n,"монетку","монетки","монеток")} в день`:`${t}: поменять время`;
-  return `<button class="nudge dayc ${add==null?"full":""}" data-sheet="schedule" ${add!=null?`data-s2="${add}"`:""} aria-label="${lbl}"><span class="dch"><b>${t}</b>${add!=null?`<span class="dcp"><i class="coin"></i>${n} в день</span>`:`<span class="dcp on">Все включены</span>`}</span><span class="dline" aria-hidden="true"><span class="dsm s">${sg("sun",16)}</span><span class="dtr">${hs.map(h=>pt(h,1)).join("")}${add!=null?pt(add,0):""}</span><span class="dsm m">${sg("moon",15)}</span></span></button>`;
+  const t=plural(n,"поиск","поиска","поисков")+" в день",lbl=add!=null?`${t}, свободно слотов: ${k}. Добавить поиск к ${pad2(add)}:00 за 1 монетку в день`:`${t}, все слоты заняты. Поменять время`;
+  return `<button class="nudge dayc ${add==null?"full":""}" data-sheet="schedule" ${add!=null?`data-s2="${add}"`:""} aria-label="${lbl}"><span class="dch"><b>${t}</b>${k?`<span class="dcp">Ещё ${k===1?"1 слот":"2 слота"}, ${k>1?"по ":""}<i class="coin"></i>1 в день</span>`:`<span class="dcp on">Все слоты заняты</span>`}</span><span class="dline" aria-hidden="true"><span class="dsm s">${sg("sun",16)}</span><span class="dtr">${hs.map(h=>pt(h,1)).join("")}${adds.map(h=>pt(h,0)).join("")}</span><span class="dsm m">${sg("moon",15)}</span></span></button>`;
 }
 function searchHistory(p){
   const week=Date.now()-7*864e5,list=myJobs().filter(j=>{const t=j.found||(p.foundAt||{})[j.key]||0;return t>week;});
@@ -2350,7 +2358,7 @@ function renderRadar(){
   const last=acc==="personal"?(lastRun||p.lastScan):p.lastScan;
   const fresh=myJobs().filter(visible).sort((x,y)=>(y.add||"").localeCompare(x.add||"")||({"Высокое":0,"Среднее":1}[x.m]??2)-({"Высокое":0,"Среднее":1}[y.m]??2)).slice(0,4);
   const capped=acc==="personal"&&p.runDay===today()&&(p.runN||0)>=RUN_CAP;
-  const label=scanning?"Радар ищет…":capped?"Лимит поисков на сегодня":cooling?(p.boosts?"Искать сейчас с бустом":"Радар ищет до "+hhmm(lastRun+COOLDOWN)):p.focus?"Искать «"+esc(p.focus.slice(0,22))+"»":"Включить радар";
+  const label=scanning?(radars(p).length>1?`Ищет «${radarName(radars(p).find(r=>r.id===p.ar)||{},p)}»…`:"Радар ищет…"):capped?"Лимит поисков на сегодня":cooling?(p.boosts?"Искать сейчас с бустом":"Радар ищет до "+hhmm(lastRun+COOLDOWN)):p.focus?"Искать «"+esc(p.focus.slice(0,22))+"»":"Включить радар";
   const rl=p.roles||[],rtxt=rl.length?rl[0]+(rl.length>1?" и ещё\u00a0"+(rl.length-1):""):"";
   const where=sel.length||rl.length?`<span>Ищем:</span> <b>${esc([rtxt,sel.slice(0,2).join(", ")+(sel.length>2?" и ещё "+(sel.length-2):"")].filter(Boolean).join(", "))}</b>`:`<b>Выбери должности и страны</b>`;
   const e=economy(),open=myJobs().filter(visible),freshN=open.filter(j=>j.add===today()||(p.justFound||[]).includes(j.key)).length;
@@ -2361,7 +2369,7 @@ function renderRadar(){
     <div class="rqg"><button class="rqc" data-sheet="roles"><small>Должности</small><b>${esc(rtxt||p.role||"Любая")}</b></button><button class="rqc" data-sheet="geo"><small>Страны</small><b>${esc(geoText(cs))}</b>${geoDots(cs)}</button><button class="rqc" data-sheet="formats"><small>Формат</small><b>${esc(fm.length?fm.join(", "):"Любой")}</b></button><button class="rqc" data-sheet="schedule"><small>Автопоиск</small><b>${esc(schedText(p))}</b></button></div>
     </div>`;
   const rqs=`<form class="rqin rqs" id="rqform" role="search">${li("search",18)}<input id="rqq" maxlength="120" enterkeyhint="done" placeholder="Что ищем? Например, финтех или Дубай" value="${esc(p.focus||"")}" aria-label="Что ищет радар">${p.focus?`<button type="button" class="rqx" id="rqclear" aria-label="Убрать уточнение">×</button>`:""}</form>`;
-  const task=p.resume?"":`<button class="task bnr" data-sheet="resume"><span class="tck" aria-hidden="true"></span><span class="tt"><small>Задание не выполнено</small><b>Загрузи резюме ${stats().resume?"":`<em class="trw"><i class="coin"></i>+20</em>`}</b><span>Без него радар ищет только по должности</span><span class="tgo">Загрузить</span></span>${bart("file-user","p")}</button>`;
+  const task=p.resume?"":`<button class="task slim" data-sheet="resume" aria-label="Задание: загрузи резюме"><span class="tck" aria-hidden="true"></span><span class="tt"><b>Загрузи резюме ${stats().resume?"":`<em class="trw"><i class="coin"></i>+20</em>`}</b><span>Без него радар ищет только по должности</span></span><span class="tgo">Загрузить</span></button>`;
   let cv="";
   if(!p.resume)cv="";
   else if(p.feedback)cv=`<button class="nudge bnr" data-sheet="resume" data-rt="fb"><span class="bt"><b>Разбор резюме</b><span class="small muted">${esc(p.feedback.fixes&&p.feedback.fixes[0]?"Главное: "+p.feedback.fixes[0]:p.feedback.summary)}</span><span class="pill">Открыть</span></span>${bart("file-user","p")}</button>`;
@@ -2546,10 +2554,12 @@ function billSchedule(){
 /* ---------- scan ---------- */
 const RUN_MSG={approval_required:"Нужно разрешение на запуск: нажми ещё раз и разреши в окне claude.ai.",not_in_manifest:"Запуск задач не разрешён для этой страницы.",server_not_connected:"Подключи «Claude Code Remote» в настройках claude.ai.",needs_reauth:"Переподключи «Claude Code Remote» в настройках claude.ai.",blocked_by_policy:"Запуск отсюда недоступен, напиши в чат «запусти поиск».",tool_error:"Задача не запустилась. Напиши в чат «запусти поиск».",upstream_error:"Неясно, запустился ли поиск. Подожди 15 минут и нажми «Обновить»."};
 function scheduleRefresh(at){runTimers.forEach(clearTimeout);runTimers=[];for(const d of [12,22,35]){const ms=at+d*60000-Date.now();if(ms>0)runTimers.push(setTimeout(()=>loadLive(false),ms));}const end=at+COOLDOWN-Date.now();if(end>0)runTimers.push(setTimeout(render,end+500));}
+function radarBrief(p){const R=radars(p);if(R.length<2||R[0].id===p.ar)return "";const r=R.find(x=>x.id===p.ar)||{};
+  return ` Это отдельный радар «${radarName(r,p)}» для другого профиля, не для Екатерины`+(p.level?`, уровень ${p.level}`:"")+((p.formats||[]).length?`, формат: ${p.formats.join(", ")}`:"")+". «Совпадение» и «Почему подходит» оценивай по должности, уровню и резюме этого радара, а не по её опыту; правило «Middle и ниже пропускай» к нему не применяй."+(p.resume&&p.resume.text?" Резюме этого радара, начало: «"+p.resume.text.replace(/\s+/g," ").slice(0,600)+"».":" Резюме у этого радара нет.");}
 async function fireTrigger(focus){
   if(!mcp)return "Живой поиск в сети работает, когда приложение открыто в claude.ai.";
   const p=P();
-  const text="Ручной запуск радара из приложения «Блип». Лимит — до 8 новых строк за этот запуск."+(learnedText()?" Что пользователь скрыл в приложении (учти, похожее не добавляй): "+learnedText()+".":"")+((p.roles||[]).length?" Должности из приложения: "+p.roles.join(", ")+". Ищи именно их, даже если это не дизайнерские роли.":"")+((p.countries||[]).length?" Страны, выбранные в приложении: "+p.countries.join(", ")+".":"")+(focus?" Запрос пользователя: «"+focus+"». Ищи именно по нему, даже если это другая профессия; правила проверки ссылок те же.":" Сделай всё по инструкции выше.");
+  const text="Ручной запуск радара из приложения «Блип». Лимит — до 8 новых строк за этот запуск."+(learnedText()?" Что пользователь скрыл в приложении (учти, похожее не добавляй): "+learnedText()+".":"")+((p.roles||[]).length?" Должности из приложения: "+p.roles.join(", ")+". Ищи именно их, даже если это не дизайнерские роли.":"")+((p.countries||[]).length?" Страны, выбранные в приложении: "+p.countries.join(", ")+". Ищи только в них"+(p.countries.includes("Удалёнка отовсюду")?" и удалённые вакансии из любой страны":"")+"; вакансии в других странах не добавляй.":"")+radarBrief(p)+(focus?" Запрос пользователя: «"+focus+"». Ищи именно по нему, даже если это другая профессия; правила проверки ссылок те же.":" Сделай всё по инструкции выше.");
   try{await mcp.callTool("Claude Code Remote","fire_trigger",{trigger_id:TRIGGER,text},{cache:false});lastRun=Date.now();{const d=today();if(p.runDay!==d){p.runDay=d;p.runN=0;}p.runN=(p.runN||0)+1;saveProf();}if(db)db.collection("system").doc("manual_run").set({at:lastRun,focus}).catch(()=>{});scheduleRefresh(lastRun);return "";}
   catch(e){const c=e&&e.code||"upstream_error";return ["not_granted","capability_disabled","capability_removed"].includes(c)?"Запуск здесь недоступен, открой приложение в claude.ai.":RUN_MSG[c]||RUN_MSG.upstream_error;}
 }

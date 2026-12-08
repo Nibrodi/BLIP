@@ -60,7 +60,7 @@ function renderRadar(){
   const last=acc==="personal"?(lastRun||p.lastScan):p.lastScan;
   const fresh=myJobs().filter(visible).sort((x,y)=>(y.add||"").localeCompare(x.add||"")||({"Высокое":0,"Среднее":1}[x.m]??2)-({"Высокое":0,"Среднее":1}[y.m]??2)).slice(0,4);
   const capped=acc==="personal"&&p.runDay===today()&&(p.runN||0)>=RUN_CAP;
-  const label=scanning?"Радар ищет…":capped?"Лимит поисков на сегодня":cooling?(p.boosts?"Искать сейчас с бустом":"Радар ищет до "+hhmm(lastRun+COOLDOWN)):p.focus?"Искать «"+esc(p.focus.slice(0,22))+"»":"Включить радар";
+  const label=scanning?(radars(p).length>1?`Ищет «${radarName(radars(p).find(r=>r.id===p.ar)||{},p)}»…`:"Радар ищет…"):capped?"Лимит поисков на сегодня":cooling?(p.boosts?"Искать сейчас с бустом":"Радар ищет до "+hhmm(lastRun+COOLDOWN)):p.focus?"Искать «"+esc(p.focus.slice(0,22))+"»":"Включить радар";
   const rl=p.roles||[],rtxt=rl.length?rl[0]+(rl.length>1?" и ещё\u00a0"+(rl.length-1):""):"";
   const where=sel.length||rl.length?`<span>Ищем:</span> <b>${esc([rtxt,sel.slice(0,2).join(", ")+(sel.length>2?" и ещё "+(sel.length-2):"")].filter(Boolean).join(", "))}</b>`:`<b>Выбери должности и страны</b>`;
   const e=economy(),open=myJobs().filter(visible),freshN=open.filter(j=>j.add===today()||(p.justFound||[]).includes(j.key)).length;
@@ -71,7 +71,7 @@ function renderRadar(){
     <div class="rqg"><button class="rqc" data-sheet="roles"><small>Должности</small><b>${esc(rtxt||p.role||"Любая")}</b></button><button class="rqc" data-sheet="geo"><small>Страны</small><b>${esc(geoText(cs))}</b>${geoDots(cs)}</button><button class="rqc" data-sheet="formats"><small>Формат</small><b>${esc(fm.length?fm.join(", "):"Любой")}</b></button><button class="rqc" data-sheet="schedule"><small>Автопоиск</small><b>${esc(schedText(p))}</b></button></div>
     </div>`;
   const rqs=`<form class="rqin rqs" id="rqform" role="search">${li("search",18)}<input id="rqq" maxlength="120" enterkeyhint="done" placeholder="Что ищем? Например, финтех или Дубай" value="${esc(p.focus||"")}" aria-label="Что ищет радар">${p.focus?`<button type="button" class="rqx" id="rqclear" aria-label="Убрать уточнение">×</button>`:""}</form>`;
-  const task=p.resume?"":`<button class="task bnr" data-sheet="resume"><span class="tck" aria-hidden="true"></span><span class="tt"><small>Задание не выполнено</small><b>Загрузи резюме ${stats().resume?"":`<em class="trw"><i class="coin"></i>+20</em>`}</b><span>Без него радар ищет только по должности</span><span class="tgo">Загрузить</span></span>${bart("file-user","p")}</button>`;
+  const task=p.resume?"":`<button class="task slim" data-sheet="resume" aria-label="Задание: загрузи резюме"><span class="tck" aria-hidden="true"></span><span class="tt"><b>Загрузи резюме ${stats().resume?"":`<em class="trw"><i class="coin"></i>+20</em>`}</b><span>Без него радар ищет только по должности</span></span><span class="tgo">Загрузить</span></button>`;
   let cv="";
   if(!p.resume)cv="";
   else if(p.feedback)cv=`<button class="nudge bnr" data-sheet="resume" data-rt="fb"><span class="bt"><b>Разбор резюме</b><span class="small muted">${esc(p.feedback.fixes&&p.feedback.fixes[0]?"Главное: "+p.feedback.fixes[0]:p.feedback.summary)}</span><span class="pill">Открыть</span></span>${bart("file-user","p")}</button>`;
