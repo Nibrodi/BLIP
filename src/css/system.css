@@ -638,4 +638,11 @@ small.sfree{margin-left:6px;padding:2px 8px;border-radius:999px;background:rgba(
 .inv.fresh{box-shadow:inset 0 0 0 1.5px var(--lime)}
 .inv .mini{background:none;padding:6px}
 .invl{flex-wrap:nowrap;margin:0 6px 6px}
-.invl .f{flex:1 1 auto;min-width:0;font-size:13px}
+.invl .f{flex:1 1 0;min-width:0;font-size:13px}
+.invl .btn{flex:none;padding:0 16px}
+@media(max-width:560px){.hbw{display:none}.hboost{padding:0 8px;gap:2px}}
+
+/* ==== patch42: strip with a third plus, tarot lock ==== */
+.dayc .dcp.on{background:rgba(201,240,75,.16);color:var(--lime)}
+.mcard.tarot.tlock .tqs .chip[aria-disabled=true]:not([aria-pressed=true]){opacity:.4;cursor:not-allowed}
+.mcard.tarot.tlock .tqf input{opacity:.5;cursor:not-allowed}

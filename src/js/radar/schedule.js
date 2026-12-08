@@ -7,7 +7,8 @@ function schedText(p){const hs=p.sched||[9];return (hs.length===1?"каждый 
 function renderSchedule(){
   const p=P();if(!schedDraft)schedDraft=[...(p.sched||[9])];
   const n=schedDraft.length,extra=n-1,e=economy(),hours=[];for(let h=7;h<=23;h++)hours.push(h);
-  return sheetWrap(`<h2>Автопоиск</h2><p class="muted">Радар сам находит новые вакансии к выбранному часу.</p>
+  const RR=radars(p),rname=RR.length>1?radarName(RR.find(r=>r.id===p.ar)||RR[0],p):"";
+  return sheetWrap(`<h2>Автопоиск</h2><p class="muted">${rname?`Расписание радара «${esc(rname)}». У каждого радара своё, первый поиск в день у каждого бесплатно.`:"Радар сам находит новые вакансии к выбранному часу."}</p>
   <label class="l">Сколько раз в день</label>
   <div class="seg ptabs" role="group" aria-label="Сколько раз в день">${[1,2,3].map(k=>`<button data-scount="${k}" aria-pressed="${n===k}">${k===1?`1 <small class="sfree">бесплатно</small>`:`${k} ${cost(k-1)}<small>/день</small>`}</button>`).join("")}</div>
   ${(()=>{const n2=myJobs().filter(j=>waveOf(j)>=1&&waveOf(j)<9).length;return n2?`<div class="wavebox" style="margin-top:12px"><b>Дополнительные поиски уже поймали ${plural(n2,"вакансию","вакансии","вакансий")}</b><span>На полдня раньше, чем с одним поиском.</span></div>`:`<div class="wavebox" style="margin-top:12px"><b>Зачем второй поиск</b><span>Вакансии выходят весь день. Вечерний поиск ловит дневные, и откликнуться можно в тот же день.</span></div>`;})()}
@@ -29,7 +30,7 @@ async function saveSchedule(btn){
   if(charge>economy().coins){if(m)m.textContent=`Нужно ${charge} монет на сегодня, у тебя ${economy().coins}`;return;}
   btn.disabled=true;
   if(acc==="personal"){
-    try{await pushSchedule(hrs);}
+    try{await pushSchedule(allSchedHours(p,hrs));}
     catch(e){btn.disabled=false;if(m)m.textContent=e&&e.code==="no_mcp"?"Расписание меняется, когда приложение открыто в claude.ai":e&&e.code==="approval_required"?"Нужно разрешение: нажми ещё раз и разреши в окне claude.ai":"Не получилось поменять расписание, попробуй ещё раз";return;}
   }
   if(charge)p.spent=(p.spent||0)+charge;
@@ -39,13 +40,16 @@ async function saveSchedule(btn){
 }
 function billSchedule(){
   for(const a of ["personal","test"]){
-    const q=profs[a],extra=(q.sched||[9]).length-1;
-    if(extra<=0||!q.billedDay)continue;
-    const days=Math.round((new Date(today())-new Date(q.billedDay))/864e5);if(days<=0)continue;
-    const cost=days*extra;
-    if(economy(a).coins>=cost){q.spent=(q.spent||0)+cost;q.billedDay=today();q.billedExtra=extra;saveProf(a);}
-    else{q.sched=[(q.sched||[9])[0]];q.billedDay=null;q.billedExtra=0;saveProf(a);if(a==="personal")pendingDowngrade=true;if(a===acc)toast("Монетки кончились: автопоиск снова раз в день");}
+    const q=profs[a];
+    for(const h of schedHolders(q)){
+      const extra=(h.sched||[9]).length-1;
+      if(extra<=0||!h.billedDay)continue;
+      const days=Math.round((new Date(today())-new Date(h.billedDay))/864e5);if(days<=0)continue;
+      const cost=days*extra;
+      if(economy(a).coins>=cost){q.spent=(q.spent||0)+cost;h.billedDay=today();h.billedExtra=extra;saveProf(a);}
+      else{h.sched=[(h.sched||[9])[0]];h.billedDay=null;h.billedExtra=0;saveProf(a);if(a==="personal")pendingDowngrade=true;if(a===acc)toast("Монетки кончились: автопоиск снова раз в день");}
+    }
   }
-  if(pendingDowngrade&&mcp){pushSchedule(profs.personal.sched).then(()=>{pendingDowngrade=false;}).catch(()=>{});}
+  if(pendingDowngrade&&mcp){pushSchedule(allSchedHours(profs.personal)).then(()=>{pendingDowngrade=false;}).catch(()=>{});}
   render();
 }

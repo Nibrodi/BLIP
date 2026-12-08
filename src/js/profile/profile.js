@@ -21,7 +21,7 @@ function renderProfile(){
   <h3 class="sh">Полезное</h3><div class="shop">
     <div class="item"><span class="sw">${ico("bolt",52)}</span><div><b>Буст радара</b><span>Один поиск сразу, без паузы в 10 минут. Не сгорает, ждёт в запасе${p.boosts?`. Сейчас в запасе: ${p.boosts}`:""}</span></div><button class="chip" data-buy="boost" data-price="40"><i class="coin"></i>40</button></div>
     <div class="item"><span class="sw">${ico("lens",52)}</span><div><b>Глубокий разбор резюме</b><span>Правки с примерами строк</span></div><button class="chip" ${radars(p).length>1?'data-sheet="pickcv"':'data-sheet="resume" data-rt="fb"'}><i class="coin"></i>80</button></div>
-    <div class="item"><span class="sw">${ico("mail",52)}</span><div><b>Сопроводительное письмо</b><span>Пишется под вакансию в её карточке, ${cost(25)}</span></div><button class="chip" data-gofound>К вакансиям</button></div>
+    <div class="item"><span class="sw">${ico("mail",52)}</span><div><b>Сопроводительное письмо</b><span>Пишем в карточке вакансии, стоит ${cost(25)}</span></div><button class="chip" data-gofound>К вакансиям</button></div>
   </div>`;
   else body=`<div class="fhint">${ico("gift",56)}<div><b>+50 монет за друга</b><div class="small muted">Другу +50 сразу, тебе +50, когда друг пройдёт знакомство.</div></div></div>
   <form class="invf" id="invform"><label class="l" for="invname">Как зовут друга</label><div class="row"><input class="f" id="invname" maxlength="40" placeholder="Например, Маша" autocomplete="off" style="flex:1 1 200px"><button class="btn" type="submit">Создать ссылку</button></div></form>

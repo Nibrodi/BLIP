@@ -256,20 +256,22 @@ function tBack(){const u=++tUid;let st="";[[18,20],[82,22],[16,104],[84,100],[26
   <circle cx="50" cy="70" r="3.2" fill="${TL}" stroke="${TI}" stroke-width="1"/>
   <text x="50" y="126" text-anchor="middle" font-family="Unbounded,sans-serif" font-weight="700" font-size="7.4" letter-spacing=".6" fill="${TPA}">БЛИП</text><text x="50" y="134.5" text-anchor="middle" font-family="Manrope,sans-serif" font-weight="800" font-size="4.6" letter-spacing="1.4" fill="${TV}">ТАРО</text></svg>`;}
 
-function tcard(i,k,has){const c=TAROT[i],op=has&&!!(mg.open&&mg.open[k]),fl=op&&!!mg.flipNow&&mg.flipNow.includes(k),ord=fl?mg.flipNow.indexOf(k):0,rv=op&&mg.rev&&mg.rev[k],kw=rv?TREV[i][0]:c[1],tx=rv?TREV[i][1]:c[2];return `<div class="tslot" style="--d:${fl?ord*.28:0}s;--k:${k}"><small>${TPOS[k]}</small><div class="tcard ${op&&!fl?"open":""} ${has&&!op?"closed":""}" ${fl?"data-flip":""} ${op?`role="img" aria-label="${esc(c[0])}"`:has?`data-tflip="${k}" role="button" tabindex="0" aria-label="Открыть карту «${TPOS[k]}»"`:""}><div class="tback">${tBack()}</div><div class="tface ${rv?"rev":""}">${op?(c[3]?`<img src="${esc(c[3])}" alt="">`:tSvg(i)):""}</div></div>${op?`<div class="cap ${fl?"late":""}"><b class="tm">${esc(kw)}</b>${rv?`<small class="trv">перевёрнутая</small>`:""}<p>${esc(tx)}</p></div>`:""}</div>`;}
+function tcard(i,k,has){const c=TAROT[i],op=has&&!!(mg.open&&mg.open[k]),fl=op&&!!mg.flipNow&&mg.flipNow.includes(k),ord=fl?mg.flipNow.indexOf(k):0,rv=op&&mg.rev&&mg.rev[k],kw=rv?TREV[i][0]:c[1],tx=rv?TREV[i][1]:c[2];return `<div class="tslot" style="--d:${fl?ord*.28:0}s;--k:${k}"><small>${TPOS[k]}</small><div class="tcard ${op&&!fl?"open":""} ${!op?"closed":""}" ${fl?"data-flip":""} ${op?`role="img" aria-label="${esc(c[0])}"`:`data-tflip="${k}" role="button" tabindex="0" aria-label="Открыть карту «${TPOS[k]}»"`}><div class="tback">${tBack()}</div><div class="tface ${rv?"rev":""}">${op?(c[3]?`<img src="${esc(c[3])}" alt="">`:tSvg(i)):""}</div></div>${op?`<div class="cap ${fl?"late":""}"><b class="tm">${esc(kw)}</b>${rv?`<small class="trv">перевёрнутая</small>`:""}<p>${esc(tx)}</p></div>`:""}</div>`;}
 const TGEN=["Карты отвечают «да». Действуй, не откладывая.","Скорее да. Шанс хороший, если как следует подготовиться.","Однозначного ответа нет. Вернись к вопросу через пару дней, когда станет больше фактов.","Скорее нет. Сейчас есть препятствие, его стоит найти и убрать.","Карты отвечают «нет». Не трать на это силы, вокруг есть варианты лучше."];
 const TREC=[["Не откладывай: доведи начатое до конца сегодня, пока настрой на твоей стороне.","Хорошее время для смелых шагов: попробуй позицию на ступень выше привычной."],
  ["Шанс есть, решает подготовка. Подгони резюме под вакансию и перечитай требования.","Добавь в отклик один конкретный результат с цифрой, и «скорее да» станет «да»."],
  ["Не ставь всё на один вариант: параллельно откликнись ещё на две-три похожие вакансии.","Дай ситуации пару дней, а пока займись тем, что зависит от тебя: резюме и портфолио."],
  ["Найди слабое место: требования, опыт или формат. Исправь его, и расклад изменится.","Попроси коллегу свежим взглядом посмотреть резюме: ошибка может быть на виду."],
  ["Эта дверь, скорее всего, закрыта. Отпусти её и переключись на свежие вакансии из ленты.","Не трать силы на борьбу. Лучше потрать вечер на три новых сильных отклика."]];
-function flipTarot(ks){if(!mg.spread||mg.busy)return;ks=ks.filter(k=>!mg.open[k]);if(!ks.length)return;ks.forEach(k=>mg.open[k]=true);const all=[0,1,2].every(k=>mg.open[k]),anim=!reducedMo();mg.flipNow=anim?ks:null;mg.justDone=all&&anim?+(.85+(ks.length-1)*.28).toFixed(2):0;render();mg.flipNow=null;mg.justDone=0;if(anim)requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelectorAll(".tcard[data-flip]").forEach(c=>c.classList.add("open"))));}
+function tAskNow(){const qi=$("#tqin"),qt=qi?qi.value.trim():"";if(qt){mg.tq=-1;mg.tqText=qt;mg.tAsk={q:qt,k:-1};}else{if(!(mg.tq>=0))mg.tq=0;mg.tqText="";mg.tAsk={q:TQ[mg.tq][0],k:mg.tq};}}
+function tShuffle(){const d=[...TAROT.keys()];for(let i=d.length-1;i>0;i--){const k=Math.floor(Math.random()*(i+1));[d[i],d[k]]=[d[k],d[i]];}mg.spread=d.slice(0,3);mg.rev=[0,1,2].map(()=>Math.random()<.4);mg.open=[false,false,false];}
+const tLocked=()=>!!mg.spread&&(mg.open||[]).some(Boolean)&&![0,1,2].every(k=>mg.open[k]);
+function flipTarot(ks){if(mg.busy)return;if(!mg.spread)tShuffle();if(!mg.open.some(Boolean))tAskNow();ks=ks.filter(k=>!mg.open[k]);if(!ks.length)return;ks.forEach(k=>mg.open[k]=true);const all=[0,1,2].every(k=>mg.open[k]),anim=!reducedMo();mg.flipNow=anim?ks:null;mg.justDone=all&&anim?+(.85+(ks.length-1)*.28).toFixed(2):0;render();mg.flipNow=null;mg.justDone=0;if(anim)requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelectorAll(".tcard[data-flip]").forEach(c=>c.classList.add("open"))));}
 
 function dealTarot(){
   if(mg.busy)return;
-  const go=()=>{const d=[...TAROT.keys()];for(let i=d.length-1;i>0;i--){const k=Math.floor(Math.random()*(i+1));[d[i],d[k]]=[d[k],d[i]];}
-    mg.spread=d.slice(0,3);mg.rev=[0,1,2].map(()=>Math.random()<.4);mg.open=[false,false,false];mg.busy=false;mg.deal=!reducedMo();render();mg.deal=false;};
-  const qi=$("#tqin"),qt=qi?qi.value.trim():"";if(qt){mg.tq=-1;mg.tqText=qt;mg.tAsk={q:qt,k:-1};}else{if(!(mg.tq>=0))mg.tq=0;mg.tqText="";mg.tAsk={q:TQ[mg.tq][0],k:mg.tq};}
+  const go=()=>{tShuffle();mg.busy=false;mg.deal=!reducedMo();render();mg.deal=false;};
+  tAskNow();
   const sp=$(".tspread");if(reducedMo()||!sp){go();return;}
   mg.busy=true;const btn=$("#tarot");if(btn)btn.disabled=true;
   const shuffle=()=>{sp.classList.add("shuf");setTimeout(go,560);};
@@ -327,7 +329,7 @@ function vtClear(){document.querySelectorAll(".dghost").forEach(x=>x.remove());f
 function revealDeck(){if(tab!=="found"||st.layout!=="swipe"||innerWidth<1000)return;const h=$(".swhint");if(!h)return;const r=h.getBoundingClientRect(),lim=innerHeight-104;if(r.bottom>lim)scrollBy({top:r.bottom-lim,behavior:reducedMo()?"auto":"smooth"});}
 function renderMagic(){
   const p=P();
-  const sp=mg.spread,op=mg.open||[],allOpen=!!sp&&[0,1,2].every(k=>op[k]),ask=mg.tAsk||{q:TQ[0][0],k:0},lv=allOpen?tarotLevel(sp,mg.rev):2,jd=mg.justDone;
+  const sp=mg.spread,op=mg.open||[],allOpen=!!sp&&[0,1,2].every(k=>op[k]),tl=tLocked(),ask=tl||allOpen?mg.tAsk||{q:TQ[0][0],k:0}:{q:mg.tq===-1&&mg.tqText?mg.tqText:TQ[mg.tq>=0?mg.tq:0][0]},lv=allOpen?tarotLevel(sp,mg.rev):2,jd=mg.justDone;
   const sign=p.zodiac||"",si=SIGNS.indexOf(sign),rn=((p.roles||[])[0]||p.role||"твоя работа").replace(/^(senior|lead|head of|junior|middle)\s+/i,"");
   const rr=rng(sign+rn+today()),pct=sign?62+Math.floor(rng(sign+today()+"pct")()*36):0,bars=["Дедлайны","Созвоны","Команда","Удача"].map(x=>[x,35+Math.floor(rr()*65)]);
   const horo=sign?HORO[Math.floor(rng(sign+today())()*HORO.length)]:"",adv=sign?ADVICE[Math.floor(rng(sign+today()+"adv")()*ADVICE.length)]:"";
@@ -336,13 +338,13 @@ function renderMagic(){
   const picker=`<div class="chips zs">${SIGNS.map((x,k)=>`<button class="chip" data-zs="${x}" aria-pressed="${sign===x}"><i>${SIGNG[k]}</i>${x}</button>`).join("")}</div>`;
   return `<div class="wrap mgrid">
   <section class="mhero">${magicStars()}<h2>Магия</h2><p>Перерыв между откликами и полезными делами</p></section>
-  <section class="mcard tarot"><div class="mh"><div><b>Таро</b><span>Выбери вопрос или задай свой, потом открывай карты по одной</span></div></div>
-    <div class="chips tqs" role="group" aria-label="Вопрос">${TQ.map((q,k)=>`<button class="chip" data-tq="${k}" aria-pressed="${mg.tq===k}">${q[0]}</button>`).join("")}</div>
-    <label class="tqf"><input id="tqin" type="text" maxlength="80" autocomplete="off" placeholder="Или задай свой вопрос" value="${esc(mg.tqText||"")}" aria-label="Свой вопрос"></label>
+  <section class="mcard tarot ${tl?"tlock":""}"><div class="mh"><div><b>Таро</b><span>Выбери вопрос или задай свой, потом открывай карты по одной</span></div></div>
+    <div class="chips tqs" role="group" aria-label="Вопрос">${TQ.map((q,k)=>`<button class="chip" data-tq="${k}" aria-pressed="${mg.tq===k}" ${tl?`aria-disabled="true"`:""}>${q[0]}</button>`).join("")}</div>
+    <label class="tqf"><input id="tqin" type="text" maxlength="80" autocomplete="off" placeholder="Или задай свой вопрос" value="${esc(mg.tqText||"")}" aria-label="Свой вопрос" ${tl?"readonly":""}></label>
     <div class="tspread ${mg.deal?"deal":""}">${(sp||[0,1,2]).map((i,k)=>tcard(i,k,!!sp)).join("")}</div>
     ${allOpen?`<div class="tverdict v${lv} ${jd?"late":""}" ${jd?`style="animation-delay:${jd}s"`:""}><small>${esc(ask.q)}</small><b>${TLV[lv]}</b><p>${esc(ask.k>=0?TQ[ask.k][1][lv]:TGEN[lv])}</p></div>
-    <div class="tadv ${jd?"late":""}" ${jd?`style="animation-delay:${(jd+.15).toFixed(2)}s"`:""}><small>Совет карт</small><p>${esc(TREC[lv][(sp[0]+sp[1]+sp[2])%2])}</p></div>`:`<div class="tverdict empty"><small>${sp?esc(ask.q):"Ответ карт"}</small><b>${sp?"Открой карты":"Карты в колоде"}</b><p>${sp?"Нажимай на карты по одной или открой все сразу. Ответ появится, когда откроются все три.":"Выбери вопрос и разложи три карты."}</p></div>`}
-    <div class="row">${sp&&!allOpen?`<button class="btn" id="topen">Открыть все</button><button class="btn ghost" id="tarot" ${mg.busy?"disabled":""}>Заново</button>`:`<button class="btn" id="tarot" ${mg.busy?"disabled":""}>${sp?"Разложить заново":"Разложить карты"}</button>`}</div></section>
+    <div class="tadv ${jd?"late":""}" ${jd?`style="animation-delay:${(jd+.15).toFixed(2)}s"`:""}><small>Совет карт</small><p>${esc(TREC[lv][(sp[0]+sp[1]+sp[2])%2])}</p></div>`:`<div class="tverdict empty"><small>${esc(ask.q)}</small><b>${tl?"Открой остальные":"Открой карты"}</b><p>${tl?"Ответ появится, когда откроются все три. Сменить вопрос можно после.":"Нажимай на карты по одной или открой все сразу. Ответ появится, когда откроются все три."}</p></div>`}
+    <div class="row">${allOpen?`<button class="btn" id="tarot" ${mg.busy?"disabled":""}>Разложить заново</button>`:`<button class="btn" id="topen">Открыть все</button>`}</div></section>
   <section class="mcard zod"><div class="mh"><div><b>Гороскоп</b><span>Работа, деньги и силы по знаку</span></div></div>
     ${sign?`<div class="zsel"><button class="zarr" data-zstep="-1" aria-label="Предыдущий знак">${ZCH(-1)}</button><button class="zcur" data-zchg aria-expanded="${mg.zpick}" aria-haspopup="true"><span class="zg">${SIGNG[si]}</span><span class="zn"><b>${esc(sign)}</b><small>${SIGND[si]}</small></span><i class="zdd">${ZCH(0)}</i></button><button class="zarr" data-zstep="1" aria-label="Следующий знак">${ZCH(1)}</button>${mg.zpick?`<div class="zpop ${mg.zpin?"in":""}" role="group" aria-label="Знак">${SIGNS.map((x,k)=>`<button data-zs="${x}" aria-pressed="${sign===x}"><i>${SIGNG[k]}</i>${x}</button>`).join("")}</div>`:""}</div>
     <div class="seg ztabs" role="group" aria-label="Период"><i class="zind" style="--i:${zi}"></i>${[["day","Сегодня"],["week","Неделя"],["month","Месяц"]].map(([k,l])=>`<button data-zt="${k}" aria-pressed="${zt===k}">${l}</button>`).join("")}</div>

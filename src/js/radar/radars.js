@@ -2,8 +2,10 @@
 const RADAR_PRICE=50,RADAR_MAX=3;
 /* each radar is its own little profile. Light fields (what it looks for) are copied into the radar on every save;
    heavy ones (resume, review, portfolio) live in the profile for the active radar and move into the radar object when another one is picked */
-const RFL=["roles","countries","formats","focus","role","level"],RFH=["resume","feedback","portfolio","portfolioText"];
-const rfDef=k=>["roles","countries","formats"].includes(k)?[]:["resume","feedback"].includes(k)?null:"";
+const RFL=["roles","countries","formats","focus","role","level","sched","billedDay","billedExtra"],RFH=["resume","feedback","portfolio","portfolioText"];
+const rfDef=k=>k==="sched"?[9]:k==="billedExtra"?0:["roles","countries","formats"].includes(k)?[]:["resume","feedback","billedDay"].includes(k)?null:"";
+function schedHolders(q){return [q,...(q.radars||[]).filter(r=>r.id!==q.ar&&Array.isArray(r.sched))];}
+function allSchedHours(q,own){const hs=(own?[own]:[]).concat(schedHolders(q).slice(own?1:0).map(h=>h.sched||[9]));return [...new Set(hs.flat())].sort((a,b)=>a-b);}
 function radars(p=P()){if(!p.radars||!p.radars.length){p.radars=[{id:"r1",roles:[...(p.roles||[])],countries:[...(p.countries||[])],formats:[...(p.formats||[])],focus:p.focus||"",role:p.role||"",level:p.level||""}];p.ar="r1";}return p.radars;}
 function syncRadar(p=P()){const r=(p.radars||[]).find(x=>x.id===p.ar);if(r)RFL.forEach(k=>{r[k]=Array.isArray(p[k])?[...p[k]]:(p[k]??rfDef(k));});}
 function useRadar(id){const p=P();syncRadar(p);const R=radars(p),cur=R.find(x=>x.id===p.ar),r=R.find(x=>x.id===id);if(!r||r===cur)return;
