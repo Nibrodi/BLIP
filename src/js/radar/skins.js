@@ -33,3 +33,4 @@ function uniShow(){
   u.onclick=()=>{clearTimeout(u.t);u.classList.add("hop");toast("Единорог пожелал удачи с откликами");setTimeout(bye,700);};
   u.t=setTimeout(bye,4200);
 }
+let invDel=-1;

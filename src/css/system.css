@@ -708,3 +708,37 @@ small.sfree{margin-left:6px;padding:2px 8px;border-radius:999px;background:rgba(
 .uni.off{transform:translateY(110%) rotate(-10deg);transition:transform .55s ease-in}
 @media(max-width:600px){.uni{width:104px;height:116px;bottom:76px}}
 @media (prefers-reduced-motion:reduce){.sdeco *,.uni svg,.uni .usp{animation:none!important}.uni{transition:none}}
+
+/* ==== patch46: quieter invites, delete ==== */
+.invh{margin:22px 0 10px;font-size:13px;font-weight:700;color:var(--mute)}
+.inv{background:rgba(255,255,255,.04);padding:4px}
+.inv.fresh{box-shadow:none;background:rgba(255,255,255,.06)}
+.inv .invb{display:flex;align-items:center;gap:6px}
+.inv .ib{width:36px;height:36px;display:grid;place-items:center;border:0;border-radius:999px;background:none;color:var(--mute);cursor:pointer;transition:background .15s,color .15s}
+.inv .ib:hover{background:rgba(255,255,255,.08);color:#fff}
+.btn.sm{min-height:40px;padding:0 16px;font-size:14px}
+.invl .btn.ghost{gap:6px;font-weight:700}
+.inv.del{padding:16px;gap:12px;background:rgba(255,111,174,.08)}
+.inv.del p{margin:0;font-weight:600}
+.inv.del .row{margin:0;gap:8px;justify-content:flex-end}
+.btn.danger{background:#FF6FAE;color:#071338}
+
+/* ==== patch47: delete a radar right from its tab ==== */
+.rtab.hasx{padding-right:44px}
+.rtx{position:relative;z-index:1;width:28px;height:28px;margin-left:-44px;margin-right:8px;display:grid;place-items:center;border:0;border-radius:50%;background:rgba(7,19,56,.08);color:var(--navy);cursor:pointer;flex:none;transition:background .15s,color .15s}
+.rtx:hover{background:#FF6FAE;color:#071338}
+.rtx:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
+.rtabs>.rtab{flex-shrink:0}
+
+/* ==== patch48: tarot hint under the cards, quiet answer placeholder ==== */
+.mcard.tarot .tside{display:grid;gap:18px;align-content:start;min-width:0}
+.thint{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px 14px;text-align:center}
+.thint span{font-size:14px;color:var(--mute)}
+.thint .btn{gap:6px;font-weight:700}
+.tverdict.wait{background:none;box-shadow:none;border:1.5px dashed rgba(255,255,255,.16);color:var(--mute);gap:6px}
+.tverdict.wait small{color:var(--mute)}
+.tverdict.wait p{margin:0;font-size:15px;line-height:1.45}
+@media(min-width:1000px){
+  .mgrid>.mcard.tarot>.tside{grid-column:2;grid-row:1/7}
+  .mgrid>.mcard.tarot>.tside>.tspread{gap:24px}
+}

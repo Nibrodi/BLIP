@@ -10,5 +10,5 @@ function renderSheet(){
   if(keep!=null){const n=$("#note");if(n){n.value=keep;n.focus();}}
 }
 function openSheet(k){if(k==="schedule")schedDraft=null;if(k==="job"){moreOpen=false;shareOpen=false;}sheet=k;renderSheet();const x=$(".sx");if(x)x.focus({preventScroll:true});}
-function closeSheet(){sheet=null;openKey=null;const L=$("#layer");L.innerHTML="";delete L.dataset.k;delete L.dataset.s;}
+function closeSheet(){invDel=-1;sheet=null;openKey=null;const L=$("#layer");L.innerHTML="";delete L.dataset.k;delete L.dataset.s;}
 
