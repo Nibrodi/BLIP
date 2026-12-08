@@ -42,7 +42,7 @@ const COUNTRIES=[
 const EU=new Set(["Кипр","Польша","Германия","Нидерланды","Испания","Португалия"]);
 const RELOC=["Кипр","Грузия","Армения","Сербия","ОАЭ","Таиланд","Португалия","Испания"];
 const PAL=[["#C9F04B","#071338","#B9A6FF","#071338"],["#B9A6FF","#071338","#FFFFFF","#071338"],["#0F1F52","#C9F04B","#96C8FF","#FFFFFF"],["#96C8FF","#071338","#C9F04B","#071338"],["#FFFFFF","#0F1F52","#FF6FAE","#071338"],["#FF6FAE","#071338","#FFD6E8","#071338"],["#182C68","#B9A6FF","#C9F04B","#FFFFFF"],["#071338","#96C8FF","#FF6FAE","#FFFFFF"],["#F2F0FF","#B9A6FF","#071338","#071338"],["#C9F04B","#96C8FF","#071338","#071338"]];
-const SKINS=[["classic","Марина","Синий с лаймом, базовый",0,"#13285E"],["neon","Ночной неон","Зелёный люминофор",120,"#05221a"],["sonar","Сонар","Тёмная вода, оранжевые точки",120,"#0d2b45"],["pink","Розовый","Розовый экран, синие точки",120,"#ff4f9a"]];
+const SKINS=[["classic","Марина","Тёмно-синий с лаймом, базовый",0,"#13285E"],["neon","Техно","Как настоящий: зелёный экран и шкала градусов",120,"#03140B"],["sonar","Сонар","Глубокая вода, коралловые точки",120,"#0A3F66"],["pink","Закат","Розовый в фиолетовый, тёмные точки",120,"#FF6FAE"],["rainbow","Радуга","Все цвета по кругу",120,"#B46BFF"]];
 const LEVELS=[[0,"Стажёр радара"],[60,"Разведчик"],[180,"Охотник за офферами"],[400,"Снайпер откликов"],[800,"Гроза HR"],[1500,"Легенда рынка"],[3000,"Мастер радара"]];
 const ACH=[
  ["resume","CV","Резюме в деле","Загрузить резюме",20,s=>s.resume],
@@ -65,7 +65,7 @@ const DEF={
 
 let acc="personal",profs={},marksBy={personal:{},test:{}},jobs=[],db=null,mcp=null,sampleFn=null;
 let shownTab="",source="snap",syncAt=null,syncErr="",tab="radar",sheet=null,openKey=null,onbStep=0,scanning=false,busy="";
-let peek="",lastRun=null,runTimers=[],qResults=null,qText="",retried=false,inviteFrom="";
+let onbRadar=false,peek="",lastRun=null,runTimers=[],qResults=null,qText="",retried=false,inviteFrom="";
 const st={q:"",m:"",tags:new Set(),country:"",sort:"best",view:"feed",layout:"grid",day:"",unseen:false,allC:false,fmore:false};
 try{acc=localStorage.getItem("jr-acc")==="test"?"test":"personal";const u=JSON.parse(localStorage.getItem("jr-ui")||"{}");if(u.view)st.view=u.view;if(u.sort)st.sort=u.sort;if(u.layout)st.layout=u.layout==="list"?"grid":u.layout;if(u.tab)tab=u.tab;}catch(e){}
 for(const a of ["personal","test"]){let p={};try{p=JSON.parse(localStorage.getItem("jr-prof-"+a)||"{}");}catch(e){}profs[a]={...structuredClone(DEF[a]),...p};}

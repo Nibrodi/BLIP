@@ -4,7 +4,7 @@ function sheetWrap(inner,cls=""){return `<div class="scrim" data-close></div><di
 function renderSheet(){
   const L=$("#layer"),old=L.querySelector(".sheet"),top=old?old.scrollTop:0,sk=sheet+"|"+(openKey||""),k=sk+"|"+ptab+"|"+rtab,same=L.dataset.k===k,sameSheet=L.dataset.s===sk;
   const keep=document.activeElement&&document.activeElement.id==="note"?document.activeElement.value:null;
-  L.innerHTML=sheet==="cookie"?renderCookieSheet():sheet==="newradar"?renderNewRadar():sheet==="rmradar"?renderRmRadar():sheet==="job"?renderJob():sheet==="countries"?renderCountries():sheet==="roles"?renderRolesSheet():sheet==="geo"?renderGeo():sheet==="formats"?renderFormats():sheet==="resume"?renderResume():sheet==="profile"?renderProfile():sheet==="filters"?renderFilters():sheet==="schedule"?renderSchedule():"";
+  L.innerHTML=sheet==="pickcv"?renderPickCv():sheet==="cookie"?renderCookieSheet():sheet==="newradar"?renderNewRadar():sheet==="rmradar"?renderRmRadar():sheet==="job"?renderJob():sheet==="countries"?renderCountries():sheet==="roles"?renderRolesSheet():sheet==="geo"?renderGeo():sheet==="formats"?renderFormats():sheet==="resume"?renderResume():sheet==="profile"?renderProfile():sheet==="filters"?renderFilters():sheet==="schedule"?renderSchedule():"";
   L.dataset.k=k;L.dataset.s=sk;const ns=L.querySelector(".sheet");if(ns&&same)ns.scrollTop=top;
   if(!sameSheet){const sc=L.querySelector(".scrim");if(ns)ns.classList.add("in");if(sc)sc.classList.add("in");}
   if(keep!=null){const n=$("#note");if(n){n.value=keep;n.focus();}}

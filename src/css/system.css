@@ -606,3 +606,36 @@ small.sfree{margin-left:6px;padding:2px 8px;border-radius:999px;background:rgba(
 @keyframes ckl2{0%{transform:none}25%{transform:rotate(5deg)}100%{transform:translate(-12px,6px) rotate(-16deg)}}
 @keyframes ckr2{0%{transform:none}25%{transform:rotate(-5deg)}100%{transform:translate(12px,6px) rotate(16deg)}}
 @media(prefers-reduced-motion:reduce){.ck.crack .ckhl,.ck.crack .ckhr{animation:none}}
+
+/* ==== patch41: radar skins, boost mark, per-radar resume picker, friends flow ==== */
+.rticks{display:none}
+.radar.neon .rticks{display:inline;stroke:var(--rs);stroke-width:1.4;stroke-opacity:.7}
+.radar.neon .rticks text{fill:var(--rs);fill-opacity:.8;stroke:none;font:600 10px ui-monospace,SFMono-Regular,Menlo,monospace;text-anchor:middle;letter-spacing:.04em}
+.radar.neon{--rb:#020B06;--rb2:#07301E;--rl:rgba(57,255,136,.26);--rs:#39FF88;--rf:#39FF88;--rft:rgba(57,255,136,.22);--rc:#fff;--d1:#39FF88;--d2:#B6FF5C;--d3:rgba(57,255,136,.45);background:radial-gradient(circle at 50% 50%,#0A3A24 0%,#04190E 55%,#020B06 80%);box-shadow:inset 0 0 0 1px rgba(57,255,136,.3),inset 0 0 40px rgba(57,255,136,.12),0 0 0 12px rgba(57,255,136,.04)}
+.radar.sonar{--rb:#061A33;--rb2:#0E7C9C;--rl:rgba(150,230,255,.26);--rs:#7FF3FF;--rf:#7FF3FF;--rft:rgba(127,243,255,.24);--rc:#fff;--d1:#FF8A5B;--d2:#FFD45C;--d3:rgba(200,240,255,.55);background:radial-gradient(circle at 50% 32%,#14A3B8 0%,#0B5C86 42%,#08294F 72%,#061A33 100%);box-shadow:inset 0 0 0 1px rgba(150,230,255,.22),0 0 0 12px rgba(127,243,255,.05)}
+.radar.pink{--rb:#8A3BFF;--rb2:#FF6FAE;--rl:rgba(255,255,255,.34);--rs:#fff;--rf:#fff;--rft:rgba(255,255,255,.34);--rc:#fff;--d1:#071338;--d2:#fff;--d3:rgba(255,255,255,.6);background:radial-gradient(circle at 28% 22%,#FFC27A 0%,rgba(255,194,122,0) 50%),radial-gradient(circle at 78% 82%,#6A3BFF 0%,rgba(106,59,255,0) 58%),linear-gradient(145deg,#FF8FB8 0%,#FF5FA2 45%,#B23BE8 100%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.25),0 0 0 12px rgba(255,111,174,.08)}
+.radar.rainbow{--rb:#7B8CFF;--rb2:#fff;--rl:rgba(255,255,255,.5);--rs:#fff;--rf:#fff;--rft:rgba(255,255,255,.4);--rc:#fff;--d1:#071338;--d2:#fff;--d3:rgba(7,19,56,.4);background:radial-gradient(circle at 50% 50%,rgba(255,255,255,.32) 0%,rgba(255,255,255,0) 62%),conic-gradient(from 210deg,#FF6FAE,#FFB36B,#FFE45C,#C9F04B,#5CE1E6,#7B8CFF,#B46BFF,#FF6FAE);box-shadow:inset 0 0 0 1px rgba(255,255,255,.3),0 0 0 12px rgba(185,166,255,.08)}
+.radar.pink .zones,.radar.rainbow .zones{opacity:.6}
+.radar.pink .rcap,.radar.rainbow .rcap{background:#0C1B4E}
+/* boost mark on the radar */
+.hboost{display:inline-flex;align-items:center;gap:5px;height:28px;padding:0 10px 0 8px;border-radius:999px;background:var(--lime);color:var(--navy);font:700 12px Manrope,sans-serif;white-space:nowrap}
+/* autosearch tile: a plus while fewer than 3 searches a day */
+.rqc{position:relative}
+.rqplus{position:absolute;top:10px;right:10px;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:rgba(201,240,75,.14);color:var(--lime)}
+/* whose resume */
+.cvp{display:grid;gap:8px;margin-top:16px}
+.cvr{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:12px;width:100%;padding:14px 16px;border:0;border-radius:var(--r-in);background:var(--card);box-shadow:inset 0 0 0 1px var(--line);color:#fff;text-align:left;cursor:pointer;font:inherit}
+.cvr:hover{background:var(--card2)}
+.cvr[aria-pressed=true]{box-shadow:inset 0 0 0 1.5px var(--lime)}
+.cvr b{display:block;font-size:16px}
+.cvr small{display:block;margin-top:2px;font-size:13px;color:var(--mute)}
+.cvi{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:rgba(201,240,75,.12);color:var(--lime)}
+.cvwho{margin:-4px 0 12px;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+/* friends: name first, then a link for that friend */
+.invf{margin-top:16px}
+.invf .row{margin-top:0}
+.inv{display:grid;gap:8px;padding:6px;border-radius:var(--r-in);background:rgba(255,255,255,.03)}
+.inv.fresh{box-shadow:inset 0 0 0 1.5px var(--lime)}
+.inv .mini{background:none;padding:6px}
+.invl{flex-wrap:nowrap;margin:0 6px 6px}
+.invl .f{flex:1 1 auto;min-width:0;font-size:13px}

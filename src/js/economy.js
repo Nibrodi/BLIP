@@ -5,7 +5,7 @@ function stats(a=acc){
   for(const k in m){const s=m[k].status;if(m[k].dead)dead++;if(m[k].fav||m[k].hidden)decided++;if(APPLIED.includes(s))applied++;if(s==="Собеседование"||s==="Оффер")interviews++;if(s==="Оффер")offers++;}
   const friends=(p.invites||[]).filter(x=>x.joined).length;
   const extraCaught=(a==="personal"?jobs:jobs.filter(j=>(p.found||[]).includes(j.key))).filter(j=>{const w=waveOf(j,a);return w>=1&&w<9;}).length;
-  return {applied,interviews,offers,friends,dead,decided,extraCaught,resume:!!p.resume,countries:(p.countries||[]).length};
+  return {applied,interviews,offers,friends,dead,decided,extraCaught,resume:!!(p.resume||(p.radars||[]).some(r=>r&&r.resume)),countries:Math.max((p.countries||[]).length,...(p.radars||[]).map(r=>(r&&r.countries||[]).length))};
 }
 /* coins given by hand, on top of what was earned (Катерина asked for 1000, 2026-12-08) */
 const GIFT={personal:1000,test:1000};

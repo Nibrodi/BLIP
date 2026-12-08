@@ -10,7 +10,7 @@ R,tail=rules(css); assert ''.join(R)+tail==css and tail.strip()==''
 # ---------- zones ----------
 Z=['tokens','shell','ui','radar','game','found','job','resume','profile','magic','onboarding','system']
 KEY={
-'magic':'b8hint b8fx mhcook dghost tqf tadv mstars tw spk zsel zarr zcur zn zdd zpop zind zbody zdl tverdict trv tjob ztile zmini zpair zper zlead zfx zdays ztabs #bq zhead zg zchg zrow zring zbars zw zline zadv zluck bqf bqs b8box b8w b8sh b8d b8q cap late ckpop ckfoot ckmore shuf deal crack mgrid mhero mstk mcard mh mtag mjobs tspread tslot tcard tback tface tsvg tm tverdict zs zres zpct zbar b8 ck ckt mfoot',
+'magic':'fcook mcw ckv ckh ckhl ckhr b8hint b8fx mhcook dghost tqf tadv mstars tw spk zsel zarr zcur zn zdd zpop zind zbody zdl tverdict trv tjob ztile zmini zpair zper zlead zfx zdays ztabs #bq zhead zg zchg zrow zring zbars zw zline zadv zluck bqf bqs b8box b8w b8sh b8d b8q cap late ckpop ckfoot ckmore shuf deal crack mgrid mhero mstk mcard mh mtag mjobs tspread tslot tcard tback tface tsvg tm tverdict zs zres zpct zbar b8 ck ckt mfoot',
 'shell':'topbar topin logo spacer coins coin me av tabs tab tabind wrap #main',
 'job':'jgrid jf jopen jmeta jsec jlab jtop jm jco jchips jact jshare jwhy dbody why facts stpick letter deadbox alt more live',
 'game':'tgt popf qcard',

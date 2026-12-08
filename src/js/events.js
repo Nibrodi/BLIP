@@ -44,6 +44,10 @@ document.addEventListener("click",async e=>{
   if(b=T("[data-fm]")){const p=P(),f=b.dataset.fm;p.formats=(p.formats||[]).includes(f)?p.formats.filter(x=>x!==f):[...(p.formats||[]),f];grabOnb();renderOnb();return;}
   if(T("#onbnext")){grabOnb();if(onbStep===0&&!P().name){toast("Как к тебе обращаться?");$("#oname").focus();return;}onbStep++;{const p=P();if(onbStep===3&&!(p.roles||[]).length&&p.role){p.roles=[[p.level,p.role].filter(Boolean).join(" ")];saveProf();}}renderOnb();$("#onb").scrollTo(0,0);return;}
   if(T("#onbback")){grabOnb();onbStep--;renderOnb();return;}
+  if(b=T("[data-cvr]")){useRadar(b.dataset.cvr);rtab="fb";openSheet("resume");render();return;}
+  if(T("[data-gofound]")){closeSheet();tab="found";saveUI();render();toast("Открой вакансию: письмо пишется в её карточке");return;}
+  if(T("#onbskip")){onbRadar=false;onbStep=0;saveProf();renderOnb();render();return;}
+  if(T("#onbgo")&&onbRadar){onbRadar=false;onbStep=0;saveProf();renderOnb();tab="radar";saveUI();render();scan("");return;}
   if(T("#onbgo")){const p=P();p.onboarded=true;if(inviteFrom&&!p.invitedBy&&inviteFrom!==hash(acc+(p.name||"x")).slice(1,7)){p.invitedBy=inviteFrom;p.spent=(p.spent||0)-50;}saveProf();renderOnb();tab="radar";saveUI();render();scan("");return;}
   if(T("#reonb")){P().onboarded=false;onbStep=0;saveProf();closeSheet();renderOnb();return;}
   if(T("#wipe")){profs.test=structuredClone(DEF.test);marksBy.test={};try{localStorage.removeItem("jr-marks-test");}catch(x){}if(db)for(const k in marksBy.test)db.collection("marks_test").doc(k).delete().catch(()=>{});saveProf("test");closeSheet();onbStep=0;render();renderOnb();return;}
@@ -51,9 +55,9 @@ document.addEventListener("click",async e=>{
   if(T("#deep")){runFeedback(true);return;}
   if(b=T("#mkletter")){makeLetter(b.dataset.key,b);return;}
   if(b=T("[data-skin]")){P().skin=b.dataset.skin;saveProf();renderSheet();render();return;}
-  if(b=T("[data-buy]")){const id=b.dataset.buy,pr=+b.dataset.price;if(!spend(pr))return;const p=P();if(id==="boost"){p.boosts=(p.boosts||0)+1;toast("Буст в запасе");}else{p.owned=[...new Set([...(p.owned||[]),id])];p.skin=id;toast("Скин надет");}saveProf();renderSheet();render();return;}
+  if(b=T("[data-buy]")){const id=b.dataset.buy,pr=+b.dataset.price;if(!spend(pr))return;const p=P();if(id==="boost"){p.boosts=(p.boosts||0)+1;toast("Буст в запасе, он отмечен на радаре");}else{p.owned=[...new Set([...(p.owned||[]),id])];p.skin=id;toast("Скин надет");}saveProf();renderSheet();render();return;}
   if(b=T("[data-join]")){const p=P();p.invites[+b.dataset.join].joined=true;saveProf();renderSheet();render();return;}
-  if(b=T("[data-copy]")){const k=b.dataset.copy;let t="";if(k==="letter")t=$("#letter").textContent;else t=`Меняю работу с Блипом: его радар сам находит вакансии по миру под резюме. Заходи, тебе +50 монет на старте: ${APP_URL}#${b.dataset.code}`;try{await navigator.clipboard.writeText(t);toast("Скопировано");}catch(x){toast("Не дали скопировать, выдели текст вручную");}return;}
+  if(b=T("[data-copy]")){const k=b.dataset.copy;let t="";if(k==="letter")t=$("#letter").textContent;else t=`${b.dataset.name?b.dataset.name+", м":"М"}еняю работу с Блипом: его радар сам находит вакансии по миру под резюме. Заходи, тебе +50 монет на старте: ${APP_URL}#${b.dataset.code}`;try{await navigator.clipboard.writeText(t);toast("Скопировано");}catch(x){toast("Не дали скопировать, выдели текст вручную");}return;}
   if(b=T("[data-mjob]")){mg.job=b.dataset.mjob;render();return;}
   if(T("#tarot")){dealTarot();return;}
   if(b=T("[data-zs]")){const z=b.dataset.zs,was=P().zodiac;P().zodiac=z;saveProf();mg.zpick=false;if(was===z){render();return;}mg.zanim=true;smooth(()=>{render();mg.zanim=false;});return;}
@@ -67,7 +71,7 @@ document.addEventListener("click",async e=>{
   if(T("[data-zchg]")){mg.zpick=!mg.zpick;mg.zpin=mg.zpick;render();mg.zpin=false;return;}   if(b=T("[data-tq]")){mg.tq=+b.dataset.tq;mg.tqText="";mg.spread=null;mg.rev=[];mg.open=[];render();return;}   if(b=T("[data-tflip]")){flipTarot([+b.dataset.tflip]);return;}   if(T("#topen")){flipTarot([0,1,2]);return;}   if(b=T("[data-zt]")){if(mg.zt===b.dataset.zt)return;mg.zt=b.dataset.zt;mg.zpick=false;smooth(render);return;}
   if(b=T("[data-radar]")){useRadar(b.dataset.radar);st.day="";st.unseen=false;render();return;}
   if(b=T("[data-nr]")){const i=$("#nrrole");if(i){i.value=b.dataset.nr;i.focus();}return;}
-  if(T("#nrgo")){const role=(($("#nrrole")||{}).value||"").trim(),p=P();if(!role){$("#nrmsg").textContent="Напиши, кого ищет новый радар";return;}if(radars(p).length>=RADAR_MAX){closeSheet();return;}if(!spend(RADAR_PRICE))return;syncRadar(p);const id="r"+Date.now().toString(36);p.radars.push({id,roles:[role],countries:[...(p.countries||[])],formats:[...(p.formats||[])],focus:""});useRadar(id);closeSheet();tab="radar";saveUI();render();toast(`Радар «${radarName(p.radars.find(r=>r.id===id),p)}» готов. Включи его, и он поищет`);return;}
+  if(T("#nrgo")){const role=(($("#nrrole")||{}).value||"").trim(),p=P();if(!role){$("#nrmsg").textContent="Напиши, кого ищет новый радар";return;}if(radars(p).length>=RADAR_MAX){closeSheet();return;}if(!spend(RADAR_PRICE))return;syncRadar(p);const id="r"+Date.now().toString(36);p.radars.push({id,roles:[role],countries:[],formats:[],focus:"",role,level:"",resume:null,feedback:null,portfolio:"",portfolioText:""});useRadar(id);closeSheet();tab="radar";saveUI();render();onbRadar=true;onbStep=0;renderOnb();return;}
   if(T("#rmgo")){const p=P(),R=radars(p);if(R.length<2){closeSheet();return;}const cur=p.ar;useRadar(R.find(r=>r.id!==cur).id);p.radars=p.radars.filter(r=>r.id!==cur);saveProf();closeSheet();render();toast("Радар снят");return;}
   if(T("#reface")||T("#reface2")){const p=P();p.face=Math.random().toString(36).slice(2,10);saveProf();render();renderSheet();return;}
   if(T("#sharebtn")){shareOpen=!shareOpen;renderSheet();if(shareOpen){const t=$("#sharetxt");if(t)t.focus();}return;}
@@ -93,7 +97,7 @@ document.addEventListener("submit",e=>{
   if(e.target.id==="roleform"){const v=$("#rolein").value.trim().slice(0,60);if(!v)return;const p=P();p.roles=[...new Set([...(p.roles||[]),v])];saveProf();if(sheet)renderSheet();else renderOnb();render();return;}
   if(e.target.id==="qform"){qText=$("#qin").value.trim();if(!qText){qResults=null;render();return;}const words=qText.toLowerCase().split(/[\s,]+/).filter(w=>w.length>2);qResults=myJobs().filter(j=>{const s=(j.c+" "+j.role+" "+j.dom+" "+j.fmt+" "+j.countries.join(" ")+" "+j.why).toLowerCase();return words.some(w=>s.includes(w.slice(0,Math.max(4,w.length-2))));}).sort((a,b)=>({"Высокое":0,"Среднее":1}[a.m]??2)-({"Высокое":0,"Среднее":1}[b.m]??2));busy="";render();}
   if(e.target.id==="rqform"){const v=$("#rqq").value.trim().slice(0,120);P().focus=v;saveProf();scan(v);return;}
-  if(e.target.id==="invform"){const v=$("#invname").value.trim();if(!v)return;const p=P();p.invites=[...(p.invites||[]),{name:v.slice(0,40),at:Date.now(),joined:false}];saveProf();renderSheet();}
+  if(e.target.id==="invform"){const v=$("#invname").value.trim();if(!v)return;const p=P();p.invites=[...(p.invites||[]),{name:v.slice(0,40),at:Date.now(),joined:false}];saveProf();renderSheet();setTimeout(()=>{const c=document.querySelector(".inv.fresh [data-copy]");if(c)c.focus();},60);}
 });
 document.addEventListener("keydown",e=>{
   if(e.key==="Escape"&&mg.zpick&&!sheet){mg.zpick=false;render();const c=$(".zcur");if(c)c.focus();return;}
