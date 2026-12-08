@@ -1,0 +1,30 @@
+# Всё на одной машине: база + Блип в режиме all (сборщик и приложение в одном процессе).
+# Подходит для беты и для LAUNCH_REGION=world. Для двух зон (Россия + сборщик за рубежом)
+# смотри docker-compose.zones.yml и README.
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: blip
+      POSTGRES_USER: blip
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?задай POSTGRES_PASSWORD в .env}
+    volumes: [ "pgdata:/var/lib/postgresql/data" ]
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U blip -d blip" ]
+      interval: 5s
+      retries: 10
+
+  blip:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      SERVER_ROLE: all
+      DATABASE_URL: postgres://blip:${POSTGRES_PASSWORD}@db:5432/blip
+    depends_on:
+      db: { condition: service_healthy }
+    ports: [ "8080:8080" ]
+
+volumes:
+  pgdata:
