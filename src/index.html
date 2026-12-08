@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Блип</title>
+<meta name="claude:search" content="Блип: мини-приложение для смены работы. Его радар ищет вакансии по всему миру под резюме. Пользователь знакомится, загружает резюме и портфолио, получает разбор, выбирает должности и страны и включает радар; найденное лежит во второй вкладке галереей, списком или колодой свайпов, неинтересное скрывается с причиной. Есть автопоиск по расписанию, поиск по запросу, две мини-игры во время поиска, ачивки, уровни, монетки, магазин скинов радара и приглашения друзей.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+<!-- @CSS -->
+</style></head><body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<linearGradient id="gB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fb0ff"/><stop offset=".55" stop-color="#2a6bff"/><stop offset="1" stop-color="#0a3fc0"/></linearGradient>
+<linearGradient id="gN" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a5cc4"/><stop offset="1" stop-color="#0B1F4D"/></linearGradient>
+<linearGradient id="gP" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFB3D6"/><stop offset=".55" stop-color="#FF6FAE"/><stop offset="1" stop-color="#E0397F"/></linearGradient>
+<linearGradient id="gG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff4a8"/><stop offset=".5" stop-color="#ffd21a"/><stop offset="1" stop-color="#eb9a00"/></linearGradient>
+<linearGradient id="gW" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dde5f6"/></linearGradient>
+<linearGradient id="gS" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f6fb"/><stop offset="1" stop-color="#c3cadb"/></linearGradient>
+<linearGradient id="gGl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".42"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<radialGradient id="gH"><stop offset="0" stop-color="#fff" stop-opacity=".95"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+</defs></svg>
+
+<header class="topbar"><div class="wrap topin">
+  <a class="logo" href="#" id="home" aria-label="Блип"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="14" fill="#C9F04B"/><circle cx="15" cy="15" r="9" fill="none" stroke="#0A1B47" stroke-opacity=".22" stroke-width="1.5"/><circle cx="15" cy="15" r="4.5" fill="none" stroke="#0A1B47" stroke-opacity=".22" stroke-width="1.5"/><path d="M15 15 L15 1 A14 14 0 0 1 27.1 8 Z" fill="#0A1B47"/><circle cx="21" cy="10.5" r="2.6" fill="#FF6FAE"/></svg><span>БЛ<em>И</em>П</span></a>
+  <span class="spacer"></span>
+  <button class="coins" id="coinsBtn" aria-label="Монетки и магазин"><i class="coin"></i><span id="coinsN">0</span><span class="plus" aria-hidden="true"><svg class="uic" width="16" height="16" viewBox="-1.5 -1.5 27 27" fill="currentColor" aria-hidden="true"><path d="M17.04 10.96H13.04V6.96Q13.04 6.56 12.72 6.28Q12.4 6 12 6Q11.6 6 11.28 6.28Q10.96 6.56 10.96 6.96V10.96H7.04Q6.56 10.96 6.28 11.28Q6 11.6 6 12Q6 12.4 6.28 12.72Q6.56 13.04 7.04 13.04H11.04V16.96Q11.04 17.44 11.32 17.72Q11.6 18 12 18Q12.4 18 12.72 17.72Q13.04 17.44 13.04 16.96V12.96H17.04Q17.44 12.96 17.72 12.68Q18 12.4 18 12Q18 11.6 17.72 11.28Q17.44 10.96 17.04 10.96Z"/></svg></span></button>
+  <button class="me" id="meBtn" aria-label="Профиль и аккаунты"><span class="av" id="meAv">К</span><span id="meName">Личный</span></button>
+</div></header>
+
+<main id="main"></main>
+
+<nav class="tabs" aria-label="Разделы" data-t="radar"><div class="in"><span class="tabind" aria-hidden="true"></span>
+  <button class="tab" data-tab="radar" aria-pressed="true"><svg class="uic" width="18" height="18" viewBox="-1.5 -1.5 27 27" fill="currentColor" aria-hidden="true"><path d="M21.44 19.44Q19.68 21.6 17.2 22.8Q14.72 24 12 24Q9.28 24 6.8 22.8Q4.32 21.6 2.6 19.48Q0.88 17.36 0.28 14.68Q-0.32 12 0.28 9.32Q0.88 6.64 2.64 4.56Q4.56 2.08 7.44 0.92Q10.32 -0.24 13.36 0.08Q16.4 0.4 18.96 2.24Q19.92 2.88 20 4.08Q20.08 5.28 19.28 6.16L14.8 10.56Q14.56 10.88 14.12 10.88Q13.68 10.88 13.44 10.56Q12.72 9.92 11.8 10Q10.88 10.08 10.32 10.88Q10 11.36 10 12Q10 12.64 10.32 13.12Q10.88 13.92 11.8 14Q12.72 14.08 13.44 13.44Q13.68 13.12 14.12 13.12Q14.56 13.12 14.84 13.4Q15.12 13.68 15.12 14.12Q15.12 14.56 14.8 14.8Q14.24 15.44 13.4 15.76Q12.56 16.08 11.68 16Q10.8 15.92 10 15.48Q9.2 15.04 8.72 14.24Q8 13.28 8 12Q8 10.72 8.72 9.76Q9.2 8.96 10 8.52Q10.8 8.08 11.68 8Q12.96 7.92 14 8.56L15.44 7.12Q13.76 5.92 11.64 6.04Q9.52 6.16 7.92 7.6L8 8Q8 8.72 7.52 9.28Q7.04 9.84 6.32 10Q5.76 11.6 6.12 13.28Q6.48 14.96 7.76 16.24Q8.88 17.36 10.4 17.76Q11.04 16.96 12 16.96Q12.96 16.96 13.6 17.76Q15.12 17.36 16.2 16.28Q17.28 15.2 17.72 13.88Q18.16 12.56 17.92 11.12Q17.84 10.72 18.12 10.4Q18.4 10.08 18.8 10Q19.2 9.92 19.52 10.16Q19.84 10.4 19.92 10.8Q20.16 12.72 19.56 14.52Q18.96 16.32 17.68 17.68Q16.08 19.28 13.84 19.76Q13.6 20.32 13.12 20.64Q12.64 20.96 12 20.96Q11.36 20.96 10.88 20.64Q10.4 20.32 10.16 19.76Q7.92 19.28 6.28 17.64Q4.64 16 4.16 13.72Q3.68 11.44 4.48 9.28Q4 8.72 4 7.96Q4 7.2 4.6 6.6Q5.2 6 6 6Q6.32 6 6.64 6.08Q8 4.8 9.84 4.28Q11.68 3.76 13.56 4.12Q15.44 4.48 16.88 5.68L17.84 4.72Q18.08 4.56 18.04 4.28Q18 4 17.84 3.84Q15.68 2.32 13.12 2.04Q10.56 1.76 8.2 2.76Q5.84 3.76 4.16 5.76Q2.72 7.52 2.24 9.76Q1.76 12 2.24 14.24Q2.72 16.48 4.16 18.24Q5.6 20 7.64 21Q9.68 22 12 22Q14.32 22 16.36 21Q18.4 20 19.84 18.24Q21.6 16.08 21.92 13.24Q22.24 10.4 21.12 7.84Q20.96 7.52 21.12 7.12Q21.28 6.72 21.64 6.56Q22 6.4 22.4 6.56Q22.8 6.72 22.96 7.04Q24.32 10.16 23.92 13.52Q23.52 16.88 21.44 19.44Z"/></svg>Радар</button>
+  <button class="tab" data-tab="found" aria-pressed="false"><svg class="uic" width="18" height="18" viewBox="-1.5 -1.5 27 27" fill="currentColor" aria-hidden="true"><path d="M4 0H6.96Q8.64 0 9.8 1.16Q10.96 2.32 10.96 4V6.96Q10.96 8.64 9.8 9.8Q8.64 10.96 6.96 10.96H4Q2.32 11.04 1.16 9.84Q0 8.64 0 6.96V4Q0 2.32 1.16 1.16Q2.32 0 4 0ZM17.04 0H20Q21.68 0 22.84 1.16Q24 2.32 24 4V6.96Q24 8.64 22.84 9.8Q21.68 10.96 20 10.96H17.04Q15.36 10.96 14.2 9.8Q13.04 8.64 13.04 6.96V4Q12.96 2.32 14.16 1.16Q15.36 0 17.04 0ZM4 12.96H6.96Q8.64 12.96 9.8 14.16Q10.96 15.36 10.96 16.96V20Q10.96 21.68 9.8 22.84Q8.64 24 6.96 24H4Q2.32 24 1.16 22.84Q0 21.68 0 20V17.04Q0 15.36 1.16 14.16Q2.32 12.96 4 12.96ZM17.04 12.96H20Q21.68 12.96 22.84 14.16Q24 15.36 24 16.96V20Q24 21.68 22.84 22.84Q21.68 24 20 24H17.04Q15.36 24 14.2 22.84Q13.04 21.68 13.04 20V17.04Q12.96 15.36 14.16 14.16Q15.36 12.96 17.04 12.96Z"/></svg>Найдено <b id="foundN">0</b></button>
+</div></nav>
+
+<div id="layer"></div>
+<div id="onb"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+{
+<!-- @JS -->
+}
+</script>
+</body></html>

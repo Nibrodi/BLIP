@@ -1,0 +1,36 @@
+/* Мини-игры во время поиска: «Поймай оффер» и «Скам или норм» */
+.tgt{position:absolute;transform:translate(-50%,-50%) scale(0);border:0;border-radius:999px;padding:0 14px;min-width:48px;min-height:44px;font:700 12.5px Unbounded,sans-serif;background:var(--pink);color:#fff;cursor:pointer;z-index:3;box-shadow:0 8px 22px rgba(240,24,111,.4);animation:tgt 1.15s ease forwards;touch-action:manipulation}
+.tgt.bad{background:#2b2b35;box-shadow:0 6px 16px rgba(0,0,0,.25)}
+.tgt.hit{animation:none;transform:translate(-50%,-50%) scale(1.35);opacity:0;transition:transform .25s,opacity .25s}
+@keyframes tgt{0%{transform:translate(-50%,-50%) scale(0)}14%{transform:translate(-50%,-50%) scale(1.12)}24%,78%{transform:translate(-50%,-50%) scale(1)}100%{transform:translate(-50%,-50%) scale(.5);opacity:0}}
+.popf{position:absolute;transform:translate(-50%,-50%);font:700 16px Unbounded,sans-serif;color:var(--pink);pointer-events:none;z-index:4;white-space:nowrap;animation:popf .8s ease-out forwards;text-shadow:0 0 8px var(--bg)}
+.popf.bad{color:var(--ink)}
+@keyframes popf{to{transform:translate(-50%,-170%);opacity:0}}
+@media(prefers-reduced-motion:reduce){.tgt{animation:none;transform:translate(-50%,-50%)}}
+.hero .popf{text-shadow:0 2px 12px rgba(0,0,0,.5)}
+.hero .popf.bad{color:#fff}
+.hero .tgt.bad{background:rgba(255,255,255,.92);color:#0B1F4D}
+/* game 2: scam or legit */
+.qcard{position:absolute;left:50%;top:46%;width:min(78%,330px);transform:translate(-50%,-50%);z-index:3;background:#fff;color:#0c1840;border-radius:22px;padding:14px 14px 12px;box-shadow:0 20px 40px -14px rgba(0,0,0,.45);text-align:left;animation:qin .25s cubic-bezier(.2,.9,.25,1);touch-action:pan-y;user-select:none}
+.qcard small{font:700 10.5px Unbounded,sans-serif;letter-spacing:.02em;color:#8a93aa;text-transform:uppercase}
+.qcard p{margin:6px 0 12px;font-weight:700;font-size:15px;line-height:1.3}
+.qcard .qb{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.qcard .qb button{min-height:42px;border-radius:999px;border:0;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.qcard .qb .no{background:#fff0f6;color:#d90f60}
+.qcard .qb .yes{background:#e8fbf2;color:#00875a}
+.qcard.go-l{transform:translate(-160%,-50%) rotate(-14deg);opacity:0;transition:transform .25s,opacity .25s}
+.qcard.go-r{transform:translate(60%,-50%) rotate(14deg);opacity:0;transition:transform .25s,opacity .25s}
+.qcard .qt{position:absolute;left:0;bottom:0;height:3px;border-radius:0 0 0 22px;background:var(--g-pink);animation:qt linear forwards}
+@keyframes qin{from{transform:translate(-50%,-40%) scale(.9);opacity:0}}
+@keyframes qt{from{width:100%}to{width:0}}
+@media(prefers-reduced-motion:reduce){
+.qcard{animation:none}}
+.tgt{background:var(--lime);color:var(--navy);box-shadow:0 8px 18px -6px rgba(0,0,0,.5)}
+.tgt.bad,.hero .tgt.bad{background:var(--pink);color:var(--navy)}
+.popf{color:var(--lime);text-shadow:none}
+.hero .popf.bad{color:var(--pink)}
+.qcard{background:#fff;color:var(--navy);border-radius:26px}
+.qcard .qt{background:var(--navy)}
+.qcard .qb .no{background:#FFE3EF;color:#C8175F}
+.qcard .qb .yes{background:#EEFFC2;color:#2E5A00}
+.radar .tgt,.radar .popf,.radar .qcard{z-index:3}

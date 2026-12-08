@@ -1,0 +1,37 @@
+/* Токены и база: цвета (:root), шрифты, сброс, заголовки, полосы прокрутки */
+/* VOICE short, plain and friendly, a little cheeky; brand Блип = a blip on the radar: each found vacancy is a blip, the radar is the main tool
+   IDEA a ship's radar screen: you set countries, sweep, and vacancies light up as blips
+   PICTURE the big blue radar on the left tab, blips you can tap; gallery of generated covers on the right tab
+   COLOUR deep marina ground #071338 with tiles #0F1F52, soft lime #C9F04B for actions and the radar sweep, lilac #B9A6FF and sky #96C8FF tiles, pink #FF6FAE for hearts
+   MOOD Dribbble case study, a touch more premium: deep navy ground with a soft glow, hairline tiles, two bright bento tiles, chunky type, no gold
+   ICONS one glossy 3D set drawn in SVG, light from top-left, shared gradients in the sprite at the top of body
+   TYPE Unbounded 800 for logo, numbers and titles + Manrope for text
+   LAYOUT miniapp: logo bar, one tab at a time, bottom tab bar Радар | Найдено; sheets slide up for profile, shop, resume */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e0e10);--ink:light-dark(#111111,#f3f3f5);--mute:light-dark(#6b6b70,#9a9aa2);--line:light-dark(#ececf0,#26262b);--soft:light-dark(#f5f6f8,#1a1a1e);--blue:#0057ff;--blue-ink:light-dark(#0047d6,#6f9bff);--card:light-dark(#fff,#141417);--gold:#ffd400;--pink:#f0186f;--pink-soft:light-dark(#ffe3ef,#3a0f22)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Manrope,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(108px + env(safe-area-inset-bottom,0px))}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:var(--blue-ink)}
+h1,h2,h3{font-family:Unbounded,sans-serif;font-weight:700;letter-spacing:-.03em;line-height:1.08;margin:0}
+h2{font-size:clamp(26px,4.2vw,36px);text-wrap:balance}
+
+/* ---------- marina polish ---------- */
+:root{--bg:light-dark(#ffffff,#081133);--ink:light-dark(#0c1840,#eef1fb);--mute:light-dark(#646c87,#98a2c6);--line:light-dark(#e7eaf3,#222d58);--soft:light-dark(#f3f5fb,#111c45);--blue-ink:light-dark(#0047d6,#8fb0ff);--card:light-dark(#fff,#0e1840);--pink-soft:light-dark(#ffe3ef,#3a0f2e);--navy:#13285E;--navy-d:#0B1F4D;--sel:light-dark(#13285E,#e8edff);--sel-ink:light-dark(#fff,#0B1F4D);--g-navy:radial-gradient(120% 70% at 100% 105%,rgba(240,24,111,.42),transparent 58%),radial-gradient(90% 60% at -5% -5%,rgba(0,87,255,.6),transparent 62%),linear-gradient(165deg,#0B1F4D 0%,#13285E 52%,#183c93 100%);--g-pink:linear-gradient(180deg,#ff4890,#f0186f 62%,#dc0d5f);--sh:0 18px 40px -22px rgba(11,31,77,.38)}
+body{background:radial-gradient(900px 480px at 108% -140px,light-dark(#dce6ff,#18307a),transparent 70%) no-repeat,radial-gradient(640px 380px at -12% -120px,light-dark(#ffe1ee,#3a1450),transparent 70%) no-repeat,var(--bg)}
+
+/* ---------- fresh marina: Dribbble-style bento, flat colour tiles, acid lime accent ---------- */
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+:root{--bg:#050C27;--card:#0F1F52;--card2:#182C68;--soft:#0C1946;--ink:#fff;--mute:#A9B6DE;--line:rgba(255,255,255,.07);--lime:#C9F04B;--lilac:#B9A6FF;--sky:#96C8FF;--pink:#FF6FAE;--pink-soft:rgba(255,111,174,.14);--blue:#C9F04B;--blue-ink:#C9F04B;--sel:#fff;--sel-ink:#0A1B47;--navy:#071338;--g-pink:var(--lime);--g-navy:var(--card);--sh:0 24px 40px -24px rgba(0,0,0,.6)}
+body{background:radial-gradient(900px 520px at 50% -260px,rgba(60,96,230,.22),transparent 70%) no-repeat,var(--bg)}
+/* type */
+h1,h2,h3{font-weight:700;letter-spacing:-.045em}
+h2{font-size:clamp(32px,6.4vw,48px);line-height:1.02}
+/* task on top, radar filters, peek, match meter */
+/* home top: one line for both columns, date and status live on the radar card */
+/* deep accents on navy: lime #C9F04B and violet tiles, lime only for small highlights */
+:root{--grn:#C9F04B;--vio:linear-gradient(150deg,#6446F0,#3B26AE)}
+/* hidden scrollbars, scrolling still works */
+*{scrollbar-width:none;-ms-overflow-style:none}
+*::-webkit-scrollbar{display:none;width:0;height:0}
