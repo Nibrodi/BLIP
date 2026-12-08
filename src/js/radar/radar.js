@@ -12,13 +12,14 @@ function blips(){
 }
 /* the server search after a manual run: on while it goes (until rows arrive or 35 min), then a short "done" card */
 function runState(){const p=P(),at=p.runAt;if(acc!=="personal"||!at||scanning)return null;const now=Date.now(),el=now-at,e=runEnd[p.ar||"r1"];
-  if(e&&e.at===at)return now-e.t<15*60000?{done:true,n:e.n,t:e.t}:null;
-  if(el<SEARCH_MS)return {on:true,el};if(el<SEARCH_MS+15*60000)return {done:true,n:0,t:at};return null;}
+  const got=e&&e.at===at?e.n:0;
+  if(e&&e.at===at&&e.done)return now-e.t<15*60000?{done:true,n:e.n,t:e.t}:null;
+  if(el<SEARCH_MS)return {on:true,el,n:got};if(el<SEARCH_MS+15*60000)return {done:true,n:got,t:got?e.t:at};return null;}
 /* is this radar's own server search still going (for its tab) */
-function radarSearching(r,p=P()){if(acc!=="personal")return false;const at=r.id===p.ar?p.runAt:r.runAt,e=runEnd[r.id];return !!at&&Date.now()-at<SEARCH_MS&&!(e&&e.at===at);}
+function radarSearching(r,p=P()){if(acc!=="personal")return false;const at=r.id===p.ar?p.runAt:r.runAt,e=runEnd[r.id];return !!at&&Date.now()-at<SEARCH_MS&&!(e&&e.at===at&&e.done);}
 function runMin(el){const m=Math.floor(el/60000);return m<1?"только что начал":"идёт "+m+" мин";}
 function runBox(rs){if(!rs)return "";
-  if(rs.on){const fr=Math.min(.96,Math.max(.03,rs.el/RUN_TYP));return `<div class="runbox" role="status"><div class="rbh"><span class="rspin" aria-hidden="true"></span><b>Радар ищет вакансии</b><span class="rbt" id="runel">${runMin(rs.el)}</span></div><div class="rprog" aria-hidden="true"><i style="animation-delay:-${(rs.el/1000).toFixed(1)}s;--p:${fr.toFixed(3)}"></i></div><p>${rs.el<RUN_TYP?"Обычно это 10–20 минут. Можно закрыть приложение, новые вакансии появятся здесь сами.":"Сегодня дольше обычного. Новые вакансии появятся здесь сами."}</p></div>`;}
+  if(rs.on){const fr=Math.min(.96,Math.max(.03,rs.el/RUN_TYP));return `<div class="runbox" role="status"><div class="rbh"><span class="rspin" aria-hidden="true"></span><b>${rs.n?"Уже +"+plural(rs.n,"вакансия","вакансии","вакансий")+", ищет дальше":"Радар ищет вакансии"}</b><span class="rbt" id="runel">${runMin(rs.el)}</span></div><div class="rprog" aria-hidden="true"><i style="animation-delay:-${(rs.el/1000).toFixed(1)}s;--p:${fr.toFixed(3)}"></i></div><p>${rs.el<RUN_TYP?"Обычно это 10–20 минут. Можно закрыть приложение, новые вакансии появятся здесь сами.":"Сегодня дольше обычного. Новые вакансии появятся здесь сами."}</p></div>`;}
   return `<div class="runbox done" role="status"><div class="rbh"><span class="rok" aria-hidden="true">${li("check",14)}</span><b>${rs.n?"Поиск закончен: +"+plural(rs.n,"вакансия","вакансии","вакансий"):"Новых вакансий нет"}</b><span class="rbt">${rs.n?"в "+hhmm(rs.t):"искал с "+hhmm(rs.t)}</span></div>${rs.n?`<button class="lnk" data-tab="found">Смотреть ${li("arrow",16)}</button>`:`<p>Если что-то найдётся позже, появится здесь.</p>`}</div>`;}
 setInterval(()=>{const e=document.getElementById("runel");if(e&&P().runAt)e.textContent=runMin(Date.now()-P().runAt);},30000);
 Object.assign(LN,{check:"<path d=\"M5 12.5l4.5 4.5L19 7.5\"/>"});

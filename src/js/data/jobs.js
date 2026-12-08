@@ -24,6 +24,7 @@ function fromSheet(payload){
   const out=[];
   for(const [n,row] of Object.entries(v.rows)){if(n==="1"||!row)continue;const r=Array.from({length:15},(_,i)=>i===11?urlOf(row[i]):i>=13?checkedText(row[i]):cellText(row[i]).trim());if(!r[0]&&!r[1])continue;r.row=+n;out.push(r);}
   if(v.revision!=null)sheetRev=v.revision;
+  {const r2=v.rows["2"],r4=v.rows["4"];sheetSettings=r2?cellText(r2[17]).trim():"";sheetDone=r4?cellText(r4[17]).trim():"";}
   return out;
 }
 const mark=j=>marks()[j.key]||{};

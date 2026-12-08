@@ -2095,8 +2095,8 @@ const hhmm=t=>new Date(t).toLocaleTimeString("ru-RU",{hour:"2-digit",minute:"2-d
 const plural=(n,a,b,c)=>{const m=n%10,h=n%100;return n+" "+(m===1&&h!==11?a:m>=2&&m<=4&&(h<12||h>14)?b:c);};
 const APP_URL="https://claude.ai/artifact/E7TMjC6WCR4WxFQ3zq4vo8";
 
-const SHEET={ref:{object:"node",id:"bd943436-11bd"},container:{kind:"project",id:"9318ce4b-3fc8-4514-a5cf-8816518a7b4f"},engine:"workbook",payload:{kind:"readCells",sheet:"Вакансии",range:"A1:O3000"}};
-let sheetRev=null;
+const SHEET={ref:{object:"node",id:"bd943436-11bd"},container:{kind:"project",id:"9318ce4b-3fc8-4514-a5cf-8816518a7b4f"},engine:"workbook",payload:{kind:"readCells",sheet:"Вакансии",range:"A1:R3000"}};
+let sheetRev=null,sheetSettings=null,sheetDone="";
 const SHEET_URL="https://claude.ai/artifact/KAXD2zPtBP75fDY3zMAvaS";
 const TRIGGER="trig_01PuMSysDZVLHx8dAjis82r6";
 const COOLDOWN=10*60*1000,SEARCH_MS=35*60*1000,RUN_TYP=20*60*1000;
@@ -2165,7 +2165,7 @@ const marks=()=>marksBy[acc];
 function saveUI(){try{localStorage.setItem("jr-ui",JSON.stringify({view:st.view,sort:st.sort,tab,layout:st.layout}));localStorage.setItem("jr-acc",acc);}catch(e){}}
 let profTimer={};
 function saveProf(a=acc){
-  const p=profs[a];p.t=Date.now();if(p.radars)syncRadar(p);
+  const p=profs[a];p.t=Date.now();if(p.radars)syncRadar(p);if(a==="personal")syncSettingsSoon();
   try{localStorage.setItem("jr-prof-"+a,JSON.stringify(p));}catch(e){}
   clearTimeout(profTimer[a]);
   if(db)profTimer[a]=setTimeout(()=>db.collection("profiles").doc(a).set(profs[a]).catch(()=>{}),600);
@@ -2229,6 +2229,7 @@ function fromSheet(payload){
   const out=[];
   for(const [n,row] of Object.entries(v.rows)){if(n==="1"||!row)continue;const r=Array.from({length:15},(_,i)=>i===11?urlOf(row[i]):i>=13?checkedText(row[i]):cellText(row[i]).trim());if(!r[0]&&!r[1])continue;r.row=+n;out.push(r);}
   if(v.revision!=null)sheetRev=v.revision;
+  {const r2=v.rows["2"],r4=v.rows["4"];sheetSettings=r2?cellText(r2[17]).trim():"";sheetDone=r4?cellText(r4[17]).trim():"";}
   return out;
 }
 const mark=j=>marks()[j.key]||{};
@@ -2295,6 +2296,34 @@ async function reportAlive(key){
   if(acc==="personal"&&mcp){const j=jobs.find(x=>x.key===key);if(j&&j.status==="Закрыта")await writeSheetStatus(key,"Новая");}
   toast("Вернули в ленту");
 }
+
+/* radar settings for the scheduled search: the task reads cell R2 of «Вакансии» (Катерина 08.12: «пусть берёт из приложения»).
+   Plain text, one line per radar; rewritten only when it differs from what the sheet already holds */
+function likedAll(){const m=marksBy.personal;return Object.entries(m).filter(([,v])=>v.fav||APPLIED.includes(v.status)).sort((a,b)=>(b[1].t||0)-(a[1].t||0)).map(([k])=>jobs.find(x=>x.key===k)).filter(Boolean).slice(0,8).map(j=>j.role+" ("+j.c+")").join("; ");}
+function settingsText(){
+  const p=profs.personal;if(p.radars)syncRadar(p);const R=radars(p);
+  const L=R.map((r,i)=>{const own=r.id===p.ar,g=k=>own?p[k]:r[k],roles=g("roles")||[],cs=g("countries")||[],fm=g("formats")||[],lv=g("level")||"",hs=[...(g("sched")||[9])].sort((a,b)=>a-b),cv=own?p.resume:r.resume;
+    return `Радар ${i+1} «${radarName(r,p)}»${i===0?" (основной, профиль Екатерины)":" (отдельный профиль, не Екатерина)"}: должности: ${roles.join(", ")||"не заданы"}; уровень: ${lv||"любой"}; страны: ${cs.join(", ")||"не выбраны, весь мир"}; формат: ${fm.join(", ")||"любой"}; поиск по расписанию к ${hs.map(h=>pad2(h)+":00").join(", ")}`+(i>0&&cv&&cv.text?`; резюме, начало: «${cv.text.replace(/\s+/g," ").slice(0,500)}»`:"")+".";});
+  const lk=likedAll();
+  return [`Пояс расписания: ${TZ}.`,...L,lk?"Понравилось (избранное и отклики): "+lk+".":""].filter(Boolean).join("\n");
+}
+let setT=null,setBusy=false,setFailAt=0;
+function syncSettingsSoon(){clearTimeout(setT);setT=setTimeout(syncSettings,4000);}
+async function syncSettings(){
+  if(!mcp||source!=="live"||sheetSettings==null||setBusy||Date.now()-setFailAt<10*60000)return;
+  const t=settingsText();if(t===sheetSettings)return;
+  setBusy=true;
+  try{const ok=await writeRange("R1",[["Настройки радаров из приложения (пишет Блип, не править)"],[t]]);if(!ok)setFailAt=Date.now();}
+  finally{setBusy=false;}
+}
+function writeRange(topLeft,rows){const r=wq.then(()=>writeRangeNow(topLeft,rows));wq=r.catch(()=>{});return r;}
+async function writeRangeNow(topLeft,rows){
+  if(!mcp)return false;
+  const once=async()=>{if(sheetRev==null)return false;await mcp.callTool("Claude Docs","update",{ref:SHEET.ref,container:SHEET.container,engine:"workbook",payload:{kind:"applyEdits",base:sheetRev,edits:[{kind:"writeCells",sheet:"Вакансии",topLeft,rows}]}},{cache:false});return true;};
+  try{if(await once()){setBusy=false;await loadLive(false);return true;}}catch(e){}
+  try{await loadLive(false);if(await once()){setBusy=false;await loadLive(false);return true;}}catch(e){}
+  return false;
+}
 /* Данные: волны поиска (какой запуск поймал вакансию) и история поисков */
 /* ---------- waves: which run caught it ---------- */
 function waveOf(j,a=acc){
@@ -2334,7 +2363,7 @@ function searchHistory(p){
 const MCP_MSG={server_not_connected:"подключи Claude Docs в настройках claude.ai",needs_reauth:"переподключи Claude Docs",not_in_manifest:"нет доступа к таблице",approval_required:"нужно разрешение, нажми «Обновить»",blocked_by_policy:"чтение таблицы недоступно",tool_error:"таблица не ответила",response_too_large:"таблица слишком большая"};
 async function loadLive(manual){
   if(!mcp){syncErr=manual?"живая синхронизация доступна в claude.ai":"";render();return;}
-  try{const res=await mcp.callTool("Claude Docs","read",SHEET,{cache:false});const rows=fromSheet(res.payload);if(!rows||!rows.length)throw {code:"tool_error"};{const before=new Set(jobs.map(x=>x.key)),hadLive=source==="live";jobs=rows.map(build);if(hadLive){const fresh=jobs.filter(x=>!before.has(x.key));if(fresh.length){const pp=P();radars(pp).forEach(r=>{const at=r.id===pp.ar?pp.runAt:r.runAt;if(!at||Date.now()-at>=SEARCH_MS)return;const n=fresh.filter(x=>radarOf(x,pp)===r.id).length;if(!n)return;const e=runEnd[r.id];runEnd[r.id]={at,n:(e&&e.at===at?e.n:0)+n,t:Date.now()};});}const extra=fresh.filter(x=>waveOf(x)>=1&&waveOf(x)<9);if(extra.length)toast(`${waveName(waveOf(extra[0]))} поймал ещё ${plural(extra.length,"вакансию","вакансии","вакансий")}!`,true);else if(fresh.length)toast(`Радар поймал ${plural(fresh.length,"новую вакансию","новые вакансии","новых вакансий")}`);}}source="live";syncAt=Date.now();syncErr="";seedCountries();render();}
+  try{const res=await mcp.callTool("Claude Docs","read",SHEET,{cache:false});const rows=fromSheet(res.payload);if(!rows||!rows.length)throw {code:"tool_error"};{const before=new Set(jobs.map(x=>x.key)),hadLive=source==="live";jobs=rows.map(build);if(hadLive){const fresh=jobs.filter(x=>!before.has(x.key));if(fresh.length){const pp=P();radars(pp).forEach(r=>{const at=r.id===pp.ar?pp.runAt:r.runAt;if(!at||Date.now()-at>=SEARCH_MS)return;const n=fresh.filter(x=>radarOf(x,pp)===r.id).length;if(!n)return;const e=runEnd[r.id];runEnd[r.id]={at,n:(e&&e.at===at?e.n:0)+n,t:Date.now(),done:!!(e&&e.at===at&&e.done)};});}const extra=fresh.filter(x=>waveOf(x)>=1&&waveOf(x)<9);if(extra.length)toast(`${waveName(waveOf(extra[0]))} поймал ещё ${plural(extra.length,"вакансию","вакансии","вакансий")}!`,true);else if(fresh.length)toast(`Радар поймал ${plural(fresh.length,"новую вакансию","новые вакансии","новых вакансий")}`);}}source="live";syncAt=Date.now();syncErr="";markRunsDone();seedCountries();render();syncSettingsSoon();}
   catch(e){const code=e&&e.code||"upstream_error";if(e&&e.retryable&&!retried){retried=true;setTimeout(()=>loadLive(false),(e.retryAfterMs||1500)+Math.random()*800);return;}
     if(["not_granted","capability_disabled","capability_removed","held_export"].includes(code)){syncErr="";mcp=null;}else syncErr=MCP_MSG[code]||"не удалось обновить";render();}
 }
@@ -2353,6 +2382,9 @@ async function boot(){
   c.use("sample").then(s=>{sampleFn=s;}).catch(()=>{});
   c.use("downloads").then(d=>{dlNS=d;}).catch(()=>{});
 }
+
+/* the search task writes «Готово run-<stamp>: N» into R4 when a manual run is over; until then rows may arrive in portions */
+function markRunsDone(){if(!sheetDone)return;const pp=profs.personal;radars(pp).forEach(r=>{const at=r.id===pp.ar?pp.runAt:r.runAt;if(!at||!sheetDone.includes("run-"+at))return;const e=runEnd[r.id];if(e&&e.at===at&&e.done)return;const m=sheetDone.match(/:\s*(\d+)/);runEnd[r.id]={at,n:e&&e.at===at?e.n:(m?+m[1]:0),t:Date.now(),done:true};});}
 /* Иконки: 3D-набор, медали ачивок, иконки скинов, линейные иконки */
 /* ---------- icons: one glossy 3D set, light from top-left, gradients live in the sprite ---------- */
 const IC={
@@ -2489,13 +2521,14 @@ function blips(){
 }
 /* the server search after a manual run: on while it goes (until rows arrive or 35 min), then a short "done" card */
 function runState(){const p=P(),at=p.runAt;if(acc!=="personal"||!at||scanning)return null;const now=Date.now(),el=now-at,e=runEnd[p.ar||"r1"];
-  if(e&&e.at===at)return now-e.t<15*60000?{done:true,n:e.n,t:e.t}:null;
-  if(el<SEARCH_MS)return {on:true,el};if(el<SEARCH_MS+15*60000)return {done:true,n:0,t:at};return null;}
+  const got=e&&e.at===at?e.n:0;
+  if(e&&e.at===at&&e.done)return now-e.t<15*60000?{done:true,n:e.n,t:e.t}:null;
+  if(el<SEARCH_MS)return {on:true,el,n:got};if(el<SEARCH_MS+15*60000)return {done:true,n:got,t:got?e.t:at};return null;}
 /* is this radar's own server search still going (for its tab) */
-function radarSearching(r,p=P()){if(acc!=="personal")return false;const at=r.id===p.ar?p.runAt:r.runAt,e=runEnd[r.id];return !!at&&Date.now()-at<SEARCH_MS&&!(e&&e.at===at);}
+function radarSearching(r,p=P()){if(acc!=="personal")return false;const at=r.id===p.ar?p.runAt:r.runAt,e=runEnd[r.id];return !!at&&Date.now()-at<SEARCH_MS&&!(e&&e.at===at&&e.done);}
 function runMin(el){const m=Math.floor(el/60000);return m<1?"только что начал":"идёт "+m+" мин";}
 function runBox(rs){if(!rs)return "";
-  if(rs.on){const fr=Math.min(.96,Math.max(.03,rs.el/RUN_TYP));return `<div class="runbox" role="status"><div class="rbh"><span class="rspin" aria-hidden="true"></span><b>Радар ищет вакансии</b><span class="rbt" id="runel">${runMin(rs.el)}</span></div><div class="rprog" aria-hidden="true"><i style="animation-delay:-${(rs.el/1000).toFixed(1)}s;--p:${fr.toFixed(3)}"></i></div><p>${rs.el<RUN_TYP?"Обычно это 10–20 минут. Можно закрыть приложение, новые вакансии появятся здесь сами.":"Сегодня дольше обычного. Новые вакансии появятся здесь сами."}</p></div>`;}
+  if(rs.on){const fr=Math.min(.96,Math.max(.03,rs.el/RUN_TYP));return `<div class="runbox" role="status"><div class="rbh"><span class="rspin" aria-hidden="true"></span><b>${rs.n?"Уже +"+plural(rs.n,"вакансия","вакансии","вакансий")+", ищет дальше":"Радар ищет вакансии"}</b><span class="rbt" id="runel">${runMin(rs.el)}</span></div><div class="rprog" aria-hidden="true"><i style="animation-delay:-${(rs.el/1000).toFixed(1)}s;--p:${fr.toFixed(3)}"></i></div><p>${rs.el<RUN_TYP?"Обычно это 10–20 минут. Можно закрыть приложение, новые вакансии появятся здесь сами.":"Сегодня дольше обычного. Новые вакансии появятся здесь сами."}</p></div>`;}
   return `<div class="runbox done" role="status"><div class="rbh"><span class="rok" aria-hidden="true">${li("check",14)}</span><b>${rs.n?"Поиск закончен: +"+plural(rs.n,"вакансия","вакансии","вакансий"):"Новых вакансий нет"}</b><span class="rbt">${rs.n?"в "+hhmm(rs.t):"искал с "+hhmm(rs.t)}</span></div>${rs.n?`<button class="lnk" data-tab="found">Смотреть ${li("arrow",16)}</button>`:`<p>Если что-то найдётся позже, появится здесь.</p>`}</div>`;}
 setInterval(()=>{const e=document.getElementById("runel");if(e&&P().runAt)e.textContent=runMin(Date.now()-P().runAt);},30000);
 Object.assign(LN,{check:"<path d=\"M5 12.5l4.5 4.5L19 7.5\"/>"});
@@ -2796,9 +2829,9 @@ function likedText(){const m=marks(),own=new Set(myJobs().map(j=>j.key));return 
 function mainBrief(p){const R=radars(p);if(R.length>1&&R[0].id!==p.ar)return "";const f=p.formats||[],kw=p.feedback&&p.feedback.keywords||[];return (f.length?" Формат из приложения: "+f.join(", ")+".":"")+(kw.length?" Ключевые слова из разбора резюме: "+kw.slice(0,8).join(", ")+".":"");}
 async function fireTrigger(focus){
   if(!mcp)return "Живой поиск в сети работает, когда приложение открыто в claude.ai.";
-  const p=P();
-  const text="Ручной запуск радара из приложения «Блип». Лимит — до 8 новых строк за этот запуск."+(learnedText()?" Что пользователь скрыл в приложении (учти, похожее не добавляй): "+learnedText()+".":"")+((p.roles||[]).length?" Должности из приложения: "+p.roles.join(", ")+". Ищи именно их, даже если это не дизайнерские роли.":"")+((p.countries||[]).length?" Страны, выбранные в приложении: "+p.countries.join(", ")+". Начни с них"+(p.countries.includes("Удалёнка отовсюду")?" и удалённых вакансий из любой страны":"")+". Если там меньше 3 свежих открытых вакансий, ищи по всему миру: другие страны и удалёнка; такие строки в «Почему подходит и риски» начинай со слов «Вне выбранных стран: ».":" Страны не выбраны: ищи по всему миру.")+radarBrief(p)+mainBrief(p)+(likedText()?" Что пользователю понравилось (в избранном или откликнулся), ищи похожее: "+likedText()+".":"")+(focus?" Запрос пользователя: «"+focus+"». Ищи именно по нему, даже если это другая профессия; правила проверки ссылок те же.":" Сделай всё по инструкции выше.");
-  try{await mcp.callTool("Claude Code Remote","fire_trigger",{trigger_id:TRIGGER,text},{cache:false});lastRun=Date.now();lastRunR=p.ar||null;p.runAt=lastRun;{const d=today();if(p.runDay!==d){p.runDay=d;p.runN=0;}p.runN=(p.runN||0)+1;saveProf();}if(db)db.collection("system").doc("manual_run").set({at:lastRun,focus,r:lastRunR}).catch(()=>{});scheduleRefresh(lastRun);return "";}
+  const p=P(),stamp=Date.now();
+  const text="Ручной запуск радара из приложения «Блип». Лимит — до 8 новых строк за этот запуск."+(learnedText()?" Что пользователь скрыл в приложении (учти, похожее не добавляй): "+learnedText()+".":"")+((p.roles||[]).length?" Должности из приложения: "+p.roles.join(", ")+". Ищи именно их, даже если это не дизайнерские роли.":"")+((p.countries||[]).length?" Страны, выбранные в приложении: "+p.countries.join(", ")+". Начни с них"+(p.countries.includes("Удалёнка отовсюду")?" и удалённых вакансий из любой страны":"")+". Если там меньше 3 свежих открытых вакансий, ищи по всему миру: другие страны и удалёнка; такие строки в «Почему подходит и риски» начинай со слов «Вне выбранных стран: ».":" Страны не выбраны: ищи по всему миру.")+radarBrief(p)+mainBrief(p)+(likedText()?" Что пользователю понравилось (в избранном или откликнулся), ищи похожее: "+likedText()+".":"")+" Метка запуска: run-"+stamp+"."+(focus?" Запрос пользователя: «"+focus+"». Ищи именно по нему, даже если это другая профессия; правила проверки ссылок те же.":" Сделай всё по инструкции выше.");
+  try{await mcp.callTool("Claude Code Remote","fire_trigger",{trigger_id:TRIGGER,text},{cache:false});lastRun=stamp;lastRunR=p.ar||null;p.runAt=lastRun;{const d=today();if(p.runDay!==d){p.runDay=d;p.runN=0;}p.runN=(p.runN||0)+1;saveProf();}if(db)db.collection("system").doc("manual_run").set({at:lastRun,focus,r:lastRunR}).catch(()=>{});scheduleRefresh(lastRun);return "";}
   catch(e){const c=e&&e.code||"upstream_error";return ["not_granted","capability_disabled","capability_removed"].includes(c)?"Запуск здесь недоступен, открой приложение в claude.ai.":RUN_MSG[c]||RUN_MSG.upstream_error;}
 }
 function paintRadar(){
@@ -3781,7 +3814,7 @@ document.addEventListener("click",async e=>{
   if(b=T("[data-tab]")){tab=b.dataset.tab;saveUI();render();window.scrollTo(0,0);return;}
   if(b=T("[data-rtab]")){if(sheet==="resume"){grabResume();saveProf();}rtab=b.dataset.rtab;renderSheet();return;}
   if(b=T("[data-sheet]")){if(sheet==="resume")grabResume();if(b.dataset.s2){openSheet("schedule");schedDraft=[...(P().sched||[9])].slice(0,2).concat(+b.dataset.s2);renderSheet();return;}if(b.dataset.sheet==="resume")rtab=b.dataset.rt||"cv";openSheet(b.dataset.sheet);return;}
-  if(b=T("[data-st]")){if(openKey)saveMark(openKey,{status:b.dataset.st});return;}
+  if(b=T("[data-st]")){if(openKey){const k=openKey,s=b.dataset.st;saveMark(k,{status:s});if(acc==="personal")writeSheetStatus(k,s);}return;}
   if(b=T("[data-acc]")){switchAcc(b.dataset.acc);return;}
   if(T("#home")){e.preventDefault();tab="radar";saveUI();closeSheet();render();return;}
   if(T("#coinsBtn")){ptab="shop";openSheet("profile");return;}

@@ -24,7 +24,7 @@ document.addEventListener("click",async e=>{
   if(b=T("[data-tab]")){tab=b.dataset.tab;saveUI();render();window.scrollTo(0,0);return;}
   if(b=T("[data-rtab]")){if(sheet==="resume"){grabResume();saveProf();}rtab=b.dataset.rtab;renderSheet();return;}
   if(b=T("[data-sheet]")){if(sheet==="resume")grabResume();if(b.dataset.s2){openSheet("schedule");schedDraft=[...(P().sched||[9])].slice(0,2).concat(+b.dataset.s2);renderSheet();return;}if(b.dataset.sheet==="resume")rtab=b.dataset.rt||"cv";openSheet(b.dataset.sheet);return;}
-  if(b=T("[data-st]")){if(openKey)saveMark(openKey,{status:b.dataset.st});return;}
+  if(b=T("[data-st]")){if(openKey){const k=openKey,s=b.dataset.st;saveMark(k,{status:s});if(acc==="personal")writeSheetStatus(k,s);}return;}
   if(b=T("[data-acc]")){switchAcc(b.dataset.acc);return;}
   if(T("#home")){e.preventDefault();tab="radar";saveUI();closeSheet();render();return;}
   if(T("#coinsBtn")){ptab="shop";openSheet("profile");return;}
