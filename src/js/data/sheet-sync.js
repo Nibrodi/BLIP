@@ -32,7 +32,7 @@ function likedAll(){const m=marksBy.personal;return Object.entries(m).filter(([,
 function settingsText(){
   const p=profs.personal;if(p.radars)syncRadar(p);const R=radars(p);
   const L=R.map((r,i)=>{const own=r.id===p.ar,g=k=>own?p[k]:r[k],roles=g("roles")||[],cs=g("countries")||[],fm=g("formats")||[],lv=g("level")||"",hs=[...(g("sched")||[9])].sort((a,b)=>a-b),cv=own?p.resume:r.resume;
-    return `Радар ${i+1} «${radarName(r,p)}»${i===0?" (основной, профиль Екатерины)":" (отдельный профиль, не Екатерина)"}: должности: ${roles.join(", ")||"не заданы"}; уровень: ${lv||"любой"}; страны: ${cs.join(", ")||"не выбраны, весь мир"}; формат: ${fm.join(", ")||"любой"}; поиск по расписанию к ${hs.map(h=>pad2(h)+":00").join(", ")}`+(i>0&&cv&&cv.text?`; резюме, начало: «${cv.text.replace(/\s+/g," ").slice(0,500)}»`:"")+".";});
+    return `Радар ${i+1} [${r.id}] «${radarName(r,p)}»${i===0?" (основной, профиль Екатерины)":" (отдельный профиль, не Екатерина)"}: должности: ${roles.join(", ")||"не заданы"}; уровень: ${lv||"любой"}; страны: ${cs.join(", ")||"не выбраны, весь мир"}; формат: ${fm.join(", ")||"любой"}; поиск по расписанию к ${hs.map(h=>pad2(h)+":00").join(", ")}`+(i>0&&cv&&cv.text?`; резюме, начало: «${cv.text.replace(/\s+/g," ").slice(0,500)}»`:"")+".";});
   const lk=likedAll();
   return [`Пояс расписания: ${TZ}.`,...L,lk?"Понравилось (избранное и отклики): "+lk+".":""].filter(Boolean).join("\n");
 }

@@ -9,7 +9,7 @@ const plural=(n,a,b,c)=>{const m=n%10,h=n%100;return n+" "+(m===1&&h!==11?a:m>=2
 const APP_URL="https://claude.ai/artifact/E7TMjC6WCR4WxFQ3zq4vo8";
 
 const SHEET={ref:{object:"node",id:"bd943436-11bd"},container:{kind:"project",id:"9318ce4b-3fc8-4514-a5cf-8816518a7b4f"},engine:"workbook",payload:{kind:"readCells",sheet:"Вакансии",range:"A1:R3000"}};
-let sheetRev=null,sheetSettings=null,sheetDone="";
+let sheetRev=null,sheetSettings=null,sheetDone="",loadFail=false;
 const SHEET_URL="https://claude.ai/artifact/KAXD2zPtBP75fDY3zMAvaS";
 const TRIGGER="trig_01PuMSysDZVLHx8dAjis82r6";
 const COOLDOWN=10*60*1000,SEARCH_MS=35*60*1000,RUN_TYP=20*60*1000;

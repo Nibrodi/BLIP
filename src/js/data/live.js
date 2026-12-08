@@ -8,8 +8,9 @@ async function loadLive(manual){
 }
 function seedCountries(){const p=profs.personal;if(p.countries==null&&jobs.length){const s=new Set();jobs.forEach(j=>{j.countries.forEach(c=>s.add(c));if(j.any)s.add("Удалёнка отовсюду");});p.countries=COUNTRIES.map(c=>c[0]).filter(c=>s.has(c));saveProf("personal");}}
 
+async function loadSnap(){try{const r=await fetch("jobs.json");if(!r.ok)throw 0;const arr=await r.json();loadFail=false;if(!jobs.length){jobs=arr.map(build);seedCountries();}render();}catch(e){loadFail=true;render();}}
 async function boot(){
-  try{const r=await fetch("jobs.json");const arr=await r.json();if(!jobs.length){jobs=arr.map(build);seedCountries();render();}}catch(e){render();}
+  await loadSnap();
   const c=window.claude;if(!c||!c.use)return;
   c.use("db").then(d=>{
     if(!d)return;db=d;

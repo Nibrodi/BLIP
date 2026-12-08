@@ -3,12 +3,12 @@
 function cellText(c){if(c==null)return "";if(typeof c!=="object")return String(c);if(c.markdown!=null)return String(c.markdown);if(c.date)return c.date;if(c.dateTime)return c.dateTime.slice(0,10);if(c.shown!=null)return String(c.shown);if(c.value!=null)return cellText(c.value);if(c.number!=null)return String(c.number);return "";}
 function urlOf(c){const t=cellText(c);const m=t.match(/\((https:\/\/[^)\s]+)\)/)||t.match(/https:\/\/\S+/);return m?(m[1]||m[0]):"";}
 function build(r){
-  const [c,role,m,fmt,en,ru,sal,dom,why,pub,add,url,status,checked,foundAt]=r.map(x=>String(x??""));
+  const [c,role,m,fmt,en,ru,sal,dom,why,pub,add,url,status,checked,foundAt,,rq]=r.map(x=>String(x??""));
   const all=[role,fmt,dom].join(" ");
   const j={c,role,m,fmt,en,ru,sal,dom,why,pub,add,url,status:status||"Новая",row:r.row||null};
   const ct=checked?new Date(checked.trim().replace(" ","T")):null;j.checked=ct&&!isNaN(ct)?ct.getTime():0;
   const ft=foundAt?new Date(foundAt.trim().replace(" ","T")):null;j.found=ft&&!isNaN(ft)?ft.getTime():0;
-  j.key=hash(url||c+role);
+  j.key=hash(url||c+role);j.rq=(rq||"").trim(); /* Q: id of the radar whose search found it */
   j.countries=COUNTRIES.filter(x=>x[2]&&x[2].test(fmt)).map(x=>x[0]);
   j.any=/любая страна|любой точки|любой страны/i.test(fmt);
   j.eu=/\bЕС\b|Европ/i.test(fmt);
@@ -22,7 +22,7 @@ function fromSheet(payload){
   let p=payload;if(typeof p==="string"){try{p=JSON.parse(p);}catch(e){return null;}}
   const v=p&&(p.value||p);if(!v||!v.rows)return null;
   const out=[];
-  for(const [n,row] of Object.entries(v.rows)){if(n==="1"||!row)continue;const r=Array.from({length:15},(_,i)=>i===11?urlOf(row[i]):i>=13?checkedText(row[i]):cellText(row[i]).trim());if(!r[0]&&!r[1])continue;r.row=+n;out.push(r);}
+  for(const [n,row] of Object.entries(v.rows)){if(n==="1"||!row)continue;const r=Array.from({length:17},(_,i)=>i===11?urlOf(row[i]):i===13||i===14?checkedText(row[i]):cellText(row[i]).trim());if(!r[0]&&!r[1])continue;r.row=+n;out.push(r);}
   if(v.revision!=null)sheetRev=v.revision;
   {const r2=v.rows["2"],r4=v.rows["4"];sheetSettings=r2?cellText(r2[17]).trim():"";sheetDone=r4?cellText(r4[17]).trim():"";}
   return out;
@@ -44,7 +44,7 @@ const unseen=j=>!mark(j).seen&&visible(j)&&effStatus(j)==="Новая"&&dayIdx(j
 function unseenText(j){const left=LIFE_DAYS*864e5-(Date.now()-foundTime(j));return left>0&&left<864e5?"Уйдёт через "+Math.max(1,Math.round(left/36e5))+"\u00a0ч":"Не открыта";}
 function inSel(j,sel){return j.countries.some(c=>sel.includes(c))||(j.any&&sel.includes("Удалёнка отовсюду"))||(j.eu&&sel.some(c=>EU.has(c)));}
 function baseJobs(){const p=P(),b=acc==="personal"?jobs:jobs.filter(j=>p.found.includes(j.key));if(!(p.dropped||[]).length)return b;const dr=new Set(p.dropped);return b.filter(j=>!dr.has(j.key));}
-function myJobs(){const b=baseJobs(),p=P();return p.radars&&p.radars.length>1?b.filter(j=>radarOf(j,p)===p.ar):b;}
+function myJobs(){const b=baseJobs(),p=P();return (p.radars&&p.radars.length>1)||b.some(j=>j.rq)?b.filter(j=>radarOf(j,p)===(p.ar||radars(p)[0].id)):b;}
 /* several radars (Катерина: a designer radar and a product-manager radar side by side, not in one pile; extra radars for coins).
    The active radar's settings live in p.roles/countries/formats/focus as before, so search and the task keep working; p.radars keeps each radar's copy.
    A vacancy belongs to the radar whose roles match its title best. */

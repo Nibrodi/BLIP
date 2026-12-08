@@ -19,7 +19,8 @@ const RSTOP=new Set(["senior","lead","head","junior","middle","principal","staff
 function rtoks(roles){const t=new Set();(roles||[]).forEach(r=>String(r).toLowerCase().split(/[^a-zа-яё0-9+#]+/).forEach(w=>{if(w.length>1&&!RSTOP.has(w))t.add(w);}));return t;}
 /* which radar a vacancy belongs to: remembered until any radar's roles change (the feed asks this for every card many times per screen) */
 let roMemo={sig:null,tk:null,m:new Map()};
-function radarOf(j,p=P()){const R=radars(p);if(R.length<2)return R[0].id;
+/* the sheet names the radar (column Q): trust it; a row of a deleted radar belongs to nobody ("gone") */
+function radarOf(j,p=P()){const R=radars(p);if(j.rq)return R.some(r=>r.id===j.rq)?j.rq:"gone";if(R.length<2)return R[0].id;
   const sig=R.map(r=>r.id+":"+((r.id===p.ar?p.roles:r.roles)||[]).join("\u0001")).join("\u0002");
   if(roMemo.sig!==sig)roMemo={sig,tk:R.map(r=>[r.id,rtoks(r.id===p.ar?p.roles:r.roles)]),m:new Map()};
   const hit=roMemo.m.get(j.key);if(hit)return hit;
@@ -36,3 +37,23 @@ function renderNewRadar(){const p=P(),cur=radars(p).find(r=>r.id===p.ar);return 
   <div class="sbar"><button class="btn ghost" data-close>Отмена</button><button class="btn" id="nrgo">Создать ${cost(RADAR_PRICE)}</button></div>`);}
 function renderRmRadar(){const p=P(),r=radars(p).find(x=>x.id===p.ar);return sheetWrap(`<h2>Удалить радар?</h2><p class="muted">«${esc(radarName(r,p))}» перестанет искать, а вакансии, которые он нашёл, удалятся. Монеты за радар не возвращаются.</p><div class="sbar"><button class="btn ghost" data-close>Отмена</button><button class="btn danger" id="rmgo">Удалить</button></div>`);}
 
+
+/* delete: the radar and its feed disappear at once, but the radar is kept 7 days so «Вернуть» brings everything back (server: deleted_at, purge after 7 days) */
+const RADAR_KEEP=7*864e5;
+function removeRadar(){
+  const p=P(),R=radars(p);if(R.length<2){closeSheet();return;}
+  const cur=p.ar,idx=R.findIndex(r=>r.id===cur),keys=baseJobs().filter(j=>radarOf(j,p)===cur).map(j=>j.key);
+  useRadar(R.find(r=>r.id!==cur).id);const obj=p.radars.find(r=>r.id===cur);
+  p.radars=p.radars.filter(r=>r.id!==cur);p.dropped=[...new Set([...(p.dropped||[]),...keys])];
+  p.radarsGone=[...(p.radarsGone||[]).filter(g=>Date.now()-g.at<RADAR_KEEP),{r:obj,at:Date.now(),idx,keys}];
+  if(p.onbPend===cur)p.onbPend=null;
+  saveProf();closeSheet();st.day="";st.unseen=false;render();
+  toast(keys.length?"Радар и его вакансии удалены":"Радар удалён",false,{label:"Вернуть",fn:()=>restoreRadar(cur)});
+}
+function restoreRadar(id){
+  const p=P(),g=(p.radarsGone||[]).find(x=>x.r&&x.r.id===id);if(!g)return;
+  if(radars(p).length>=RADAR_MAX){toast(`Больше ${RADAR_MAX} радаров не бывает`);return;}
+  p.radars.splice(Math.min(g.idx,p.radars.length),0,g.r);p.radarsGone=p.radarsGone.filter(x=>x!==g);
+  const back=new Set(g.keys||[]);p.dropped=(p.dropped||[]).filter(k=>!back.has(k));
+  useRadar(id);saveProf();render();toast("Радар вернулся вместе с вакансиями");
+}

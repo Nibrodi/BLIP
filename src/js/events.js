@@ -46,8 +46,8 @@ document.addEventListener("click",async e=>{
   if(T("#onbback")){grabOnb();onbStep--;renderOnb();return;}
   if(b=T("[data-cvr]")){useRadar(b.dataset.cvr);rtab="fb";openSheet("resume");render();return;}
   if(T("[data-gofound]")){closeSheet();tab="found";saveUI();render();toast("Открой вакансию: письмо пишется в её карточке");return;}
-  if(T("#onbskip")){onbRadar=false;onbStep=0;saveProf();renderOnb();render();return;}
-  if(T("#onbgo")&&onbRadar){onbRadar=false;onbStep=0;saveProf();renderOnb();tab="radar";saveUI();render();scan("");return;}
+  if(T("#onbskip")){onbRadar=false;onbStep=0;P().onbPend=null;saveProf();renderOnb();render();return;}
+  if(T("#onbgo")&&onbRadar){onbRadar=false;onbStep=0;P().onbPend=null;saveProf();renderOnb();tab="radar";saveUI();render();scan("");return;}
   if(T("#onbgo")){const p=P();p.onboarded=true;if(inviteFrom&&!p.invitedBy&&inviteFrom!==hash(acc+(p.name||"x")).slice(1,7)){p.invitedBy=inviteFrom;p.spent=(p.spent||0)-50;}saveProf();renderOnb();tab="radar";saveUI();render();scan("");return;}
   if(T("#reonb")){P().onboarded=false;onbStep=0;saveProf();closeSheet();renderOnb();return;}
   if(T("#wipe")){const oldKeys=Object.keys(marksBy.test);profs.test=structuredClone(DEF.test);marksBy.test={};try{localStorage.removeItem("jr-marks-test");}catch(x){}if(db)for(const k of oldKeys)db.collection("marks_test").doc(k).delete().catch(()=>{});saveProf("test");closeSheet();onbStep=0;render();renderOnb();return;}
@@ -72,10 +72,11 @@ document.addEventListener("click",async e=>{
   if(T("#mhcook")){if(!cookieOpen())openCookie();openSheet("cookie");render();mg.ckAnim=false;return;}
   if(T("[data-ckmore]")){if(spend(1)){const p=P();p.cookieN=(p.cookieN||1)+1;saveProf();mg.ckAnim=true;render();mg.ckAnim=false;}return;}
   if(T("[data-zchg]")){mg.zpick=!mg.zpick;mg.zpin=mg.zpick;render();mg.zpin=false;return;}   if(b=T("[data-tq]")){if(tLocked()){toast("Сначала открой все три карты");return;}const all=!!mg.spread&&[0,1,2].every(k=>mg.open[k]);mg.tq=+b.dataset.tq;mg.tqText="";const qi=$("#tqin");if(qi)qi.value="";if(all){dealTarot();return;}render();return;}   if(b=T("[data-tflip]")){flipTarot([+b.dataset.tflip]);return;}   if(T("#topen")){flipTarot([0,1,2]);return;}   if(T("#tshare")){tShare();return;}   if(T("#tsgo")){const t=tShot;if(t&&t.blob){const f=new File([t.blob],"blip-taro.png",{type:"image/png"});navigator.share({files:[f],text:t.text}).catch(e=>{if(e&&e.name!=="AbortError")toast("Не получилось отправить, сохрани картинку");});}return;}   if(T("#tsdl")){const t=tShot;if(t&&t.blob&&dlNS)dlNS.save({filename:"blip-taro.png",data:t.blob}).then(()=>toast("Картинка сохранена")).catch(e=>{if(e&&e.code==="declined")return;toast(e&&e.code==="host_unavailable"?"Здесь сохранить нельзя, открой Блип в браузере":"Не получилось сохранить");});return;}   if(T("#tscopy")){const t=tShot;if(t)(navigator.clipboard?navigator.clipboard.writeText(t.text):Promise.reject()).then(()=>toast("Текст скопирован")).catch(()=>toast("Не получилось скопировать"));return;}   if(b=T("[data-zt]")){if(mg.zt===b.dataset.zt)return;mg.zt=b.dataset.zt;mg.zpick=false;smooth(render);return;}
+  if(T("[data-toastact]")){const a=toastAct;toastAct=null;const el=$("#toast");if(el)el.innerHTML="";if(a&&a.fn)a.fn();return;}
   if(b=T("[data-radar]")){useRadar(b.dataset.radar);st.day="";st.unseen=false;render();return;}
   if(b=T("[data-nr]")){const i=$("#nrrole");if(i){i.value=b.dataset.nr;i.focus();}return;}
-  if(T("#nrgo")){const role=(($("#nrrole")||{}).value||"").trim(),p=P();if(!role){$("#nrmsg").textContent="Напиши, кого ищет новый радар";return;}if(radars(p).length>=RADAR_MAX){closeSheet();return;}if(!spend(RADAR_PRICE))return;syncRadar(p);const id="r"+Date.now().toString(36);p.radars.push({id,roles:[role],countries:[],formats:[],focus:"",role,level:"",resume:null,feedback:null,portfolio:"",portfolioText:"",sched:[9],billedDay:null,billedExtra:0});useRadar(id);closeSheet();tab="radar";saveUI();render();onbRadar=true;onbStep=0;renderOnb();return;}
-  if(T("#rmgo")){const p=P(),R=radars(p);if(R.length<2){closeSheet();return;}const cur=p.ar,gone=baseJobs().filter(j=>radarOf(j,p)===cur).map(j=>j.key);useRadar(R.find(r=>r.id!==cur).id);p.radars=p.radars.filter(r=>r.id!==cur);p.dropped=[...new Set([...(p.dropped||[]),...gone])];saveProf();closeSheet();render();toast(gone.length?"Радар и его вакансии удалены":"Радар удалён");return;}
+  if(T("#nrgo")){const role=(($("#nrrole")||{}).value||"").trim(),p=P();if(!role){$("#nrmsg").textContent="Напиши, кого ищет новый радар";return;}if(radars(p).length>=RADAR_MAX){closeSheet();return;}if(!spend(RADAR_PRICE))return;syncRadar(p);const id="r"+Date.now().toString(36);p.radars.push({id,roles:[role],countries:[],formats:[],focus:"",role,level:"",resume:null,feedback:null,portfolio:"",portfolioText:"",sched:[9],billedDay:null,billedExtra:0});useRadar(id);p.onbPend=id;saveProf();closeSheet();tab="radar";saveUI();render();onbRadar=true;onbStep=0;renderOnb();return;}
+  if(T("#rmgo")){removeRadar();return;}
   if(T("#reface")||T("#reface2")){const p=P();p.face=Math.random().toString(36).slice(2,10);saveProf();render();renderSheet();return;}
   if(T("#sharebtn")){shareOpen=!shareOpen;renderSheet();if(shareOpen){const t=$("#sharetxt");if(t)t.focus();}return;}
   if(b=T("#sharetg")){const t=$("#sharetxt"),j=jobs.find(x=>x.key===openKey);if(t&&j){const u=safeUrl(j.url);b.href="https://t.me/share/url?url="+encodeURIComponent(u)+"&text="+encodeURIComponent(t.value.replace(u,"").replace(/\n{3,}/g,"\n\n").trim());}return;}
@@ -90,6 +91,8 @@ document.addEventListener("click",async e=>{
   if(b=T("[data-fc]")){st.country=b.dataset.fc;fRender();return;}
   if(b=T("[data-sort]")){st.sort=b.dataset.sort;saveUI();render();return;}
   if(b=T("[data-rm]")){const k=b.dataset.rm;if(k==="d")st.day="";else if(k==="un")st.unseen=false;else if(k==="m")st.m="";else if(k==="c")st.country="";else st.tags.delete(k.slice(2));fRender();return;}
+  if(T("#reload")){loadFail=false;render();loadSnap();if(mcp)loadLive(true);return;}
+  if(T("#qreset")){st.q="";render();return;}
   if(T("#freset")){st.m="";st.country="";st.day="";st.unseen=false;st.tags.clear();fRender();return;}
   if(T("#refresh")){if(Date.now()-refAt<8000)return;refAt=Date.now();loadLive(true);return;}
 });

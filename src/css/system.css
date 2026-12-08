@@ -814,3 +814,34 @@ small.sfree{margin-left:6px;padding:2px 8px;border-radius:999px;background:rgba(
 .sheet.tshare .tsimg{display:block;width:min(100%,360px);margin:16px auto 4px;border-radius:20px;box-shadow:0 20px 40px -20px rgba(0,0,0,.8)}
 .tsbar{flex-wrap:wrap;gap:10px}
 .tsbar .btn{gap:8px;text-decoration:none}
+
+/* system: readability pass 08.12 — подписи не мельче 13, бейджи 12, длинный текст с воздухом */
+.ptabs small:not(.sfree){font-size:13px}
+.jf b{line-height:1.45;font-weight:600}.jf.sal b{font-weight:700}
+.jwhy p{max-width:68ch}
+.tslot .tm{font-size:12px}
+.tslot p{line-height:1.5}
+.slot>span{min-width:0}
+.slot select.s{flex-shrink:0}
+@media(max-width:640px){
+ .tslot>small{font-size:13px}
+ .fmi{padding-inline:8px}
+ .fmi span{font-size:13px;line-height:1.2;-webkit-hyphens:auto;hyphens:auto;overflow-wrap:anywhere}
+ .mhcook em{font-size:12px}
+}
+@media(max-width:640px){
+ .seg.ptabs button{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:9px 6px;line-height:1.1;border-radius:20px}
+ .seg.ptabs{border-radius:24px}
+ .ptabs small.sfree{margin-left:0}
+ .ptabs .pp{display:inline-flex;align-items:center;gap:3px}
+}
+@media(max-width:520px){.tslot .tm{font:800 12px/1.2 Manrope,sans-serif;letter-spacing:0}}
+/* зарплата на телефоне: в обложке она обрезалась до «от …», переносим строкой под компанию */
+.msal{display:none}
+@media(max-width:600px){
+ .grid .cov .salt,.hscroll .cov .salt{display:none}
+ .grid .msal,.hscroll .msal{display:block;margin-top:6px;font:800 14px/1.25 Manrope,sans-serif;color:var(--lime);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .msal small{margin-left:2px;font-size:13px;font-weight:700;color:var(--mute)}
+}
+@media(max-width:600px){.meta .role{font-size:15px;line-height:1.3}}
+@media(min-width:641px){.jgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
