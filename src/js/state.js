@@ -17,7 +17,7 @@ const RUN_CAP=6; /* manual runs per day: protects the search task from spam clic
 function runGate(){
   const p=P(),n=p.runDay===today()?(p.runN||0):0;
   if(n>=RUN_CAP)return `Сегодня радар включали ${RUN_CAP} раз. Дальше он ищет сам по расписанию`;
-  if(lastRun&&Date.now()-lastRun<COOLDOWN&&!p.boosts)return "Радар ещё ищет. Следующий запуск после "+hhmm(lastRun+COOLDOWN);
+  if(lastRun&&Date.now()-lastRun<COOLDOWN&&!p.boosts)return "Радар ещё ищет. Следующий поиск после "+hhmm(lastRun+COOLDOWN);
   return "";
 }
 const STATUSES=["Новая","Откликнулась","Собеседование","Оффер","Отказ","Не подходит"];

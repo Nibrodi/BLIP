@@ -55,7 +55,7 @@ function renderRadar(){
   const last=acc==="personal"?(lastRun||p.lastScan):p.lastScan;
   const fresh=myJobs().filter(visible).sort((x,y)=>(y.add||"").localeCompare(x.add||"")||({"Высокое":0,"Среднее":1}[x.m]??2)-({"Высокое":0,"Среднее":1}[y.m]??2)).slice(0,4);
   const capped=acc==="personal"&&p.runDay===today()&&(p.runN||0)>=RUN_CAP;
-  const label=scanning?"Радар ищет…":capped?"Лимит запусков на сегодня":cooling?(p.boosts?"Буст: включить ещё раз":"Радар ищет до "+hhmm(lastRun+COOLDOWN)):p.focus?"Искать «"+esc(p.focus.slice(0,22))+"»":"Включить радар";
+  const label=scanning?"Радар ищет…":capped?"Лимит поисков на сегодня":cooling?(p.boosts?"Буст: включить ещё раз":"Радар ищет до "+hhmm(lastRun+COOLDOWN)):p.focus?"Искать «"+esc(p.focus.slice(0,22))+"»":"Включить радар";
   const rl=p.roles||[],rtxt=rl.length?rl[0]+(rl.length>1?" +"+(rl.length-1):""):"";
   const where=sel.length||rl.length?`<span>Ищем:</span> <b>${esc([rtxt,sel.slice(0,2).join(", ")+(sel.length>2?" и ещё "+(sel.length-2):"")].filter(Boolean).join(" · "))}</b>`:`<b>Выбери должности и страны</b>`;
   const e=economy(),open=myJobs().filter(visible),freshN=open.filter(j=>j.add===today()||(p.justFound||[]).includes(j.key)).length;
@@ -75,7 +75,7 @@ function renderRadar(){
   <section class="rleft">
     <div class="hero"><div class="htop"><span>${esc((d=>d[0].toUpperCase()+d.slice(1))(new Date().toLocaleDateString("ru-RU",{weekday:"long",day:"numeric",month:"long"})))}</span><span class="hst ${scanning?"on":""}"><i></i>${scanning?"Ищет":"Готов"}</span></div><div class="radar ${esc(p.skin||"classic")} ${scanning?"scanning":""}" id="radar">${radarSVG(false)}${beam()}${peek&&!scanning?peekHTML():""}<div class="rcap">${scanning?`<strong id="gs">${game?game.score:0}</strong>${game&&game.mode==="scam"?"угадано":"поймано офферов"}`:`<strong>${b.length}</strong>${b.length?"на радаре":"пока пусто"}`}</div></div>
     <div class="cta"><button class="btn big wide" id="scan" ${scanning||capped||cooling&&!p.boosts?"disabled":""}>${label}</button>
-      <div class="msg" id="scanmsg">${esc(busy)}</div><div class="hlast">${last?"Последний запуск в "+hhmm(last):"Радар ещё не включали"}</div></div></div>
+      <div class="msg" id="scanmsg">${esc(busy)}</div><div class="hlast">${last?"Последний поиск в "+hhmm(last):"Радар ещё не включали"}</div></div></div>
   </section>
   <section class="rright">
     ${waveBlock(p)}

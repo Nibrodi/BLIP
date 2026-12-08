@@ -936,7 +936,7 @@ const RUN_CAP=6; /* manual runs per day: protects the search task from spam clic
 function runGate(){
   const p=P(),n=p.runDay===today()?(p.runN||0):0;
   if(n>=RUN_CAP)return `Сегодня радар включали ${RUN_CAP} раз. Дальше он ищет сам по расписанию`;
-  if(lastRun&&Date.now()-lastRun<COOLDOWN&&!p.boosts)return "Радар ещё ищет. Следующий запуск после "+hhmm(lastRun+COOLDOWN);
+  if(lastRun&&Date.now()-lastRun<COOLDOWN&&!p.boosts)return "Радар ещё ищет. Следующий поиск после "+hhmm(lastRun+COOLDOWN);
   return "";
 }
 const STATUSES=["Новая","Откликнулась","Собеседование","Оффер","Отказ","Не подходит"];
@@ -1277,7 +1277,7 @@ function renderRadar(){
   const last=acc==="personal"?(lastRun||p.lastScan):p.lastScan;
   const fresh=myJobs().filter(visible).sort((x,y)=>(y.add||"").localeCompare(x.add||"")||({"Высокое":0,"Среднее":1}[x.m]??2)-({"Высокое":0,"Среднее":1}[y.m]??2)).slice(0,4);
   const capped=acc==="personal"&&p.runDay===today()&&(p.runN||0)>=RUN_CAP;
-  const label=scanning?"Радар ищет…":capped?"Лимит запусков на сегодня":cooling?(p.boosts?"Буст: включить ещё раз":"Радар ищет до "+hhmm(lastRun+COOLDOWN)):p.focus?"Искать «"+esc(p.focus.slice(0,22))+"»":"Включить радар";
+  const label=scanning?"Радар ищет…":capped?"Лимит поисков на сегодня":cooling?(p.boosts?"Буст: включить ещё раз":"Радар ищет до "+hhmm(lastRun+COOLDOWN)):p.focus?"Искать «"+esc(p.focus.slice(0,22))+"»":"Включить радар";
   const rl=p.roles||[],rtxt=rl.length?rl[0]+(rl.length>1?" +"+(rl.length-1):""):"";
   const where=sel.length||rl.length?`<span>Ищем:</span> <b>${esc([rtxt,sel.slice(0,2).join(", ")+(sel.length>2?" и ещё "+(sel.length-2):"")].filter(Boolean).join(" · "))}</b>`:`<b>Выбери должности и страны</b>`;
   const e=economy(),open=myJobs().filter(visible),freshN=open.filter(j=>j.add===today()||(p.justFound||[]).includes(j.key)).length;
@@ -1297,7 +1297,7 @@ function renderRadar(){
   <section class="rleft">
     <div class="hero"><div class="htop"><span>${esc((d=>d[0].toUpperCase()+d.slice(1))(new Date().toLocaleDateString("ru-RU",{weekday:"long",day:"numeric",month:"long"})))}</span><span class="hst ${scanning?"on":""}"><i></i>${scanning?"Ищет":"Готов"}</span></div><div class="radar ${esc(p.skin||"classic")} ${scanning?"scanning":""}" id="radar">${radarSVG(false)}${beam()}${peek&&!scanning?peekHTML():""}<div class="rcap">${scanning?`<strong id="gs">${game?game.score:0}</strong>${game&&game.mode==="scam"?"угадано":"поймано офферов"}`:`<strong>${b.length}</strong>${b.length?"на радаре":"пока пусто"}`}</div></div>
     <div class="cta"><button class="btn big wide" id="scan" ${scanning||capped||cooling&&!p.boosts?"disabled":""}>${label}</button>
-      <div class="msg" id="scanmsg">${esc(busy)}</div><div class="hlast">${last?"Последний запуск в "+hhmm(last):"Радар ещё не включали"}</div></div></div>
+      <div class="msg" id="scanmsg">${esc(busy)}</div><div class="hlast">${last?"Последний поиск в "+hhmm(last):"Радар ещё не включали"}</div></div></div>
   </section>
   <section class="rright">
     ${waveBlock(p)}
@@ -1805,7 +1805,7 @@ function renderProfile(){
   else if(ptab==="shop")body=`<div class="between" style="margin-top:4px"><span class="small muted">Монетки дают за отклики, собеседования, офферы, ачивки и друзей</span><span class="price"><i class="coin"></i>${e.coins}</span></div>
   <h3 class="sh">Скины радара</h3><div class="shop">${SKINS.map(([id,name,desc,price])=>{const own=(p.owned||[]).includes(id);return `<div class="item"><span class="sw">${skinIco(id)}</span><div><b>${esc(name)}</b><span>${esc(desc)}</span></div>${p.skin===id?`<span class="small ok">Надет</span>`:own?`<button class="chip" data-skin="${id}">Надеть</button>`:`<button class="chip" data-buy="${id}" data-price="${price}"><i class="coin"></i>${price}</button>`}</div>`;}).join("")}</div>
   <h3 class="sh">Полезное</h3><div class="shop">
-    <div class="item"><span class="sw">${ico("bolt",52)}</span><div><b>Буст радара</b><span>Запуск без ожидания 10 минут${p.boosts?` · в запасе ${p.boosts}`:""}</span></div><button class="chip" data-buy="boost" data-price="40"><i class="coin"></i>40</button></div>
+    <div class="item"><span class="sw">${ico("bolt",52)}</span><div><b>Буст радара</b><span>Поиск без ожидания 10 минут${p.boosts?` · в запасе ${p.boosts}`:""}</span></div><button class="chip" data-buy="boost" data-price="40"><i class="coin"></i>40</button></div>
     <div class="item"><span class="sw">${ico("lens",52)}</span><div><b>Глубокий разбор резюме</b><span>Правки с примерами строк</span></div><button class="chip" data-sheet="resume" data-rt="fb"><i class="coin"></i>80</button></div>
     <div class="item"><span class="sw">${ico("mail",52)}</span><div><b>Сопроводительное письмо</b><span>Покупается в карточке вакансии</span></div><span class="price"><i class="coin"></i>25</span></div>
   </div>`;

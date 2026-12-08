@@ -19,7 +19,7 @@ function renderProfile(){
   else if(ptab==="shop")body=`<div class="between" style="margin-top:4px"><span class="small muted">Монетки дают за отклики, собеседования, офферы, ачивки и друзей</span><span class="price"><i class="coin"></i>${e.coins}</span></div>
   <h3 class="sh">Скины радара</h3><div class="shop">${SKINS.map(([id,name,desc,price])=>{const own=(p.owned||[]).includes(id);return `<div class="item"><span class="sw">${skinIco(id)}</span><div><b>${esc(name)}</b><span>${esc(desc)}</span></div>${p.skin===id?`<span class="small ok">Надет</span>`:own?`<button class="chip" data-skin="${id}">Надеть</button>`:`<button class="chip" data-buy="${id}" data-price="${price}"><i class="coin"></i>${price}</button>`}</div>`;}).join("")}</div>
   <h3 class="sh">Полезное</h3><div class="shop">
-    <div class="item"><span class="sw">${ico("bolt",52)}</span><div><b>Буст радара</b><span>Запуск без ожидания 10 минут${p.boosts?` · в запасе ${p.boosts}`:""}</span></div><button class="chip" data-buy="boost" data-price="40"><i class="coin"></i>40</button></div>
+    <div class="item"><span class="sw">${ico("bolt",52)}</span><div><b>Буст радара</b><span>Поиск без ожидания 10 минут${p.boosts?` · в запасе ${p.boosts}`:""}</span></div><button class="chip" data-buy="boost" data-price="40"><i class="coin"></i>40</button></div>
     <div class="item"><span class="sw">${ico("lens",52)}</span><div><b>Глубокий разбор резюме</b><span>Правки с примерами строк</span></div><button class="chip" data-sheet="resume" data-rt="fb"><i class="coin"></i>80</button></div>
     <div class="item"><span class="sw">${ico("mail",52)}</span><div><b>Сопроводительное письмо</b><span>Покупается в карточке вакансии</span></div><span class="price"><i class="coin"></i>25</span></div>
   </div>`;
