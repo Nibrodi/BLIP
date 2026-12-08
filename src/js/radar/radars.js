@@ -14,6 +14,6 @@ function renderNewRadar(){const p=P(),cur=radars(p).find(r=>r.id===p.ar);return 
   <div class="chips" style="margin-top:10px">${ROLE_PICKS.filter(x=>!(p.roles||[]).includes(x)).slice(0,6).map(x=>`<button class="chip" data-nr="${esc(x)}">${esc(x)}</button>`).join("")}</div>
   <p class="small muted" style="margin-top:14px">Страны и формат возьмём из текущего радара, их можно поменять. Новый радар стоит ${RADAR_PRICE} монет один раз, у тебя ${economy().coins}.</p>
   <div class="msg" id="nrmsg"></div>
-  <div class="sbar"><button class="btn ghost" data-close>Отмена</button><button class="btn" id="nrgo">Создать · <i class="coin"></i>${RADAR_PRICE}</button></div>`);}
+  <div class="sbar"><button class="btn ghost" data-close>Отмена</button><button class="btn" id="nrgo">Создать ${cost(RADAR_PRICE)}</button></div>`);}
 function renderRmRadar(){const p=P(),r=radars(p).find(x=>x.id===p.ar);return sheetWrap(`<h2>Снять радар?</h2><p class="muted">«${esc(radarName(r,p))}» перестанет искать. Вакансии, которые он нашёл, перейдут в ленту другого радара. Монеты за радар не возвращаются.</p><div class="sbar"><button class="btn ghost" data-close>Отмена</button><button class="btn" id="rmgo">Снять радар</button></div>`);}
 

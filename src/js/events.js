@@ -17,8 +17,8 @@ document.addEventListener("click",async e=>{
   if(b=T("[data-reason]")){setReason(b.dataset.key,b.dataset.reason);return;}
   if(b=T("[data-hide]")){e.stopPropagation();const k=b.dataset.hide,r=b.dataset.r||"";if(sheet==="job"){closeSheet();}hideJob(k,r);return;}
   if(b=T("[data-unhide]")){e.stopPropagation();unhide(b.dataset.unhide);return;}
-  if(b=T("[data-lay]")){if(st.layout===b.dataset.lay)return;const vt=!!document.startViewTransition&&!reducedMo();if(vt)vtCards();st.layout=b.dataset.lay;saveUI();smooth(()=>{render();if(vt)vtCards();},()=>{vtClear();revealDeck();});return;}
-  if(b=T("[data-fav]")){e.stopPropagation();const k=b.dataset.fav;saveMark(k,{fav:!(marks()[k]||{}).fav});return;}
+  if(b=T("[data-lay]")){if(st.layout===b.dataset.lay)return;st.layout=b.dataset.lay;saveUI();deckIn=st.layout==="swipe";render();revealDeck();return;}
+  if(b=T("[data-fav]")){e.stopPropagation();const k=b.dataset.fav,on=!(marks()[k]||{}).fav;saveMark(k,{fav:on});if(on)document.querySelectorAll(`[data-fav="${CSS.escape(k)}"]`).forEach(x=>x.classList.add("pop"));return;}
   if(b=T("[data-open]")){const k=b.dataset.open;openKey=k;openSheet("job");if(!(marks()[k]||{}).seen)saveMark(k,{seen:1});return;}
   if(T("[data-close]")){if(sheet==="resume")grabResume(),saveProf();closeSheet();render();return;}
   if(b=T("[data-tab]")){tab=b.dataset.tab;saveUI();render();window.scrollTo(0,0);return;}
@@ -87,7 +87,7 @@ document.addEventListener("click",async e=>{
   if(T("#refresh")){if(Date.now()-refAt<8000)return;refAt=Date.now();loadLive(true);return;}
 });
 let refAt=0;
-document.addEventListener("toggle",e=>{if(e.target&&e.target.id==="more")moreOpen=e.target.open;},true);
+document.addEventListener("toggle",e=>{if(e.target&&e.target.id==="more")moreOpen=e.target.open;if(e.target&&e.target.classList&&e.target.classList.contains("fmx"))st.fmore=e.target.open;},true);
 document.addEventListener("submit",e=>{
   e.preventDefault();
   if(e.target.id==="roleform"){const v=$("#rolein").value.trim().slice(0,60);if(!v)return;const p=P();p.roles=[...new Set([...(p.roles||[]),v])];saveProf();if(sheet)renderSheet();else renderOnb();render();return;}

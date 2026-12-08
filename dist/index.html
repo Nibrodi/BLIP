@@ -1687,6 +1687,154 @@ button.b8:focus-visible{outline:2px solid var(--lime);outline-offset:6px}
 ::view-transition-group(vc2),::view-transition-group(vc5){animation-delay:.06s}
 @media(min-width:1000px){.mgrid>.mcard.ball>.b8hint{margin-bottom:8px}}
 ::view-transition-old(fbar),::view-transition-old(fhero){animation-duration:.14s}
+
+/* ==== patch38: found bento, compact filters, match row, equal cards, salary tags, radar new targets ==== */
+.fbento{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:12px;view-transition-name:fhero}
+.fbig{position:relative;isolation:isolate;overflow:hidden;min-height:236px;display:flex;flex-direction:column;justify-content:space-between;gap:24px;padding:28px;border-radius:28px;color:#fff;background:radial-gradient(60% 90% at 100% 100%,rgba(185,166,255,.42),transparent 70%),linear-gradient(135deg,#6A4CF5 0%,#4C30D8 55%,#3B26AE 100%)}
+.fbig .fbt{position:relative;z-index:1;padding-right:180px}
+.fbig h2{margin:0;color:#fff;font:700 var(--fs-d1)/1.02 Unbounded,sans-serif;letter-spacing:-.035em}
+.fbig .fsum{margin:8px 0 0;font-size:16px;font-weight:600;color:rgba(255,255,255,.78)}
+.fbig .ferr{margin:8px 0 0;font-size:13px;font-weight:600;color:#FFD6E8}
+.fbn{position:relative;z-index:1;display:flex;align-items:flex-end;gap:14px}
+.fbn b{font:700 96px/.78 Unbounded,sans-serif;letter-spacing:-.05em;color:var(--lime)}
+.fbn span{padding-bottom:2px;font-size:14px;font-weight:700;line-height:1.3;color:rgba(255,255,255,.78)}
+.fbig .frg{position:absolute;z-index:-1;right:-120px;bottom:-150px;width:400px;height:400px;pointer-events:none}
+.fbig .fart{position:absolute;z-index:0;right:24px;bottom:-40px;width:210px;height:192px;pointer-events:none}
+.fminis{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fmi{position:relative;min-width:0;display:flex;flex-direction:column;justify-content:space-between;gap:12px;padding:20px;border-radius:28px;background:var(--card);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08)}
+.fmi b{font:700 34px/1 Unbounded,sans-serif;letter-spacing:-.035em;color:#fff}
+.fmi span{font-size:14px;font-weight:600;line-height:1.25;color:var(--mute)}
+.fmi em{font-style:normal}
+.fmi>i{position:absolute;top:16px;right:16px;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.07);color:#fff}
+.fmi>i .mt{transform:scale(1.15)}
+.fmi.hot>i{color:var(--pink);background:rgba(255,111,174,.13)}
+.fmi.lime{background:var(--lime);box-shadow:none}
+.fmi.lime b,.fmi.lime span{color:var(--navy)}
+.fmi.lime>i{background:rgba(7,19,56,.1);color:var(--navy)}
+@media(max-width:760px){
+  .fbento{grid-template-columns:1fr;gap:10px}
+  .fbig{min-height:0;gap:20px;padding:20px}
+  .fbig .fbt{padding-right:110px}
+  .fbig .fsum{font-size:15px}
+  .fbn b{font-size:64px}
+  .fbn span{font-size:13px}
+  .fbig .fart{width:146px;height:134px;right:-4px;bottom:-30px}
+  .fbig .frg{width:270px;height:270px;right:-90px;bottom:-110px}
+  .fminis{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+  .fmi{gap:6px;padding:12px 10px 11px;border-radius:20px}
+  .fmi b{font-size:20px}
+  .fmi span{font-size:12px;max-width:none}
+  .fmi em.dk{display:none}
+  .fmi>i{display:none}
+}
+/* filters */
+.fdays{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:0 4px}
+.fdc{display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:40px;padding:0 12px;border:0;border-radius:12px;background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px var(--line);color:#fff;font:600 14px Manrope,sans-serif;cursor:pointer;text-align:left}
+.fdc small{font-size:12px;font-weight:700;color:var(--mute)}
+.fdc:hover{background:rgba(255,255,255,.09)}
+.fdc[aria-pressed=true]{background:#fff;color:var(--navy);box-shadow:none}
+.fdc[aria-pressed=true] small{color:rgba(7,19,56,.6)}
+.fp{gap:18px}
+.fmx{display:grid;gap:14px;border-top:1px solid var(--line);padding-top:8px}
+.fmx>summary{list-style:none;display:flex;align-items:center;gap:8px;padding:10px;border-radius:12px;cursor:pointer;font:700 15px Manrope,sans-serif;color:#fff}
+.fmx>summary::-webkit-details-marker{display:none}
+.fmx>summary:hover{background:rgba(255,255,255,.06)}
+.fmx>summary b{min-width:22px;height:22px;padding:0 6px;border-radius:999px;display:grid;place-items:center;background:var(--lime);color:var(--navy);font-size:12px}
+.fmx>summary i{margin-left:auto;width:9px;height:9px;border:solid var(--mute);border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg);transition:transform .2s}
+.fmx[open]>summary i{transform:translateY(2px) rotate(-135deg)}
+.fmx[open]{padding-bottom:4px}
+.fmx>.fg+.fg{margin-top:12px}
+/* match chips above the feed */
+.mrow{display:flex;align-items:center;gap:8px;padding:20px 0 4px;overflow-x:auto;scrollbar-width:none}
+.mrow::-webkit-scrollbar{display:none}
+.mrl{flex:none;margin-right:4px;font-size:13px;font-weight:700;color:var(--mute)}
+.mch{flex:none;display:inline-flex;align-items:center;gap:7px;height:38px;padding:0 14px;border:0;border-radius:999px;background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px var(--line);color:#fff;font:600 15px Manrope,sans-serif;cursor:pointer}
+.mch small{font-size:12px;font-weight:700;color:var(--mute)}
+.mch:hover{background:rgba(255,255,255,.09)}
+.mch[aria-pressed=true]{background:rgba(201,240,75,.14);box-shadow:inset 0 0 0 1.5px var(--lime)}
+.mch[aria-pressed=true] small{color:var(--lime)}
+.mrow+.dayg{margin-top:12px}.mrow+.grid{padding-top:20px}
+@media(max-width:600px){.mrl{display:none}.mrow{padding:14px 0 2px;margin-inline:-16px;padding-inline:16px}.mch{height:36px;padding:0 12px;font-size:14px}}
+/* gallery: every card the same height */
+.grid{align-items:stretch}
+.grid>article,.hscroll>article{display:flex;min-width:0}
+.grid>article>.card,.hscroll>article>.card{flex:1;min-width:0;display:flex;flex-direction:column}
+.grid .card .meta,.hscroll .card .meta{flex:1;display:flex;flex-direction:column}
+.grid .meta .role,.hscroll .meta .role{min-height:2.6em}
+.grid .meta .co,.hscroll .meta .co{margin-top:auto;padding-top:4px}
+/* salary tag on the cover, where the initials were */
+.cov .salt{position:absolute;left:10px;bottom:10px;z-index:2;max-width:calc(100% - 20px);display:inline-flex;align-items:baseline;gap:4px;padding:7px 11px 7px 12px;border-radius:999px;background:rgba(7,19,56,.88);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);white-space:nowrap}
+.cov .salt b{overflow:hidden;text-overflow:ellipsis;font:700 14px/1 Unbounded,sans-serif;letter-spacing:-.02em;color:var(--lime)}
+.cov .salt small{font-size:12px;font-weight:700;color:rgba(255,255,255,.7)}
+.cov .salt.raw b{font:700 13px/1 Manrope,sans-serif;letter-spacing:0}
+@media(max-width:600px){.cov .salt{left:7px;bottom:7px;padding:6px 9px}.cov .salt b{font-size:12px}.cov .salt small{font-size:12px}}
+/* radar: the dot before the count is gone; new, unopened targets pulse */
+.radar .rcap::before{content:none;display:none}
+.radar .rcap{padding:9px 16px}
+.blip .nring{fill:none;stroke:#fff;stroke-width:2;transform-box:fill-box;transform-origin:center;animation:nping 2.4s cubic-bezier(.2,.6,.35,1) infinite;pointer-events:none}
+@keyframes nping{0%{transform:scale(1);opacity:.9}100%{transform:scale(3);opacity:0}}
+.blip .bdot.new{filter:drop-shadow(0 0 6px rgba(255,255,255,.55))}
+@media(prefers-reduced-motion:reduce){.blip .nring{animation:none;opacity:.5;transform:scale(1.6)}.blip .nring.n2{display:none}}
+
+/* ==== patch39: heart pop, kept scroll, no middle dots, swipe stack and hop ==== */
+.fav.pop{animation:favpop .5s cubic-bezier(.3,1.5,.5,1)}
+.fav.pop::after{content:"";position:absolute;inset:-3px;border-radius:50%;box-shadow:0 0 0 2px var(--pink);pointer-events:none;animation:favring .55s ease-out forwards}
+.fav.pop .uic{animation:favbeat .5s ease-out}
+@keyframes favpop{0%{transform:scale(.72)}55%{transform:scale(1.18)}100%{transform:scale(1)}}
+@keyframes favring{0%{transform:scale(.85);opacity:1}100%{transform:scale(1.7);opacity:0}}
+@keyframes favbeat{0%{transform:scale(.5) rotate(-12deg)}60%{transform:scale(1.25) rotate(6deg)}100%{transform:none}}
+@media(prefers-reduced-motion:reduce){.fav.pop,.fav.pop .uic{animation:none}.fav.pop::after{display:none}}
+.cw{display:inline-flex;align-items:center;gap:3px;margin-left:8px;vertical-align:-1px}
+.cw .pin{flex:none;opacity:.75}
+.lsal{margin-left:10px;font-weight:700;color:var(--lime)}
+.cost{display:inline-flex;align-items:center;gap:5px;margin-left:8px;padding:3px 9px 3px 4px;border-radius:999px;background:rgba(255,255,255,.1);font:700 14px/1 Manrope,sans-serif;vertical-align:middle}
+.btn:not(.ghost):not(.ink) .cost{background:rgba(7,19,56,.12)}
+.cost .coin{width:18px;height:18px}
+small.sfree{margin-left:6px;padding:2px 8px;border-radius:999px;background:rgba(201,240,75,.14);color:var(--lime);font-size:12px;font-weight:700}
+[aria-pressed=true] small.sfree{background:rgba(7,19,56,.12);color:inherit}
+/* swipes: two cards peek out from behind, everything hops in once */
+.fswipe .deck{margin-top:30px}
+.dcard{transform-origin:50% 0;transform:translateY(calc(var(--d)*-15px)) scale(calc(1 - var(--d)*.055))}
+.dcard:not(.top){filter:brightness(calc(1 - var(--d)*.2))}
+.dcard:not(.top) .badge{visibility:hidden}
+.deck.in{animation:dhop .62s ease-out both}
+@keyframes dhop{0%{translate:0 48px;opacity:0}45%{translate:0 -16px;opacity:1}72%{translate:0 5px}100%{translate:0 0}}
+@media(prefers-reduced-motion:reduce){.deck.in{animation:none}}
+.fav.on{background:rgba(7,19,56,.84);color:var(--pink)}
+.swhint{align-items:center;gap:20px;font-size:14px;font-weight:600;color:var(--mute)}
+.swhint .swk{display:inline-flex;align-items:center;gap:8px}
+.swhint kbd{display:inline-grid;place-items:center;min-width:28px;height:28px;padding:0 6px;border-radius:9px;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14),0 2px 0 rgba(255,255,255,.07);color:#fff;font:700 14px Manrope,sans-serif}
+.swhint .swc{display:inline-flex;align-items:baseline;gap:7px;padding:8px 16px;border-radius:999px;background:rgba(201,240,75,.12);color:var(--lime);font-weight:700}
+.swhint .swc b{font:700 16px/1 Unbounded,sans-serif;letter-spacing:-.02em;color:var(--lime)}
+@media(hover:none),(max-width:600px){.swhint .swk{display:none}}
+
+/* ==== patch40: new fortune cookie, floating over the Magic section ==== */
+.mhero h2,.mhero p{padding-right:0}
+.fcook{position:fixed;z-index:8;right:max(28px,env(safe-area-inset-right,0px));bottom:calc(120px + env(safe-area-inset-bottom,0px));border:0;background:none;padding:0;cursor:pointer;display:grid;justify-items:center;gap:4px;color:#fff;animation:fcin .5s cubic-bezier(.3,1.5,.5,1) both}
+.fcook::before{content:"";position:absolute;z-index:-1;left:50%;top:-14px;width:124px;height:124px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle,rgba(255,199,90,.3),rgba(255,199,90,0) 66%);pointer-events:none}
+.fcook .mcs{display:grid;animation:fbob 3.6s ease-in-out infinite;filter:drop-shadow(0 16px 16px rgba(0,0,0,.45))}
+.fcook .mcw{display:grid;transform-origin:50% 80%;animation:ckw 5s ease-in-out infinite}
+.fcook.done .mcw{animation:none}
+.fcook em{font:700 13px Manrope,sans-serif;font-style:normal;white-space:nowrap;padding:6px 12px;border-radius:999px;background:rgba(15,31,82,.92);box-shadow:inset 0 0 0 1px rgba(255,255,255,.16);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.fcook:not(.done) em{background:var(--lime);color:var(--navy);box-shadow:0 8px 18px -8px rgba(0,0,0,.6)}
+.fcook:hover .mcs{filter:drop-shadow(0 0 18px rgba(255,199,90,.6))}
+.fcook:focus-visible{outline:3px solid var(--lime);outline-offset:6px;border-radius:24px}
+@keyframes fbob{0%,100%{translate:0 0}50%{translate:0 -9px}}
+@keyframes fcin{from{opacity:0;scale:.5}}
+@media(max-width:600px){.fcook{right:10px;bottom:calc(96px + env(safe-area-inset-bottom,0px))}.fcook svg{width:60px;height:50px}.fcook::before{width:92px;height:92px;top:-10px}.fcook em{font-size:12px;padding:5px 10px}}
+@media(prefers-reduced-motion:reduce){.fcook,.fcook .mcs,.fcook .mcw{animation:none}}
+/* sheet cookie: the same drawing, breaks in two */
+.ck{width:150px;height:auto;display:grid;place-items:center;overflow:visible}
+.ck .ckv{display:block;overflow:visible;filter:drop-shadow(0 14px 16px rgba(0,0,0,.4))}
+.ck:not(.open):hover .ckv{transform:rotate(-4deg)}
+.ckh .ckhl,.ckh .ckhr{transform-box:fill-box}
+.ckh .ckhl{transform-origin:15% 90%;transform:translate(-12px,6px) rotate(-16deg)}
+.ckh .ckhr{transform-origin:85% 90%;transform:translate(12px,6px) rotate(16deg)}
+.ck.crack .ckhl{animation:ckl2 .75s cubic-bezier(.3,1.4,.4,1) both}
+.ck.crack .ckhr{animation:ckr2 .75s cubic-bezier(.3,1.4,.4,1) both}
+@keyframes ckl2{0%{transform:none}25%{transform:rotate(5deg)}100%{transform:translate(-12px,6px) rotate(-16deg)}}
+@keyframes ckr2{0%{transform:none}25%{transform:rotate(-5deg)}100%{transform:translate(12px,6px) rotate(16deg)}}
+@media(prefers-reduced-motion:reduce){.ck.crack .ckhl,.ck.crack .ckhr{animation:none}}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
 <linearGradient id="gB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fb0ff"/><stop offset=".55" stop-color="#2a6bff"/><stop offset="1" stop-color="#0a3fc0"/></linearGradient>
@@ -1788,7 +1936,7 @@ const DEF={
 let acc="personal",profs={},marksBy={personal:{},test:{}},jobs=[],db=null,mcp=null,sampleFn=null;
 let shownTab="",source="snap",syncAt=null,syncErr="",tab="radar",sheet=null,openKey=null,onbStep=0,scanning=false,busy="";
 let peek="",lastRun=null,runTimers=[],qResults=null,qText="",retried=false,inviteFrom="";
-const st={q:"",m:"",tags:new Set(),country:"",sort:"best",view:"feed",layout:"grid",day:"",unseen:false,allC:false};
+const st={q:"",m:"",tags:new Set(),country:"",sort:"best",view:"feed",layout:"grid",day:"",unseen:false,allC:false,fmore:false};
 try{acc=localStorage.getItem("jr-acc")==="test"?"test":"personal";const u=JSON.parse(localStorage.getItem("jr-ui")||"{}");if(u.view)st.view=u.view;if(u.sort)st.sort=u.sort;if(u.layout)st.layout=u.layout==="list"?"grid":u.layout;if(u.tab)tab=u.tab;}catch(e){}
 for(const a of ["personal","test"]){let p={};try{p=JSON.parse(localStorage.getItem("jr-prof-"+a)||"{}");}catch(e){}profs[a]={...structuredClone(DEF[a]),...p};}
 try{marksBy.personal=JSON.parse(localStorage.getItem("jr-marks")||"{}");marksBy.test=JSON.parse(localStorage.getItem("jr-marks-test")||"{}");}catch(e){}
@@ -1895,8 +2043,7 @@ function cover(j){
   else if(kind===2){for(let y=0;y<9;y++)for(let x=0;x<12;x++){const r=3+((x+y)%4)*3*rnd()+(x/12)*9;g+=`<circle cx="${x*36+18}" cy="${y*36+12}" r="${r.toFixed(1)}" fill="${(x+y)%5?a:b}"/>`;}}
   else if(kind===3){g+=`<circle cx="${rnd()*400}" cy="320" r="${180+rnd()*60}" fill="${a}"/><circle cx="${rnd()*400}" cy="-30" r="${110+rnd()*50}" fill="${b}"/><rect x="${rnd()*300}" y="${40+rnd()*120}" width="${80+rnd()*80}" height="${80+rnd()*80}" fill="${bg}" stroke="${ink}" stroke-width="3" transform="rotate(${rnd()*40-20} 200 150)"/>`;}
   else{for(let i=0;i<5;i++)g+=`<rect x="${-20+i*30}" y="${-20+i*30}" width="${440-i*60}" height="${340-i*60}" rx="${40+i*20}" fill="${i%2?a:b}" opacity="${i%2?1:.9}"/>`;}
-  const ini=initials(j.c);const fs=ini.length>2?74:104;
-  return `<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="300" fill="${bg}"/>${g}<text x="22" y="282" font-family="Unbounded,sans-serif" font-weight="700" font-size="${fs}" fill="${ink}" letter-spacing="-4" style="paint-order:stroke;stroke:${bg};stroke-width:10px">${esc(ini)}</text></svg>`;
+  return `<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="300" fill="${bg}"/>${g}</svg>`;
 }
 
 /* Данные: запись статусов и «Вакансия мертва/жива» в живую таблицу */
@@ -1918,7 +2065,7 @@ async function writeSheetNow(key,cells){
 }
 async function reportDead(key){
   await saveMark(key,{status:"Закрыта",dead:true,deadAt:Date.now()});
-  toast("Спасибо! Убрали в архив · +3",true);
+  toast("Спасибо! Убрали в архив, +3",true);
   if(acc==="personal"&&mcp){const ok=await writeSheetStatus(key,"Закрыта");if(!ok)toast("В приложении скрыли, а в таблицу записать не вышло. Радар перепроверит сам");}
 }
 async function reportAlive(key){
@@ -1954,7 +2101,7 @@ function waveBlock(p){
 function searchHistory(p){
   const week=Date.now()-7*864e5,list=myJobs().filter(j=>{const t=j.found||(p.foundAt||{})[j.key]||0;return t>week;});
   const hs=p.sched||[9],by={};list.forEach(j=>{const w=waveOf(j);by[w]=(by[w]||0)+1;});
-  const rows=hs.map((h,i)=>[waveName(i)+" · к "+pad2(h)+":00",by[i]||0,i]);if(by[9])rows.push(["Ручной поиск",by[9],9]);
+  const rows=hs.map((h,i)=>[waveName(i)+", к "+pad2(h)+":00",by[i]||0,i]);if(by[9])rows.push(["Ручной поиск",by[9],9]);
   if(!list.length)return "";
   const max=Math.max(1,...rows.map(r=>r[1])),extra=rows.filter(r=>r[2]>=1&&r[2]<9).reduce((t,r)=>t+r[1],0);
   return `<div class="blk hist"><div class="between"><h3>История поисков</h3><button class="lnk" data-sheet="schedule">Автопоиск</button></div><div class="small muted">Сколько вакансий принёс каждый поиск за неделю</div><div class="waves">${rows.map(([l,n,i])=>`<div class="wrow ${i>=1&&i<9?"x":""}"><span>${esc(l)}</span><i style="width:${Math.round(n/max*100)}%"></i><b>${n}</b></div>`).join("")}</div>${extra?`<div class="small" style="margin-top:8px">Дополнительные поиски поймали <b>${plural(extra,"вакансию","вакансии","вакансий")}</b> на полдня раньше.</div>`:""}</div>`;
@@ -1998,6 +2145,7 @@ const IC={
 const ICK={cv:["file-user","p"],clock:["alarm-clock","v"],trophy:["trophy","l"],gift:["gift","p"],bolt:["bolt","l"],lens:["sparkles","v"],mail:["envelope","s"],ghost:["ghost","v"],heart:["heart","p"],broom:["broom","l"],radar:["radar","l"]};
 function sg(n,sz){return `<svg class="lnf" width="${sz}" height="${sz}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" stroke-width="${sz>=100?2.1:1.8}">${LN[n]||LN.star}</svg>`;}
 function ico(k,sz=48){const [n,t]=ICK[k]||["star","l"];return `<span class="i3 fic t-${t}" style="width:${sz}px;height:${sz}px">${sg(n,Math.round(sz*.5))}</span>`;}
+function fRings(){return `<svg class="frg" viewBox="0 0 400 400" aria-hidden="true">${[196,150,104,58].map(r=>`<circle cx="200" cy="200" r="${r}" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="2"/>`).join("")}<path d="M200 4V396M4 200H396" stroke="rgba(255,255,255,.08)" stroke-width="2"/><circle cx="118" cy="132" r="7" fill="#C9F04B"/><circle cx="300" cy="96" r="6" fill="#FF6FAE"/><circle cx="84" cy="250" r="5" fill="#B9A6FF"/></svg>`;}
 function foundArt(){return `<svg class="fart" viewBox="0 0 240 220" aria-hidden="true"><g transform="rotate(-20 120 210)"><rect x="62" y="34" width="116" height="150" rx="20" fill="rgba(255,255,255,.07)" stroke="rgba(255,255,255,.22)" stroke-width="2.5"/></g><g transform="rotate(-6 120 210)"><rect x="62" y="30" width="116" height="150" rx="20" fill="rgba(255,255,255,.1)" stroke="rgba(255,255,255,.3)" stroke-width="2.5"/></g><g transform="rotate(9 120 210)"><rect x="62" y="26" width="116" height="150" rx="20" fill="#6E52F2" stroke="rgba(255,255,255,.55)" stroke-width="2.5"/><clipPath id="fac"><rect x="74" y="38" width="92" height="62" rx="12"/></clipPath><rect x="74" y="38" width="92" height="62" rx="12" fill="#C9F04B"/><g clip-path="url(#fac)" stroke="#071338" stroke-width="9" stroke-linecap="round"><path d="M60 92L104 30M84 112L128 50M108 132L152 70M132 152L176 90"/></g><circle cx="152" cy="50" r="7" fill="#FF6FAE"/><rect x="74" y="112" width="70" height="9" rx="4.5" fill="#fff" opacity=".9"/><rect x="74" y="128" width="46" height="8" rx="4" fill="#fff" opacity=".45"/><g fill="#C9F04B"><rect x="75" y="152" width="5" height="9" rx="2"/><rect x="83" y="148" width="5" height="13" rx="2"/><rect x="91" y="144" width="5" height="17" rx="2"/></g><circle cx="156" cy="156" r="6" fill="#C9F04B"/></g></svg>`;}
 function bart(n,t){return `<i class="bart t-${t}" aria-hidden="true">${sg(n,150)}</i>`;}
 function medal(t,on){const fs=t.length>2?8.5:t.length>1?10.5:13;return `<svg class="i3" width="48" height="48" viewBox="0 0 48 48" aria-hidden="true"><ellipse cx="24" cy="45.5" rx="12" ry="2.2" fill="#0B1F4D" opacity=".14"/><path d="M14 3h8l4 14h-8z" fill="${on?"url(#gB)":"#c7cede"}"/><path d="M34 3h-8l-4 14h8z" fill="${on?"url(#gP)":"#d9dee9"}"/><circle cx="24" cy="29" r="14.5" fill="url(#${on?"gG":"gS"})"/><circle cx="24" cy="29" r="10.5" fill="none" stroke="${on?"#d48a00":"#a9b2c7"}" stroke-opacity=".55" stroke-width="1.4"/><ellipse cx="18.5" cy="22.5" rx="5" ry="2.4" fill="url(#gH)" transform="rotate(-30 18.5 22.5)"/><text x="24" y="${(29+fs*.36).toFixed(1)}" text-anchor="middle" font-family="Unbounded,sans-serif" font-weight="700" font-size="${fs}" fill="${on?"#7a4600":"#8a93aa"}">${esc(t)}</text></svg>`;}
@@ -2035,19 +2183,21 @@ function stats(a=acc){
   const extraCaught=(a==="personal"?jobs:jobs.filter(j=>(p.found||[]).includes(j.key))).filter(j=>{const w=waveOf(j,a);return w>=1&&w<9;}).length;
   return {applied,interviews,offers,friends,dead,decided,extraCaught,resume:!!p.resume,countries:(p.countries||[]).length};
 }
+/* coins given by hand, on top of what was earned (Катерина asked for 1000, 2026-12-08) */
+const GIFT={personal:1000,test:1000};
 function economy(a=acc){
   const s=stats(a),p=profs[a];
   const unlocked=ACH.filter(x=>x[5](s));
   const xp=s.applied*10+s.interviews*30+s.offers*100+s.friends*50+Math.min(s.dead,20)*3+unlocked.reduce((t,x)=>t+x[4],0);
   let li=0;LEVELS.forEach((l,i)=>{if(xp>=l[0])li=i;});
   const next=LEVELS[li+1];
-  return {s,unlocked,xp,coins:Math.max(0,xp-(p.spent||0)),level:LEVELS[li][1],li,from:LEVELS[li][0],to:next?next[0]:null};
+  return {s,unlocked,xp,coins:Math.max(0,xp+(GIFT[a]||0)-(p.spent||0)),level:LEVELS[li][1],li,from:LEVELS[li][0],to:next?next[0]:null};
 }
 function checkAch(){
   const p=P(),e=economy(),ids=e.unlocked.map(x=>x[0]);
   if(p.seenAch==null){p.seenAch=ids;saveProf();return;}
   const fresh=e.unlocked.filter(x=>!p.seenAch.includes(x[0]));
-  if(fresh.length){p.seenAch=ids;saveProf();const x=fresh[fresh.length-1];toast(`Ачивка «${x[2]}» · +${x[4]}`,true);}
+  if(fresh.length){p.seenAch=ids;saveProf();const x=fresh[fresh.length-1];toast(`Ачивка «${x[2]}», +${x[4]}`,true);}
 }
 function spend(n){const e=economy();if(e.coins<n){toast(`Нужно ${n} монет, у тебя ${e.coins}. Откликайся, и монетки придут`);return false;}P().spent=(P().spent||0)+n;saveProf();render();return true;}
 function refund(n){P().spent=Math.max(0,(P().spent||0)-n);saveProf();render();}
@@ -2066,11 +2216,25 @@ function render(){
   document.querySelectorAll(".tab").forEach(b=>b.setAttribute("aria-pressed",b.dataset.tab===tab));
   $(".tabs").dataset.t=tab;document.body.classList.toggle("rt",tab==="radar");const prevTab=shownTab,moved=shownTab&&shownTab!==tab;shownTab=tab;
   const ae=document.activeElement,fid=ae&&ae.id&&$("#main").contains(ae)?ae.id:null,pos=fid&&ae.selectionStart;
+  const keepS=moved?[]:[".rright",".hscroll",".mrow",".rtabs"].map(q=>{const el=$("#main "+q);return el?[q,el.scrollTop,el.scrollLeft]:null;}).filter(Boolean);
+  if(moved&&tab==="found")deckIn=true;
   $("#main").innerHTML=tab==="radar"?renderRadar():tab==="magic"?renderMagic():renderFound();
+  deckIn=false;
+  keepS.forEach(([q,t,l])=>{const el=$("#main "+q);if(el){el.scrollTop=t;el.scrollLeft=l;}});
   if(moved){const m=$("#main");m.classList.remove("in-l","in-r");void m.offsetWidth;const TO={radar:0,found:1,magic:2};m.classList.add((TO[tab]||0)>(TO[prevTab]||0)?"in-r":"in-l");}
   if(fid){const n=document.getElementById(fid);if(n){n.focus();try{n.setSelectionRange(pos,pos);}catch(x){}}}
+  floatCookie();
   if(sheet&&sheet!=="resume"&&sheet!=="countries")renderSheet();
   checkAch();
+}
+/* Magic: the fortune cookie floats over the whole section, bottom right */
+function floatCookie(){
+  let fc=$("#mhcook");
+  if(tab!=="magic"){if(fc)fc.remove();return;}
+  if(!fc){fc=document.createElement("button");fc.id="mhcook";fc.setAttribute("aria-label","Печенька дня");document.body.appendChild(fc);}
+  const done=cookieOpen(),ph=t=>-(Date.now()%t)/1000+"s";
+  fc.className="fcook"+(done?" done":"");
+  fc.innerHTML=`<span class="mcs" style="animation-delay:${ph(3600)}"><span class="mcw" style="animation-delay:${ph(5000)}">${cookieSVG(84)}</span></span><em>${done?"Печенька дня":"Открой меня"}</em>`;
 }
 function switchAcc(a){if(a===acc)return;acc=a;saveUI();closeSheet();qResults=null;busy="";onbStep=0;render();renderOnb();toast(a==="test"?"Тестовый аккаунт":"Личный аккаунт");}
 
@@ -2090,7 +2254,7 @@ function blips(){
     let h=0;for(const ch of j.key)h=(h*33+ch.charCodeAt(0))%100000;
     const ang=(h%360)*Math.PI/180;const band={"Высокое":[.27,.48],"Среднее":[.53,.73]}[j.m]||[.78,.95];
     const r=(band[0]+((h>>3)%100)/100*(band[1]-band[0]))*186;
-    return {j,x:200+Math.cos(ang)*r,y:200+Math.sin(ang)*r,c:j.m==="Высокое"?"var(--d1)":j.m==="Среднее"?"var(--d2)":"var(--d3)",fresh:j.add===today()||(p.justFound||[]).includes(j.key)};
+    return {j,h,x:200+Math.cos(ang)*r,y:200+Math.sin(ang)*r,c:j.m==="Высокое"?"var(--d1)":j.m==="Среднее"?"var(--d2)":"var(--d3)",fresh:!mark(j).seen&&effStatus(j)==="Новая"&&(dayIdx(j)===0||j.add===today()||(p.justFound||[]).includes(j.key))};
   });
 }
 function beam(){const d=scanning?2.4:8;const dl=((Date.now()%(d*1000))/1000).toFixed(2);return `<i class="beam" aria-hidden="true" style="-webkit-animation-duration:${d}s;animation-duration:${d}s;-webkit-animation-delay:-${dl}s;animation-delay:-${dl}s"></i>`;}
@@ -2104,10 +2268,14 @@ function radarSVG(small){
   <path d="M200 14V386M14 200H386" stroke="var(--rl)" stroke-width="1.2"/>
 
   <g class="sweep"><path d="M200 200 L200 14 A186 186 0 0 1 361 107 Z" fill="url(#sw${small?1:0})"/><path d="M200 200 L361 107" stroke="var(--rs)" stroke-width="2.5" stroke-linecap="round"/></g>
-  ${b.map(o=>`<g class="blip${o.j.key===popKey?" pop":""}${o.j.key===peek?" on":""}" data-peek="${o.j.key}" tabindex="0" role="button" aria-label="${esc(o.j.role+", "+o.j.c)}">${o.fresh?`<circle class="halo" cx="${o.x.toFixed(1)}" cy="${o.y.toFixed(1)}" r="9" fill="${o.c}" opacity=".6"/>`:""}<circle cx="${o.x.toFixed(1)}" cy="${o.y.toFixed(1)}" r="${o.fresh?8:6.5}" fill="${o.c}" stroke="#fff" stroke-width="2"/><circle cx="${o.x.toFixed(1)}" cy="${o.y.toFixed(1)}" r="20" fill="transparent"/></g>`).join("")}
+  ${b.map(o=>`<g class="blip${o.j.key===popKey?" pop":""}${o.j.key===peek?" on":""}" data-peek="${o.j.key}" tabindex="0" role="button" aria-label="${esc(o.j.role+", "+o.j.c)}">${o.fresh?(dl=>`<circle class="nring" cx="${o.x.toFixed(1)}" cy="${o.y.toFixed(1)}" r="8" style="animation-delay:${dl}s"/><circle class="nring n2" cx="${o.x.toFixed(1)}" cy="${o.y.toFixed(1)}" r="8" style="animation-delay:${(dl-1.2).toFixed(2)}s"/>`)(-(((Date.now()+o.h*7)%2400)/1000)):""}<circle class="bdot${o.fresh?" new":""}" cx="${o.x.toFixed(1)}" cy="${o.y.toFixed(1)}" r="${o.fresh?8:6.5}" fill="${o.c}" stroke="#fff" stroke-width="2"/><circle cx="${o.x.toFixed(1)}" cy="${o.y.toFixed(1)}" r="20" fill="transparent"/></g>`).join("")}
   <circle cx="200" cy="200" r="6" fill="var(--rs)"/></svg>`;
 }
-function miniRow(j){return `<button class="mini" data-open="${j.key}"><div class="cov">${cover(j)}</div><div><div class="role">${esc(j.role)}</div><div class="co">${esc(j.c)}${j.countries[0]?" · "+esc(j.countries[0]):""}</div></div><i class="m" style="background:${MATCH_C[j.m]||"#aaa"}"></i></button>`;}
+const PIN=`<svg class="pin" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M6 11s3.8-3.5 3.8-6.3a3.8 3.8 0 0 0-7.6 0C2.2 7.5 6 11 6 11z" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="6" cy="4.7" r="1.3" fill="currentColor"/></svg>`;
+/* company and place without a dot between them: the place gets a pin */
+function cw(c,w){return esc(c)+(w?`<span class="cw">${PIN}${esc(w)}</span>`:"");}
+const cost=n=>`<span class="cost"><i class="coin"></i>${n}</span>`;
+function miniRow(j){return `<button class="mini" data-open="${j.key}"><div class="cov">${cover(j)}</div><div><div class="role">${esc(j.role)}</div><div class="co">${cw(j.c,j.countries[0]||"")}</div></div><i class="m" style="background:${MATCH_C[j.m]||"#aaa"}"></i></button>`;}
 function fixLI(x){
   const m=String(x).split(/\s*(?:→|->)\s*/),cut=t=>t.replace(/^(было|стало)\s*:\s*/i,"").replace(/^[«"“„]+|[»"”]+$/g,"").trim();
   if(m.length===2&&cut(m[0])&&cut(m[1]))return `<li class="fx2"><span class="was">${esc(cut(m[0]))}</span><span class="now">${esc(cut(m[1]))}</span></li>`;
@@ -2128,8 +2296,8 @@ function peekHTML(){
   const j=jobs.find(x=>x.key===peek);if(!j)return "";
   const where=j.countries.slice(0,2).join(", ")||(j.t.remote?"Удалёнка":"");
   return `<div class="peek" role="dialog" aria-label="${esc(j.role)}"><button class="px" data-peekx aria-label="Закрыть">×</button>
-  <div class="pk"><div class="cov">${cover(j)}</div><div><b>${esc(j.role)}</b><span>${esc(j.c)}${where?" · "+esc(where):""}</span></div></div>
-  <div class="pm">${meter(j.m)}<span>${esc(MLL[j.m]||"")}</span>${j.hasSal?`<em>${esc(j.sal.replace(/ в месяц| gross| на руки/g,"").slice(0,22))}</em>`:""}</div>
+  <div class="pk"><div class="cov">${cover(j)}</div><div><b>${esc(j.role)}</b><span>${cw(j.c,where)}</span></div></div>
+  <div class="pm">${meter(j.m)}<span>${esc(MLL[j.m]||"")}</span>${j.hasSal?`<em>${esc(salTxt(j))}</em>`:""}</div>
   <div class="pb"><button class="btn" data-open="${j.key}">Подробнее</button><button class="ib ${isFav(j)?"on":""}" data-fav="${j.key}" aria-label="${isFav(j)?"Убрать из избранного":"В избранное"}">${li("heart",18)}</button></div></div>`;
 }
 function renderRadar(){
@@ -2140,7 +2308,7 @@ function renderRadar(){
   const capped=acc==="personal"&&p.runDay===today()&&(p.runN||0)>=RUN_CAP;
   const label=scanning?"Радар ищет…":capped?"Лимит поисков на сегодня":cooling?(p.boosts?"Буст: включить ещё раз":"Радар ищет до "+hhmm(lastRun+COOLDOWN)):p.focus?"Искать «"+esc(p.focus.slice(0,22))+"»":"Включить радар";
   const rl=p.roles||[],rtxt=rl.length?rl[0]+(rl.length>1?" и ещё\u00a0"+(rl.length-1):""):"";
-  const where=sel.length||rl.length?`<span>Ищем:</span> <b>${esc([rtxt,sel.slice(0,2).join(", ")+(sel.length>2?" и ещё "+(sel.length-2):"")].filter(Boolean).join(" · "))}</b>`:`<b>Выбери должности и страны</b>`;
+  const where=sel.length||rl.length?`<span>Ищем:</span> <b>${esc([rtxt,sel.slice(0,2).join(", ")+(sel.length>2?" и ещё "+(sel.length-2):"")].filter(Boolean).join(", "))}</b>`:`<b>Выбери должности и страны</b>`;
   const e=economy(),open=myJobs().filter(visible),freshN=open.filter(j=>j.add===today()||(p.justFound||[]).includes(j.key)).length;
   const pct=e.to?Math.max(4,Math.round((e.xp-e.from)/(e.to-e.from)*100)):100;
   const bento=`<div class="bento"><button class="tile lime" data-tab="found"><span class="tl">Улов</span><span class="go" aria-hidden="true">${li("arrow",18)}</span><strong>${freshN?"+"+freshN:open.length}</strong><span class="ts">${freshN?"новых сегодня":plural(open.length,"вакансия","вакансии","вакансий").replace(/^\d+ /,"")+" в ленте"}</span></button><button class="tile lilac" data-lvl><span class="tl">Уровень ${e.li+1}</span><strong>${esc(e.level)}</strong><span class="tbar"><i style="width:${pct}%"></i></span><span class="ts">${e.to?`${e.xp} из ${e.to} опыта`:"Высший уровень"}</span></button></div>`;
@@ -2149,11 +2317,11 @@ function renderRadar(){
     <div class="rqg"><button class="rqc" data-sheet="roles"><small>Должности</small><b>${esc(rtxt||p.role||"Любая")}</b></button><button class="rqc" data-sheet="geo"><small>Страны</small><b>${esc(geoText(cs))}</b>${geoDots(cs)}</button><button class="rqc" data-sheet="formats"><small>Формат</small><b>${esc(fm.length?fm.join(", "):"Любой")}</b></button>${radars(p)[0].id===p.ar?`<button class="rqc" data-sheet="schedule"><small>Автопоиск</small><b>${esc(schedText(p))}</b></button>`:`<div class="rqc off"><small>Автопоиск</small><b>по кнопке «Включить радар»</b></div>`}</div>
     </div>`;
   const rqs=`<form class="rqin rqs" id="rqform" role="search">${li("search",18)}<input id="rqq" maxlength="120" enterkeyhint="done" placeholder="Что ищем? Например, финтех или Дубай" value="${esc(p.focus||"")}" aria-label="Что ищет радар">${p.focus?`<button type="button" class="rqx" id="rqclear" aria-label="Убрать уточнение">×</button>`:""}</form>`;
-  const task=p.resume?"":`<button class="task bnr" data-sheet="resume"><span class="tck" aria-hidden="true"></span><span class="tt"><small>Задание · не выполнено</small><b>Загрузи резюме <em class="trw"><i class="coin"></i>+20</em></b><span>Без него радар ищет только по должности</span><span class="tgo">Загрузить</span></span>${bart("file-user","p")}</button>`;
+  const task=p.resume?"":`<button class="task bnr" data-sheet="resume"><span class="tck" aria-hidden="true"></span><span class="tt"><small>Задание не выполнено</small><b>Загрузи резюме <em class="trw"><i class="coin"></i>+20</em></b><span>Без него радар ищет только по должности</span><span class="tgo">Загрузить</span></span>${bart("file-user","p")}</button>`;
   let cv="";
   if(!p.resume)cv="";
   else if(p.feedback)cv=`<button class="nudge bnr" data-sheet="resume" data-rt="fb"><span class="bt"><b>Разбор резюме</b><span class="small muted">${esc(p.feedback.fixes&&p.feedback.fixes[0]?"Главное: "+p.feedback.fixes[0]:p.feedback.summary)}</span><span class="pill">Открыть</span></span>${bart("file-user","p")}</button>`;
-  else cv=`<button class="nudge bnr" data-sheet="resume" data-rt="fb"><span class="bt"><b>Резюме загружено</b><span class="small muted">${esc(p.resume.name)} · разбора ещё нет</span><span class="pill">Разобрать</span></span>${bart("sparkles","v")}</button>`;
+  else cv=`<button class="nudge bnr" data-sheet="resume" data-rt="fb"><span class="bt"><b>Резюме загружено</b><span class="small muted">${esc(p.resume.name)}, разбора ещё нет</span><span class="pill">Разобрать</span></span>${bart("sparkles","v")}</button>`;
   return `<div class="wrap rgrid${task?" has-task":""}">${task}${radarTabs()}
   <section class="rleft">
     <div class="hero"><div class="htop"><span>${esc((d=>d[0].toUpperCase()+d.slice(1))(new Date().toLocaleDateString("ru-RU",{weekday:"long",day:"numeric",month:"long"})))}</span><span class="hrt">${!cookieOpen()&&P().onboarded?`<button class="mcook" id="mcook" aria-label="Печенька с предсказанием"><span class="mcs" style="animation-delay:${-(Date.now()%5000)/1000}s">${cookieSVG(34)}</span><em style="animation-delay:${-(Date.now()%5000)/1000}s">открой меня</em></button>`:""}<span class="hst ${scanning?"on":""}"><i></i>${scanning?"Ищет":"Готов"}</span></span></div><div class="radar ${esc(p.skin||"classic")} ${scanning?"scanning":""}" id="radar">${radarSVG(false)}${beam()}${peek&&!scanning?peekHTML():""}<div class="rcap">${scanning?`<strong id="gs">${game?game.score:0}</strong>${game&&game.mode==="scam"?"угадано":"поймано офферов"}`:`<strong>${b.length}</strong>${b.length?"на радаре":"пока пусто"}`}</div></div>
@@ -2187,7 +2355,7 @@ function renderNewRadar(){const p=P(),cur=radars(p).find(r=>r.id===p.ar);return 
   <div class="chips" style="margin-top:10px">${ROLE_PICKS.filter(x=>!(p.roles||[]).includes(x)).slice(0,6).map(x=>`<button class="chip" data-nr="${esc(x)}">${esc(x)}</button>`).join("")}</div>
   <p class="small muted" style="margin-top:14px">Страны и формат возьмём из текущего радара, их можно поменять. Новый радар стоит ${RADAR_PRICE} монет один раз, у тебя ${economy().coins}.</p>
   <div class="msg" id="nrmsg"></div>
-  <div class="sbar"><button class="btn ghost" data-close>Отмена</button><button class="btn" id="nrgo">Создать · <i class="coin"></i>${RADAR_PRICE}</button></div>`);}
+  <div class="sbar"><button class="btn ghost" data-close>Отмена</button><button class="btn" id="nrgo">Создать ${cost(RADAR_PRICE)}</button></div>`);}
 function renderRmRadar(){const p=P(),r=radars(p).find(x=>x.id===p.ar);return sheetWrap(`<h2>Снять радар?</h2><p class="muted">«${esc(radarName(r,p))}» перестанет искать. Вакансии, которые он нашёл, перейдут в ленту другого радара. Монеты за радар не возвращаются.</p><div class="sbar"><button class="btn ghost" data-close>Отмена</button><button class="btn" id="rmgo">Снять радар</button></div>`);}
 
 /* Главная: маленькое превью при наведении на точку радара */
@@ -2197,7 +2365,7 @@ function blipTip(g){
   let t=r.querySelector(".btip");
   if(!t){t=document.createElement("div");t.className="btip";t.setAttribute("aria-hidden","true");r.appendChild(t);}
   const where=j.countries.slice(0,2).join(", ")||(j.t&&j.t.remote?"Удалёнка":"");
-  t.innerHTML=`<div class="cov">${cover(j)}</div><div><b>${esc(j.role)}</b><span>${esc(j.c)}${where?" · "+esc(where):""}</span><span class="bm">${meter(j.m)}${esc(mlab(j.m))}</span></div>`;
+  t.innerHTML=`<div class="cov">${cover(j)}</div><div><b>${esc(j.role)}</b><span>${cw(j.c,where)}</span><span class="bm">${meter(j.m)}${esc(mlab(j.m))}</span></div>`;
   const rr=r.getBoundingClientRect(),gr=g.getBoundingClientRect();
   const cx=gr.left+gr.width/2-rr.left,cy=gr.top+gr.height/2-rr.top,w=t.offsetWidth,h=t.offsetHeight;
   const below=cy-h-18<0;
@@ -2274,10 +2442,10 @@ function renderSchedule(){
   const n=schedDraft.length,extra=n-1,e=economy(),hours=[];for(let h=7;h<=23;h++)hours.push(h);
   return sheetWrap(`<h2>Автопоиск</h2><p class="muted">Радар сам находит новые вакансии к выбранному часу.</p>
   <label class="l">Сколько раз в день</label>
-  <div class="seg ptabs" role="group" aria-label="Сколько раз в день">${[1,2,3].map(k=>`<button data-scount="${k}" aria-pressed="${n===k}">${k===1?"1 · бесплатно":`${k} · ${k-1}<i class="coin" style="margin-left:4px"></i>/день`}</button>`).join("")}</div>
+  <div class="seg ptabs" role="group" aria-label="Сколько раз в день">${[1,2,3].map(k=>`<button data-scount="${k}" aria-pressed="${n===k}">${k===1?`1 <small class="sfree">бесплатно</small>`:`${k} ${cost(k-1)}<small>/день</small>`}</button>`).join("")}</div>
   ${(()=>{const n2=myJobs().filter(j=>waveOf(j)>=1&&waveOf(j)<9).length;return n2?`<div class="wavebox" style="margin-top:12px"><b>Дополнительные поиски уже поймали ${plural(n2,"вакансию","вакансии","вакансий")}</b><span>На полдня раньше, чем с одним поиском.</span></div>`:`<div class="wavebox" style="margin-top:12px"><b>Зачем второй поиск</b><span>Вакансии выходят весь день. Вечерний поиск ловит дневные, и откликнуться можно в тот же день.</span></div>`;})()}
-  <label class="l">К какому времени · ${esc(TZ.replace("_"," "))}</label>
-  <div class="slots">${schedDraft.map((h,i)=>`<label class="slot"><span>${i===0?"Первый поиск":i===1?"Второй":"Третий"}${i===0?" · бесплатно":""}</span><select class="s" data-slot="${i}" aria-label="Время ${i+1}-го поиска">${hours.map(x=>`<option value="${x}" ${x===h?"selected":""}>к ${pad2(x)}:00</option>`).join("")}</select></label>`).join("")}</div>
+  <label class="l">К какому времени, ${esc(TZ.replace("_"," "))}</label>
+  <div class="slots">${schedDraft.map((h,i)=>`<label class="slot"><span>${i===0?"Первый поиск":i===1?"Второй":"Третий"}${i===0?` <small class="sfree">бесплатно</small>`:""}</span><select class="s" data-slot="${i}" aria-label="Время ${i+1}-го поиска">${hours.map(x=>`<option value="${x}" ${x===h?"selected":""}>к ${pad2(x)}:00</option>`).join("")}</select></label>`).join("")}</div>
   <p class="small muted" style="margin-top:12px">${extra?`${plural(extra,"монетка","монетки","монеток")} в день, у тебя ${e.coins}. Кончатся монетки, и останется один бесплатный поиск.`:"Один поиск в день бесплатно."}${acc==="test"?" В тестовом аккаунте расписание демо, настоящий поиск не меняется.":""}</p>
   <div class="msg" id="schedmsg"></div>
   <div class="sbar"><button class="btn ghost" data-close>Отмена</button><button class="btn" id="schedsave">Сохранить</button></div>`);
@@ -2300,7 +2468,7 @@ async function saveSchedule(btn){
   if(charge)p.spent=(p.spent||0)+charge;
   p.billedDay=extra?today():null;p.billedExtra=extra?Math.max(extra,paidToday):0;
   p.sched=hrs;saveProf();schedDraft=null;closeSheet();render();
-  toast(`Автопоиск ${schedText(p)}`+(charge?` · −${charge}`:""),!!charge);
+  toast(`Автопоиск ${schedText(p)}`+(charge?`, −${charge}`:""),!!charge);
 }
 function billSchedule(){
   for(const a of ["personal","test"]){
@@ -2382,14 +2550,30 @@ function filtered(){
 }
 function swipeList(){const keep={m:st.m,country:st.country,day:st.day,unseen:st.unseen,q:st.q,view:st.view,tags:st.tags};Object.assign(st,{m:"",country:"",day:"",unseen:false,q:"",view:"feed",tags:new Set()});try{return filtered();}finally{Object.assign(st,keep);}}
 function activeFilters(){const a=[];if(st.day!=="")a.push(["d",dayName(+st.day)]);if(st.unseen)a.push(["un","Не открытые"]);if(st.m)a.push(["m",MLL[st.m]||st.m]);for(const [t,l] of TAGS)if(st.tags.has(t))a.push(["t:"+t,l]);if(st.country)a.push(["c",st.country]);if(st.tags.has("closed"))a.push(["t:closed","Архив"]);if(st.tags.has("hidden"))a.push(["t:hidden","Скрытые"]);return a;}
+/* salary: "€3,400–5,100 gross в месяц" -> {amt:"3,4–5,1 тыс €",per:"/мес"}; raw text when there are no numbers */
+function salShort(j){
+  if(!j.hasSal)return null;
+  const s=j.sal;
+  const cur=/€|eur/i.test(s)?"€":/\$|usd/i.test(s)?"$":/₽|руб|rub/i.test(s)?"₽":/£|gbp/i.test(s)?"£":/₸|kzt|тенге/i.test(s)?"₸":/aed|дирх/i.test(s)?"AED":"";
+  const kMul=/\d\s*[kк](?![а-яёa-z])/i.test(s);
+  const nums=(s.match(/\d[\d\s,.  ]*\d|\d/g)||[]).map(x=>{x=x.trim();if(kMul&&/^\d+[.,]\d{1,2}$/.test(x))return parseFloat(x.replace(",","."))*1000;const n=+x.replace(/[\s,.  ]/g,"");return kMul&&n<1000?n*1000:n;}).filter(n=>n>=100);
+  if(!nums.length)return {amt:s.replace(/ в месяц| gross| на руки/g,"").slice(0,22),per:"",raw:true};
+  const a=nums.slice(0,2),thou=a.every(n=>n>=1000),k=n=>thou?String(Math.round(n/100)/10).replace(".",","):n.toLocaleString("ru-RU");
+  const one=a.length<2||a[0]===a[1];
+  const pre=one&&/(^|[\s(])от\s/i.test(s)?"от ":one&&/(^|[\s(])до\s/i.test(s)?"до ":"";
+  const amt=pre+(one?k(a[0]):k(a[0])+"–"+k(a[1]))+(thou?" тыс":"")+(cur?" "+cur:"");
+  const per=/месяц|в мес|month|\/mo\b/i.test(s)?"/мес":/в год|year|annual|годов/i.test(s)?"/год":/в час|hour|\/h\b/i.test(s)?"/час":"";
+  return {amt,per};
+}
+function salTxt(j){const x=salShort(j);return x?x.amt+(x.per?"\u00a0"+x.per:""):"";}
 function cardHTML(j){
   const s=effStatus(j),isNew=(j.add===today()||(P().justFound||[]).includes(j.key))&&!isClosed(j);
   const where=j.countries.slice(0,2).join(", ")||(j.t.remote?"Удалёнка":"");
   const un=unseen(j);
   return `<article class="${isArchived(j)?"closed":""}${un?" unseen":""}"><div class="card" role="button" tabindex="0" data-open="${j.key}"><div class="cov">${cover(j)}
     <div class="badge">${j.m?`<span class="pill">${meter(j.m)}${esc(mlab(j.m))}</span>`:""}${isNew?`<span class="pill new">Новое</span>`:""}${un?`<span class="pill un">${esc(unseenText(j))}</span>`:""}${waveOf(j)>=1&&waveOf(j)<9&&!isClosed(j)?`<span class="pill wave">${esc(waveName(waveOf(j)))}</span>`:""}${s!=="Новая"?`<span class="pill st">${esc(STL(s))}</span>`:""}</div>
-    <button class="fav ${isFav(j)?"on":""}" data-fav="${j.key}" aria-label="${isFav(j)?"Убрать из избранного":"В избранное"}" aria-pressed="${isFav(j)}">${li("heart",18)}</button></div>
-    <div class="meta"><div class="role">${esc(j.role)}</div><div class="co"><span>${esc(j.c)}${where?" · "+esc(where):""}</span>${j.hasSal?`<b>${esc(j.sal.replace(/ в месяц| gross| на руки/g,"").slice(0,18))}</b>`:""}</div></div></div></article>`;
+    <button class="fav ${isFav(j)?"on":""}" data-fav="${j.key}" aria-label="${isFav(j)?"Убрать из избранного":"В избранное"}" aria-pressed="${isFav(j)}">${li("heart",18)}</button>${(x=>x?`<span class="salt${x.raw?" raw":""}" title="${esc(j.sal)}"><b>${esc(x.amt)}</b>${x.per?`<small>${x.per}</small>`:""}</span>`:"")(salShort(j))}</div>
+    <div class="meta"><div class="role">${esc(j.role)}</div><div class="co"><span>${cw(j.c,where)}</span></div></div></div></article>`;
 }
 function gridHTML(list){
   if(st.tags.has("closed")||st.tags.has("hidden"))return `<div class="grid">${list.map(cardHTML).join("")}</div>`;
@@ -2400,18 +2584,30 @@ function fopt(attr,on,label,n,kind){return `<button class="fopt ${kind}" ${attr}
 /* filters: on the page at the left on a wide screen, in a pop-up on a phone. Few groups, counts next to each option, applied filters also shown as chips above the feed */
 function filterPanel(){
   const all=myJobs(),open=all.filter(visible),af=activeFilters();
-  const dayN=[0,1,2].map(i=>open.filter(j=>dayIdx(j)===i).length),mN=m=>open.filter(j=>j.m===m).length;
+  const dayN=[0,1,2].map(i=>open.filter(j=>dayIdx(j)===i).length);
   const counts=COUNTRIES.map(c=>[c[0],open.filter(j=>inSel(j,[c[0]])).length]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]);
   const cs=st.allC?counts:counts.slice(0,6);
-  const hidN=all.filter(j=>isHidden(j)&&!isClosed(j)).length,arcN=all.filter(isArchived).length;
+  const hidN=all.filter(j=>isHidden(j)&&!isClosed(j)).length,arcN=all.filter(isArchived).length,tn=t=>open.filter(j=>j.t[t]).length;
+  const moreKeys=["lead","ru","fin","reloc","hidden","closed"],moreOn=moreKeys.filter(k=>st.tags.has(k)).length;
+  const dchip=(v,l,n)=>`<button class="fdc" data-day="${v}" aria-pressed="${st.day===v}"><span>${l}</span><small>${n}</small></button>`;
   return `<div class="fp">
   <div class="fph"><b>Фильтры</b>${af.length?`<button class="lnk" id="freset">Сбросить</button>`:""}</div>
-  <div class="fg"><h4>Когда нашли</h4>${fopt('data-day=""',st.day==="","Все дни",open.length,"rd")}${[0,1,2].map(i=>fopt(`data-day="${i}"`,st.day===String(i),dayName(i),dayN[i],"rd")).join("")}</div>
-  <div class="fg"><h4>Совпадение с резюме</h4>${fopt('data-m=""',!st.m,"Любое",open.length,"rd")}${["Высокое","Среднее","Низкое"].map(m=>fopt(`data-m="${m}"`,st.m===m,`${meter(m)}${mlab(m)}`,mN(m),"rd")).join("")}</div>
-  <div class="fg"><h4>Что важно</h4>${TAGS.map(([t,l])=>fopt(`data-t="${t}"`,st.tags.has(t),l,open.filter(j=>j.t[t]).length,"cb")).join("")}</div>
+  <div class="fg"><h4>Когда нашли</h4><div class="fdays" role="group" aria-label="Когда нашли">${dchip("","Все дни",open.length)}${[0,1,2].map(i=>dchip(String(i),dayName(i),dayN[i])).join("")}</div></div>
   ${counts.length?`<div class="fg"><h4>Страна</h4>${fopt('data-fc=""',!st.country,"Любая",open.length,"rd")}${cs.map(([c,k])=>fopt(`data-fc="${esc(c)}"`,st.country===c,esc(c),k,"rd")).join("")}${counts.length>6?`<button class="lnk fmore" data-allc>${st.allC?"Свернуть":"Ещё "+(counts.length-6)}</button>`:""}</div>`:""}
-  <div class="fg arc"><h4>Архив</h4>${fopt('data-t="hidden"',st.tags.has("hidden"),"Скрытые мной",hidN,"cb")}${fopt('data-t="closed"',st.tags.has("closed"),`Старше ${LIFE_DAYS} дней и закрытые`,arcN,"cb")}</div>
+  <div class="fg"><h4>Формат</h4>${fopt('data-t="remote"',st.tags.has("remote"),"Только удалёнка",tn("remote"),"cb")}</div>
+  <details class="fmx"${st.fmore||moreOn?" open":""}><summary><span>Грейд, язык и ещё</span>${moreOn?`<b>${moreOn}</b>`:""}<i aria-hidden="true"></i></summary>
+    <div class="fg"><h4>Грейд</h4>${fopt('data-t="lead"',st.tags.has("lead"),"Lead и Head",tn("lead"),"cb")}</div>
+    <div class="fg"><h4>Язык</h4>${fopt('data-t="ru"',st.tags.has("ru"),"Русская команда",tn("ru"),"cb")}</div>
+    <div class="fg"><h4>Домен и переезд</h4>${fopt('data-t="fin"',st.tags.has("fin"),"Финтех",tn("fin"),"cb")}${fopt('data-t="reloc"',st.tags.has("reloc"),"Релокация",tn("reloc"),"cb")}</div>
+    <div class="fg arc"><h4>Архив</h4>${fopt('data-t="hidden"',st.tags.has("hidden"),"Скрытые мной",hidN,"cb")}${fopt('data-t="closed"',st.tags.has("closed"),`Старше ${LIFE_DAYS} дней и закрытые`,arcN,"cb")}</div>
+  </details>
   </div>`;
+}
+/* match with the resume: a short chip row above the feed */
+function matchRow(){
+  const open=myJobs().filter(visible),mN=m=>open.filter(j=>j.m===m).length;
+  const b=(v,l,n)=>`<button class="mch" data-m="${v}" aria-pressed="${st.m===v}">${v?meter(v):""}<span>${l}</span><small>${n}</small></button>`;
+  return `<div class="mrow" role="group" aria-label="Совпадение с резюме"><span class="mrl">Совпадение</span>${b("","Все",open.length)}${["Высокое","Среднее","Низкое"].map(m=>b(m,mlab(m),mN(m))).join("")}</div>`;
 }
 function renderFound(){
   const all=myJobs(),open=all.filter(visible),hidN=all.filter(j=>isHidden(j)&&!isClosed(j)).length;
@@ -2420,20 +2616,22 @@ function renderFound(){
   if(!all.length)body=jobs.length?`<div class="empty">${ico("radar",72)}<strong>Радар ещё не включали</strong>Выбери страны и включи радар<div style="margin-top:18px"><button class="btn" data-tab="radar">К радару</button></div></div>`:`<div class="grid" aria-busy="true" aria-label="Загружаю вакансии">${'<div class="card sk"><div class="cov"></div><div class="meta"><i></i><i></i></div></div>'.repeat(6)}</div>`;
   else if(st.view==="board")body=`<div class="board">${BOARD.map(([k,label])=>{const items=all.filter(j=>k==="fav"?isFav(j)&&effStatus(j)==="Новая":effStatus(j)===k);return `<section class="col"><h3>${esc(label)} <span class="muted">${items.length}</span></h3>${items.map(j=>`<button class="mini" data-open="${j.key}"><div class="cov">${cover(j)}</div><div><div class="role">${esc(j.role)}</div><div class="co">${esc(j.c)}</div></div></button>`).join("")||`<div class="none">${k==="fav"?"Жми сердечко на карточке, чтобы отложить":"Пока пусто"}</div>`}</section>`;}).join("")}</div>`;
   else{const list=filtered(),lay=st.view==="fav"&&st.layout==="swipe"?"grid":st.layout==="list"?"grid":st.layout;const tail=hidN&&!st.tags.has("hidden")?`<div class="tail"><button class="lnk" data-t="hidden">Скрытые (${hidN})</button></div>`:"";body=lay==="swipe"&&!st.tags.has("hidden")?deckHTML(list)+tail:list.length?gridHTML(list)+tail:(()=>{const bare=!af.length&&!st.q,e=st.view==="fav"&&bare?["heart","В избранном пусто","Жми сердечко на карточке, чтобы отложить",""]:bare?["radar","Свежих вакансий нет",`Найденные живут ${LIFE_DAYS} дня, потом уходят в архив. Новые принесёт следующий поиск радара.`,`<button class="btn ghost" data-t="closed">Открыть архив</button>`]:["lens","Ничего не нашлось","Сними пару фильтров или поменяй запрос",af.length?`<button class="btn ghost" id="freset">Сбросить фильтры</button>`:""];return `<div class="empty">${ico(e[0],72)}<strong>${e[1]}</strong>${e[2]}${e[3]?`<div style="margin-top:18px">${e[3]}</div>`:""}</div>`;})()+tail;}
-  const label=acc==="personal"?(source==="live"?`Синхронизировано в ${syncAt?hhmm(syncAt):""}`:"Снимок таблицы"):"Тестовый аккаунт · демо из общей базы";
+  const label=acc==="personal"?(source==="live"?`Синхронизировано в ${syncAt?hhmm(syncAt):""}`:"Снимок таблицы"):"Тестовый аккаунт, демо из общей базы";
   const viewNav=`<div class="wrap fview"><div class="lay" role="group" aria-label="Вид ленты">${[["grid","Галерея","apps"],["swipe","Свайпы","swipe"]].map(([k,l,ic])=>`<button data-lay="${k}" aria-pressed="${st.layout===k}">${li(ic,18)}<span>${l}</span></button>`).join("")}</div></div>`;
   if(st.layout==="swipe"&&all.length)return viewNav+`<div class="wrap fswipe">${deckHTML(swipeList())}</div>`;
   const freshN=open.filter(j=>dayIdx(j)===0).length,hiN=open.filter(j=>j.m==="Высокое").length,unN=open.filter(unseen).length,side=st.view!=="board";
-  return `${viewNav}<div class="wrap fhead">${radars(P()).length>1?radarTabs():""}<div class="fhero">
-    <div class="fhtop"><h2>Найдено <span>${open.length}</span></h2>${freshN?`<span class="fnew">+${freshN} сегодня</span>`:""}${syncErr&&acc==="personal"?`<div class="sync"><span>${esc(syncErr)}</span></div>`:""}</div>
-    <p class="fsum">Вакансии за последние ${LIFE_DAYS} дня, потом они уходят в архив.</p>
-    <div class="fhs info" role="list"><div class="fsi" role="listitem"><b><i class="fd lime"></i>${hiN}</b><span>подходят<em> под резюме</em></span></div><div class="fsi" role="listitem"><b><i class="fd pink"></i>${unN}</b><span><em>ещё </em>не открыты</span></div><div class="fsi" role="listitem"><b>${li("heart",16)}${favN}</b><span>в избранном</span></div></div>
-    ${foundArt()}</div></div>
+  const mini=(cls,n,lab,ic)=>`<div class="fmi ${cls}" role="listitem"><b>${n}</b><span>${lab}</span><i aria-hidden="true">${ic}</i></div>`;
+  const pin=af.filter(([k])=>k!=="m");
+  return `${viewNav}<div class="wrap fhead">${radars(P()).length>1?radarTabs():""}<div class="fbento">
+    <div class="fbig"><div class="fbt"><h2>Найдено</h2><p class="fsum">Вакансии за ${plural(LIFE_DAYS,"день","дня","дней")}</p>${syncErr&&acc==="personal"?`<p class="ferr">${esc(syncErr)}</p>`:""}</div>
+    <div class="fbn"><b>${open.length}</b><span>${plural(open.length,"вакансия","вакансии","вакансий").replace(/^\d+ /,"")}<br>в ленте</span></div>${fRings()}${foundArt()}</div>
+    <div class="fminis" role="list">${mini("lime",freshN?"+"+freshN:"0",`<em class="dk">новых </em>сегодня`,li("sparkles",18))}${mini("",hiN,`<em class="dk">подходят </em>под резюме`,meter("Высокое"))}${mini("hot",unN,`<em class="dk">ещё </em>не открыты`,li("alarm-clock",18))}${mini("hot",favN,"в избранном",li("heartf",18))}</div>
+  </div></div>
   <div class="bar"><div class="wrap">
     <div class="frow"><div class="seg" role="group" aria-label="Раздел">${[["feed","Все",open.length],["fav","Избранное",favN],["board","Отклики",inproc]].map(([v,l,n])=>`<button data-v="${v}" aria-pressed="${st.view===v}">${l} <span class="n">${n}</span></button>`).join("")}</div><label class="search">${li("search",18)}<input id="q" type="search" placeholder="Компания, роль" value="${esc(st.q)}" autocomplete="off" aria-label="Фильтр найденного"></label>
-      <button class="fbtn" data-sheet="filters">${li("sliders",18)}<span class="fbl">Фильтры</span>${af.length?`<b>${af.length}</b>`:""}</button></div>
-    ${af.length&&st.view!=="board"?`<div class="row hs">${af.map(([k,l])=>`<button class="chip on" data-rm="${k}" aria-label="Убрать фильтр ${esc(l)}">${esc(l)} ×</button>`).join("")}</div>`:""}
-  </div></div><div class="wrap flay ${side?"":"noside"}"><main class="fmain">${body}</main>${side?`<aside class="fside" aria-label="Фильтры">${filterPanel()}</aside>`:""}</div>`;
+      <button class="fbtn" data-sheet="filters">${li("sliders",18)}<span class="fbl">Фильтры</span>${pin.length?`<b>${pin.length}</b>`:""}</button></div>
+    ${pin.length&&st.view!=="board"?`<div class="row hs">${pin.map(([k,l])=>`<button class="chip on" data-rm="${k}" aria-label="Убрать фильтр ${esc(l)}">${esc(l)} ×</button>`).join("")}</div>`:""}
+  </div></div><div class="wrap flay ${side?"":"noside"}"><main class="fmain">${side&&all.length&&!st.tags.has("closed")&&!st.tags.has("hidden")?matchRow():""}${body}</main>${side?`<aside class="fside" aria-label="Фильтры">${filterPanel()}</aside>`:""}</div>`;
 }
 
 /* Найдено: панель «Фильтр списка» */
@@ -2445,7 +2643,7 @@ function renderFilters(){
 /* Найдено: скрытие с причиной, свайпы, чему научился радар */
 /* ---------- hide, swipe, learn ---------- */
 const REASONS=["Не та страна","Мало денег","Не та роль","Не тот домен","Нужен язык","Просто не моё"];
-let lastSwipe=null,reasonT=null;
+let lastSwipe=null,reasonT=null,deckIn=false;
 function learned(){
   const m=marks(),by={};
   for(const k in m){if(!m[k].hidden)continue;const r=m[k].hideReason||"Без причины";const j=jobs.find(x=>x.key===k);(by[r]=by[r]||{n:0,ex:new Set()}).n++;if(j){if(r==="Не та страна")(j.countries[0]&&by[r].ex.add(j.countries[0]));else if(r==="Не тот домен")by[r].ex.add(j.dom.split(/[:,(]/)[0].trim());else by[r].ex.add(j.c);}}
@@ -2476,7 +2674,7 @@ function showReasonBar(key,reason){
 function rowHTML(j){
   const s=effStatus(j),where=j.countries.slice(0,2).join(", ")||(j.t.remote?"Удалёнка":"");
   return `<div class="lrowj ${isArchived(j)?"closed":""}" data-open="${j.key}" role="button" tabindex="0"><div class="cov">${cover(j)}</div>
-  <div class="lmain"><div class="role">${esc(j.role)}</div><div class="co">${esc(j.c)}${where?" · "+esc(where):""}${j.hasSal?" · <b>"+esc(j.sal.replace(/ в месяц| gross| на руки/g,"").slice(0,18))+"</b>":""}</div>
+  <div class="lmain"><div class="role">${esc(j.role)}</div><div class="co">${cw(j.c,where)}${j.hasSal?`<b class="lsal">${esc(salTxt(j))}</b>`:""}</div>
   <div class="ltags">${j.m?`<span>${meter(j.m)}${esc(mlab(j.m))}</span>`:""}${waveOf(j)>=1&&waveOf(j)<9?`<span class="w">${esc(waveName(waveOf(j)))}</span>`:""}${s!=="Новая"?`<span class="s">${esc(STL(s))}</span>`:""}</div></div>
   <div class="lact"><button class="ib ${isFav(j)?"on":""}" data-fav="${j.key}" aria-label="В избранное" aria-pressed="${isFav(j)}">${li("heart",18)}</button>${isHidden(j)?`<button class="ib" data-unhide="${j.key}" aria-label="Вернуть">${li("undo",18)}</button>`:`<button class="ib" data-hide="${j.key}" aria-label="Скрыть">${li("x",18)}</button>`}</div></div>`;
 }
@@ -2484,11 +2682,11 @@ function deckHTML(list){
   const deck=list.filter(j=>!isFav(j)&&effStatus(j)==="Новая"&&!isClosed(j));
   if(!deck.length)return `<div class="empty">${ico("broom",72)}<strong>Лента разобрана!</strong>В избранном ${myJobs().filter(isFav).length}. Новые придут со следующим поиском.<div style="margin-top:18px" class="row" ><button class="btn" data-v="fav">Открыть избранное</button>${lastSwipe?`<button class="btn ghost" data-undo>Вернуть последнюю</button>`:""}</div>${learned().length?`<div style="max-width:420px;margin:24px auto 0;text-align:left">${learnedHTML()}</div>`:""}</div>`;
   const top=deck[0];
-  return `<div class="swipe"><div class="deck" id="deck">${deck.slice(0,3).reverse().map((j,i,arr)=>{const isTop=j===top,depth=arr.length-1-i;return `<article class="dcard ${isTop?"top":""}" data-key="${j.key}" style="--d:${depth}" ${isTop?'tabindex="0" aria-label="'+esc(j.role+", "+j.c)+'"':'aria-hidden="true"'}>
+  return `<div class="swipe"><div class="deck${deckIn&&!reducedMo()?" in":""}" id="deck">${deck.slice(0,3).reverse().map((j,i,arr)=>{const isTop=j===top,depth=arr.length-1-i;return `<article class="dcard ${isTop?"top":""}" data-key="${j.key}" style="--d:${depth}" ${isTop?'tabindex="0" aria-label="'+esc(j.role+", "+j.c)+'"':'aria-hidden="true"'}>
     <div class="cov">${cover(j)}<div class="badge">${j.m?`<span class="pill">${meter(j.m)}${esc(mlab(j.m))}</span>`:""}${waveOf(j)>=1&&waveOf(j)<9?`<span class="pill wave">${esc(waveName(waveOf(j)))}</span>`:""}</div><span class="stamp yes">Хочу</span><span class="stamp no">Не моё</span></div>
-    <div class="dinfo"><h3>${esc(j.role)}</h3><div class="muted">${esc(j.c)}${j.countries[0]?" · "+esc(j.countries.slice(0,2).join(", ")):""}${j.hasSal?" · "+esc(j.sal.slice(0,22)):""}</div><p>${esc(j.why)}</p></div></article>`;}).join("")}</div>
+    <div class="dinfo"><h3>${esc(j.role)}</h3><div class="muted">${cw(j.c,j.countries.slice(0,2).join(", "))}${j.hasSal?`<b class="lsal">${esc(salTxt(j))}</b>`:""}</div><p>${esc(j.why)}</p></div></article>`;}).join("")}</div>
   <div class="dbtns"><button class="db undo" data-undo aria-label="Вернуть последнюю" ${lastSwipe?"":"disabled"}>${li("undo",20)}</button><button class="db no" data-swipe="left" aria-label="Не моё">${li("x",26)}</button><button class="db info" data-open="${top.key}" aria-label="Подробнее">${li("info",20)}</button><button class="db yes" data-swipe="right" aria-label="В избранное">${li("heartf",26)}</button></div>
-  <div class="swhint"><span>← <b>не моё</b></span><span>осталось ${deck.length}</span><span><b>хочу</b> →</span></div></div>`;
+  <div class="swhint"><span class="swk"><kbd>←</kbd>не моё</span><span class="swc"><b>${deck.length}</b>в колоде</span><span class="swk">хочу<kbd>→</kbd></span></div></div>`;
 }
 function commitSwipe(dir){
   const c=$(".dcard.top");if(!c)return;const key=c.dataset.key;try{navigator.vibrate&&navigator.vibrate(10);}catch(e){}
@@ -2524,7 +2722,7 @@ function careerUrl(u){
   }catch(e){return "";}
 }
 let moreOpen=false;
-function shareText(j){const where=j.countries.slice(0,2).join(", ")||(j.t.remote?"Удалёнка":"");return [`${j.role} в ${j.c}`,[where,j.hasSal?j.sal:"",j.en?"английский "+j.en:""].filter(Boolean).join(" · "),safeUrl(j.url),"","Нашлась в Блипе, радаре вакансий"].filter((x,i)=>x||i===3).join("\n");}
+function shareText(j){const where=j.countries.slice(0,2).join(", ")||(j.t.remote?"Удалёнка":"");return [`${j.role} в ${j.c}`,[where,j.hasSal?j.sal:"",j.en?"Английский "+j.en:""].filter(Boolean).join("\n"),safeUrl(j.url),"","Нашлась в Блипе, радаре вакансий"].filter((x,i)=>x||i===3).join("\n");}
 let shareOpen=false;
 function renderJob(){
   const j=jobs.find(x=>x.key===openKey);if(!j)return "";
@@ -2544,14 +2742,14 @@ function renderJob(){
     ${j.why?`<div class="jwhy"><h4>Почему подходит</h4><p>${esc(j.why)}</p><button class="lnk" id="similar" data-key="${j.key}">Похожие вакансии →</button></div>`:`<div class="jwhy plain"><button class="lnk" id="similar" data-key="${j.key}">Похожие вакансии →</button></div>`}
     ${w>=1&&w<9?`<div class="wavebox"><b>Поймана ${["первым","вторым","третьим"][w]||"дополнительным"} поиском в ${hhmm(j.found)}</b><span>С одним утренним поиском пришла бы только завтра.</span></div>`:""}
     <section class="jsec"><h3>Мой отклик</h3>
-      <div class="jlab"><span>Статус</span><small>+10 за отклик · +30 за собеседование · +100 за оффер</small></div>
+      <div class="jlab"><span>Статус</span><small>+10 за отклик, +30 за собеседование, +100 за оффер</small></div>
       <div class="stpick">${STATUSES.filter(x=>x!=="Не подходит"&&x!=="Отказ").map(x=>`<button data-st="${esc(x)}" aria-pressed="${x===s}">${esc(STL(x))}</button>`).join("")}</div>
       <div class="jlab"><span>Сопроводительное письмо</span></div>
-      ${mk.letter?`<div class="letter" id="letter">${esc(mk.letter)}</div><div class="row jrow"><button class="btn ghost" data-copy="letter">Скопировать</button></div>`:`<div class="letter muted" id="letter">Напишем письмо под эту вакансию по твоему резюме.</div><div class="row jrow"><button class="btn ink" id="mkletter" data-key="${j.key}">Написать · <i class="coin"></i> 25</button></div>`}
+      ${mk.letter?`<div class="letter" id="letter">${esc(mk.letter)}</div><div class="row jrow"><button class="btn ghost" data-copy="letter">Скопировать</button></div>`:`<div class="letter muted" id="letter">Напишем письмо под эту вакансию по твоему резюме.</div><div class="row jrow"><button class="btn ink" id="mkletter" data-key="${j.key}">Написать ${cost(25)}</button></div>`}
       <div class="jlab"><label for="note">Заметка</label><small id="saved">${db?"":"Сохраняется только в этом браузере"}</small></div>
       <textarea class="f" id="note" placeholder="Рекрутер, дата созвона, вопросы, ожидания по деньгам">${esc(mk.note||"")}</textarea>
     </section>
-    ${isClosed(j)?"":`<details class="more" id="more" ${moreOpen?"open":""}><summary>Ссылка не открывается?</summary><div class="deadbox">${ico("ghost",44)}<div><b>Пустая страница или 404</b><div class="small muted">Отметь, и вакансия уйдёт в архив.</div><div class="row" style="margin-top:10px"><button class="btn ink" id="deadbtn" data-key="${j.key}">Вакансия мертва · <i class="coin"></i> +3</button></div></div></div><div class="row alt">${cu?`<a class="chip" href="${esc(cu)}" target="_blank" rel="noopener">Все вакансии ${esc(j.c.slice(0,24))} ↗</a>`:""}<a class="chip" href="https://www.google.com/search?q=${encodeURIComponent(j.c+" "+j.role+" careers")}" target="_blank" rel="noopener">Найти в Google ↗</a></div></details>`}
+    ${isClosed(j)?"":`<details class="more" id="more" ${moreOpen?"open":""}><summary>Ссылка не открывается?</summary><div class="deadbox">${ico("ghost",44)}<div><b>Пустая страница или 404</b><div class="small muted">Отметь, и вакансия уйдёт в архив.</div><div class="row" style="margin-top:10px"><button class="btn ink" id="deadbtn" data-key="${j.key}">Вакансия мертва ${cost("+3")}</button></div></div></div><div class="row alt">${cu?`<a class="chip" href="${esc(cu)}" target="_blank" rel="noopener">Все вакансии ${esc(j.c.slice(0,24))} ↗</a>`:""}<a class="chip" href="https://www.google.com/search?q=${encodeURIComponent(j.c+" "+j.role+" careers")}" target="_blank" rel="noopener">Найти в Google ↗</a></div></details>`}
     ${isHidden(j)?`<div class="warn">Скрыта${mk.hideReason?": "+esc(mk.hideReason.toLowerCase()):""}. <button class="lnk" data-unhide="${j.key}">Вернуть в ленту</button></div>`:isClosed(j)?"":`<details class="more"><summary>Не подходит? Скрыть с причиной</summary><div class="chips hidebox">${REASONS.map(r=>`<button class="chip" data-hide="${j.key}" data-r="${esc(r)}">${esc(r)}</button>`).join("")}</div></details>`}
   </div>`,"job");
 }
@@ -2576,9 +2774,9 @@ async function makeLetter(key,btn){
 /* Резюме: шторка «Резюме и портфолио» (вкладки Резюме и Разбор) */
 function resumeForm(){
   const p=P();
-  return `<label class="drop" id="drop"><input type="file" id="cv" accept=".pdf,.docx,.txt,.md,.rtf,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain"><b>${p.resume?"Заменить резюме":"Загрузить резюме"}</b><span class="small muted">PDF, Word или текстовый файл</span>${p.resume?`<div class="ok small" style="margin-top:6px">${esc(p.resume.name)} · ${plural(p.resume.text.length,"символ","символа","символов")}</div>`:""}</label>
+  return `<label class="drop" id="drop"><input type="file" id="cv" accept=".pdf,.docx,.txt,.md,.rtf,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain"><b>${p.resume?"Заменить резюме":"Загрузить резюме"}</b><span class="small muted">PDF, Word или текстовый файл</span>${p.resume?`<div class="ok small" style="margin-top:6px">${esc(p.resume.name)}, ${plural(p.resume.text.length,"символ","символа","символов")}</div>`:""}</label>
   <label class="l" for="pf">Ссылка на портфолио</label><input class="f" id="pf" type="url" inputmode="url" placeholder="https://behance.net/…" value="${esc(p.portfolio)}">
-  <label class="drop" style="margin-top:10px;padding:14px"><input type="file" id="pffile" accept=".pdf,application/pdf"><b style="font-size:15px">${p.portfolioText?"Портфолио PDF загружено · заменить":"Или PDF портфолио"}</b></label>
+  <label class="drop" style="margin-top:10px;padding:14px"><input type="file" id="pffile" accept=".pdf,application/pdf"><b style="font-size:15px">${p.portfolioText?"Портфолио PDF загружено, заменить":"Или PDF портфолио"}</b></label>
   <div class="msg" id="cvmsg"></div>`;
 }
 let rtab="cv";
@@ -2587,7 +2785,7 @@ function renderResume(){
   const tabs=`<div class="seg ptabs" role="group" aria-label="Раздел">${[["cv","Резюме"],["fb","Разбор"]].map(([k,l])=>`<button data-rtab="${k}" aria-pressed="${rtab===k}">${l}</button>`).join("")}</div>`;
   const body=rtab==="cv"?`${resumeForm()}${p.resume?`<div class="row" style="margin-top:16px"><button class="btn" id="fbgo">${p.feedback?"Обновить разбор":"Получить разбор"}</button></div>`:""}`
     :`<div id="fbout">${p.feedback?fbHTML(p.feedback):`<div class="panel fbe"><b>${p.resume?"Разбора ещё нет":"Сначала загрузи резюме"}</b><span class="muted">${p.resume?"Покажу, что уже сильно и что поправить, глазами рекрутера.":"Разбор делается по резюме."}</span></div>`}</div>
-    <div class="row" style="margin-top:16px">${p.resume?`<button class="btn" id="fbgo">${p.feedback?"Обновить разбор":"Получить разбор"}</button><button class="btn ghost" id="deep">Глубокий разбор · <i class="coin"></i> 80</button>`:`<button class="btn" data-rtab="cv">Загрузить резюме</button>`}</div>`;
+    <div class="row" style="margin-top:16px">${p.resume?`<button class="btn" id="fbgo">${p.feedback?"Обновить разбор":"Получить разбор"}</button><button class="btn ghost" id="deep">Глубокий разбор ${cost(80)}</button>`:`<button class="btn" data-rtab="cv">Загрузить резюме</button>`}</div>`;
   return sheetWrap(`<h2>Резюме и портфолио</h2>${tabs}${body}`,"tabbed");
 }
 /* Резюме: чтение PDF, .docx и текста */
@@ -2694,7 +2892,7 @@ async function runFeedback(deep){
 let ptab="progress";
 function renderProfile(){
   const e=economy(),p=P(),code="invite-"+hash(acc+(p.name||"x")).slice(1,7);
-  const accBtn=(a,lab,sub)=>{const pr=profs[a],ea=economy(a);return `<button class="acc" data-acc="${a}" aria-pressed="${acc===a}"><span class="row"><span class="av fc">${faceSVG(faceSeed(pr,a),30)}</span><b>${lab}</b></span><small>${esc(pr.name||sub)} · ${ea.coins} монет</small></button>`;};
+  const accBtn=(a,lab,sub)=>{const pr=profs[a],ea=economy(a);return `<button class="acc" data-acc="${a}" aria-pressed="${acc===a}"><span class="row"><span class="av fc">${faceSVG(faceSeed(pr,a),30)}</span><b>${lab}</b></span><small>${esc(pr.name||sub)}, ${ea.coins} монет</small></button>`;};
   const tabs=`<div class="seg ptabs" role="group" aria-label="Раздел профиля">${[["progress","Прогресс"],["shop","Магазин"],["friends","Друзья"]].map(([k,l])=>`<button data-ptab="${k}" aria-pressed="${ptab===k}">${l}</button>`).join("")}</div>`;
   const pct=e.to?Math.round((e.xp-e.from)/(e.to-e.from)*100):100,next=e.to?LEVELS[e.li+1][1]:"";
   let body="";
@@ -2705,20 +2903,20 @@ function renderProfile(){
     <button class="lvinv" data-ptab="friends">${ico("gift",40)}<span><b>Позови друга в Блип</b><small>+50 монет тебе и другу</small></span><span class="go">${li("arrow",16)}</span></button></div>
     ${searchHistory(P())}
     <h3 class="sh">Ачивки ${e.unlocked.length} из ${ACH.length}</h3>
-    <div class="achs">${ACH.map(a=>{const on=e.unlocked.includes(a);return `<div class="ach ${on?"on":""}"><span class="ic">${medal(a[1],on)}</span><b>${esc(a[2])}</b><span>${esc(a[3])} · +${a[4]}</span></div>`;}).join("")}</div>
+    <div class="achs">${ACH.map(a=>{const on=e.unlocked.includes(a);return `<div class="ach ${on?"on":""}"><span class="ic">${medal(a[1],on)}</span><b>${esc(a[2])}</b><span>${esc(a[3])}, +${a[4]}</span></div>`;}).join("")}</div>
     <h3 class="sh">Настройки</h3><div class="row"><button class="btn ghost" data-sheet="resume">Резюме</button><button class="btn ghost" data-sheet="countries">Должности и страны</button><button class="btn ghost" data-sheet="schedule">Автопоиск</button><button class="btn ghost" id="reonb">Знакомство заново</button></div>
     <h3 class="sh">Аккаунт</h3><div class="accs">${accBtn("personal","Личный","Катерина")}${accBtn("test","Тестовый","Новый пользователь")}</div>${acc==="test"?`<div class="row" style="margin-top:10px"><button class="btn ghost" id="wipe">Сбросить тестовый</button></div>`:""}`;
   else if(ptab==="shop")body=`<div class="between" style="margin-top:4px"><span class="small muted">Монетки дают за отклики, собеседования, офферы, ачивки и друзей</span><span class="price"><i class="coin"></i>${e.coins}</span></div>
   <h3 class="sh">Скины радара</h3><div class="shop">${SKINS.map(([id,name,desc,price])=>{const own=(p.owned||[]).includes(id);return `<div class="item"><span class="sw">${skinIco(id)}</span><div><b>${esc(name)}</b><span>${esc(desc)}</span></div>${p.skin===id?`<span class="small ok">Применён</span>`:own?`<button class="chip" data-skin="${id}">Применить</button>`:`<button class="chip" data-buy="${id}" data-price="${price}"><i class="coin"></i>${price}</button>`}</div>`;}).join("")}</div>
   <h3 class="sh">Полезное</h3><div class="shop">
-    <div class="item"><span class="sw">${ico("bolt",52)}</span><div><b>Буст радара</b><span>Поиск без ожидания 10 минут${p.boosts?` · в запасе ${p.boosts}`:""}</span></div><button class="chip" data-buy="boost" data-price="40"><i class="coin"></i>40</button></div>
+    <div class="item"><span class="sw">${ico("bolt",52)}</span><div><b>Буст радара</b><span>Поиск без ожидания 10 минут${p.boosts?`, в запасе ${p.boosts}`:""}</span></div><button class="chip" data-buy="boost" data-price="40"><i class="coin"></i>40</button></div>
     <div class="item"><span class="sw">${ico("lens",52)}</span><div><b>Глубокий разбор резюме</b><span>Правки с примерами строк</span></div><button class="chip" data-sheet="resume" data-rt="fb"><i class="coin"></i>80</button></div>
     <div class="item"><span class="sw">${ico("mail",52)}</span><div><b>Сопроводительное письмо</b><span>Покупается в карточке вакансии</span></div><span class="price"><i class="coin"></i>25</span></div>
   </div>`;
   else body=`<div class="fhint">${ico("gift",56)}<div><b>+50 монет за друга</b><div class="small muted">Другу +50 сразу, тебе +50, когда друг пройдёт знакомство.</div></div></div>
   <div class="row" style="margin-top:14px"><input class="f" readonly value="${esc(APP_URL+"#"+code)}" aria-label="Ссылка-приглашение" style="flex:1 1 220px"><button class="btn" data-copy="invite" data-code="${code}">Скопировать</button></div>
   <form class="row" id="invform" style="margin-top:10px"><input class="f" id="invname" maxlength="40" placeholder="Имя друга, чтобы не забыть" style="flex:1 1 200px"><button class="btn ghost" type="submit">Добавить</button></form>
-  <div class="minis">${(p.invites||[]).map((x,i)=>`<div class="mini" style="grid-template-columns:auto 1fr auto;cursor:default"><span class="av fc">${faceSVG("friend"+x.name,36)}</span><div><div class="role">${esc(x.name)}</div><div class="co">${x.joined?"Уже в Блипе · +50":"Знакомство ещё впереди"}</div></div>${!x.joined&&acc==="test"?`<button class="chip" data-join="${i}">Тест: пришёл</button>`:""}</div>`).join("")}</div>`;
+  <div class="minis">${(p.invites||[]).map((x,i)=>`<div class="mini" style="grid-template-columns:auto 1fr auto;cursor:default"><span class="av fc">${faceSVG("friend"+x.name,36)}</span><div><div class="role">${esc(x.name)}</div><div class="co">${x.joined?"Уже в Блипе, +50":"Знакомство ещё впереди"}</div></div>${!x.joined&&acc==="test"?`<button class="chip" data-join="${i}">Тест: пришёл</button>`:""}</div>`).join("")}</div>`;
   const head=`<div class="phead"><button class="av fc xl" id="reface" aria-label="Новая мордочка" title="Новая мордочка">${faceSVG(faceSeed(p),60)}</button><div><b>${esc(p.name||"Без имени")}</b><small>${acc==="test"?"Тестовый аккаунт":"Личный аккаунт"}</small></div><button class="chip" id="reface2">${li("shuffle",16)}Новая мордочка</button></div>`;
   return sheetWrap(`<h2>Профиль</h2>${head}${tabs}${body}`,"tabbed");
 }
@@ -2751,12 +2949,15 @@ const seededShuffle=(a,seed)=>{const r=rng(seed),b=[...a];for(let i=b.length-1;i
 const cookieOpen=()=>P().cookieDay===today();
 const cookieText=n=>seededShuffle(COOKIE,acc+"ck"+today())[(Math.max(1,n||1)-1)%COOKIE.length];
 function openCookie(){const p=P();if(p.cookieDay!==today()){p.cookieDay=today();p.cookieN=1;saveProf();}mg.ckAnim=true;}
-const cookieSVG=(sz=30)=>`<svg width="${sz}" height="${Math.round(sz*.8)}" viewBox="0 0 40 32" aria-hidden="true"><path d="M19.6 10.4l9.8-7.2 1.7 2.4-9.6 7.1z" fill="#fff" stroke="#071338" stroke-width="1.1" stroke-linejoin="round"/><path d="M3.5 21C3 11.8 10.6 5.4 19.6 6.6 28.6 7.8 36.6 14.4 36.5 23 31.2 19 24.6 19.6 20.6 25.8 16.6 20.4 9.6 18.6 3.5 21z" fill="#F6C25B" stroke="#071338" stroke-width="1.4" stroke-linejoin="round"/><path d="M20.6 25.8C19.8 19.4 16.4 13.8 11.4 11" fill="none" stroke="#071338" stroke-width="1.2" stroke-linecap="round"/><circle cx="29" cy="14" r="1.1" fill="#C27A1E"/><circle cx="12.4" cy="18" r="1" fill="#C27A1E"/></svg>`;
+/* fortune cookie, drawn for Блип: closed with a slip, or broken in two halves */
+const CKB="M12 72C6 46 30 22 60 22 90 22 114 46 108 72 102 77 93 76 86 70 79 62 67 60 60 68 53 60 41 62 34 70 27 76 18 77 12 72z";
+const cookieSVG=(sz=30)=>`<svg class="ckv" width="${sz}" height="${Math.round(sz*.84)}" viewBox="0 0 120 100" aria-hidden="true"><g transform="rotate(-12 60 55)"><path d="${CKB}" fill="#FFC75A"/><path d="M60 68C67 60 79 62 86 70 93 76 102 77 108 72 111 60 108 49 101 40 98 55 84 58 74 57 67 59 62 63 60 68z" fill="#F0A53A"/><path d="M12 72C18 77 27 76 34 70 41 62 53 60 60 68 53 61 43 62 36 69 30 75 19 76 12 72z" fill="#D9822A"/><path d="M60 68C67 60 79 62 86 70 93 76 102 77 108 72 101 76 90 75 84 69 78 62 67 61 60 68z" fill="#D9822A"/><path d="M60 62 99 79l-3.6 8L57 70.4z" fill="#fff" stroke="#071338" stroke-width="2.2" stroke-linejoin="round"/><path d="M72 72.6l17 7.4" stroke="#FF6FAE" stroke-width="2.6" stroke-linecap="round"/><path d="M60 68C56 58 49 50 38 46" fill="none" stroke="#071338" stroke-width="2.4" stroke-linecap="round"/><path d="M60 68C63 60 68 54 76 50" fill="none" stroke="#071338" stroke-width="2" stroke-linecap="round" opacity=".5"/><path d="M24 48c5-11 15-18 28-20" fill="none" stroke="#FFF1C9" stroke-width="4.5" stroke-linecap="round"/><circle cx="32" cy="56" r="1.8" fill="#D9822A"/><circle cx="76" cy="40" r="1.4" fill="#D9822A"/><circle cx="92" cy="55" r="1.6" fill="#C46F1E"/><path d="${CKB}" fill="none" stroke="#071338" stroke-width="2.6" stroke-linejoin="round"/></g><path d="M106 8l1.7 4.6 4.6 1.4-4.6 1.6-1.7 4.4-1.7-4.4-4.6-1.6 4.6-1.4z" fill="#C9F04B"/><path d="M14 10l1 2.8 2.8 1-2.8 1-1 2.8-1-2.8-2.8-1 2.8-1z" fill="#fff"/></svg>`;
+const cookieHalves=(sz=150)=>`<svg class="ckv ckh" width="${sz}" height="${Math.round(sz*.84)}" viewBox="0 0 120 100" aria-hidden="true" style="overflow:visible"><g transform="rotate(-12 60 55)"><g class="ckhl"><path d="M60 68C58 54 58 38 60 22 30 22 6 46 12 72 18 77 27 76 34 70 41 62 53 60 60 68z" fill="#FFC75A"/><path d="M12 72C18 77 27 76 34 70 41 62 53 60 60 68 53 61 43 62 36 69 30 75 19 76 12 72z" fill="#D9822A"/><path d="M24 48c5-11 15-18 28-20" fill="none" stroke="#FFF1C9" stroke-width="4.5" stroke-linecap="round"/><circle cx="32" cy="56" r="1.8" fill="#D9822A"/><path d="M60 68C58 54 58 38 60 22 30 22 6 46 12 72 18 77 27 76 34 70 41 62 53 60 60 68z" fill="none" stroke="#071338" stroke-width="2.6" stroke-linejoin="round"/></g><g class="ckhr"><path d="M60 68C58 54 58 38 60 22 90 22 114 46 108 72 102 77 93 76 86 70 79 62 67 60 60 68z" fill="#FFC75A"/><path d="M60 68C67 60 79 62 86 70 93 76 102 77 108 72 111 60 108 49 101 40 98 55 84 58 74 57 67 59 62 63 60 68z" fill="#F0A53A"/><path d="M60 68C67 60 79 62 86 70 93 76 102 77 108 72 101 76 90 75 84 69 78 62 67 61 60 68z" fill="#D9822A"/><circle cx="92" cy="55" r="1.6" fill="#C46F1E"/><path d="M60 68C58 54 58 38 60 22 90 22 114 46 108 72 102 77 93 76 86 70 79 62 67 60 60 68z" fill="none" stroke="#071338" stroke-width="2.6" stroke-linejoin="round"/></g></g></svg>`;
 function cookieHTML(where){const p=P(),open=cookieOpen(),a=mg.ckAnim&&open;
-  return `<button class="ck ${open?"open":"idle"} ${a?"crack":""}" style="animation-delay:${-(Date.now()%4500)/1000}s" ${open?'tabindex="-1" aria-hidden="true"':`data-ckopen aria-label="Открыть печеньку"`}><i class="ckl"></i><i class="ckr"></i></button>
+  return `<button class="ck ${open?"open":"idle"} ${a?"crack":""}" style="animation-delay:${-(Date.now()%4500)/1000}s" ${open?'tabindex="-1" aria-hidden="true"':`data-ckopen aria-label="Открыть печеньку"`}>${open?cookieHalves(150):cookieSVG(150)}</button>
     <p class="ckt ${a?"pop":""} ${open?"":"hint"}">${open?esc(cookieText(p.cookieN)):"Нажми на печеньку"}</p>
-    ${open?`<button class="btn ghost ckmore" data-ckmore>Ещё одна · 1 <i class="coin"></i></button>`:""}`;}
-function renderCookieSheet(){return sheetWrap(`<h2>Печенька дня</h2><div class="ckpop">${cookieHTML("pop")}</div><p class="small muted ckfoot">Это шутка, а не прогноз 🙂</p>`,"cookie");}
+    ${open?`<button class="btn ghost ckmore" data-ckmore>Ещё одна ${cost(1)}</button>`:""}`;}
+function renderCookieSheet(){return sheetWrap(`<h2>Печенька дня</h2><div class="ckpop">${cookieHTML("pop")}</div>`,"cookie");}
 /* ---------- tarot art: own cards in the spirit of an old printed deck ---------- */
 const TI="#071338",TPA="#F4EEDD",TY="#FFD166",TL="#C9F04B",TV="#B9A6FF",TP="#FF6FAE",TB="#96C8FF",TW="#FFFFFF";
 const tS=(w=1.5)=>`stroke="${TI}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"`;
@@ -3056,7 +3257,7 @@ function renderMagic(){
   const zt=mg.zt||"day",za=mg.zanim?"anim":"",zword=pct>=88?"Сильный день":pct>=76?"Хороший день":"Спокойный день",zdl=(d=>d[0].toUpperCase()+d.slice(1))(new Date().toLocaleDateString("ru-RU",{weekday:"long",day:"numeric",month:"long"})),zi=["day","week","month"].indexOf(zt);
   const picker=`<div class="chips zs">${SIGNS.map((x,k)=>`<button class="chip" data-zs="${x}" aria-pressed="${sign===x}"><i>${SIGNG[k]}</i>${x}</button>`).join("")}</div>`;
   return `<div class="wrap mgrid">
-  <section class="mhero">${magicStars()}<button class="mhcook ${cookieOpen()?"done":""}" id="mhcook" aria-label="Печенька дня"><span class="mcs" style="animation-delay:${-(Date.now()%5000)/1000}s">${cookieSVG(64)}</span><em>${cookieOpen()?"Печенька дня":"Открой меня"}</em></button><h2>Магия</h2><p>Перерыв между откликами: таро, гороскоп, шар и печенька.</p></section>
+  <section class="mhero">${magicStars()}<h2>Магия</h2><p>Перерыв между откликами и полезными делами</p></section>
   <section class="mcard tarot"><div class="mh"><div><b>Таро</b><span>Выбери вопрос или задай свой, потом открывай карты по одной</span></div></div>
     <div class="chips tqs" role="group" aria-label="Вопрос">${TQ.map((q,k)=>`<button class="chip" data-tq="${k}" aria-pressed="${mg.tq===k}">${q[0]}</button>`).join("")}</div>
     <label class="tqf"><input id="tqin" type="text" maxlength="80" autocomplete="off" placeholder="Или задай свой вопрос" value="${esc(mg.tqText||"")}" aria-label="Свой вопрос"></label>
@@ -3095,7 +3296,7 @@ function renderOnb(){
   else if(onbStep===1)h=`<h2>Резюме</h2><p class="muted">По нему радар понимает, что искать. Портфолио по желанию.</p>${resumeForm()}`;
   else if(onbStep===2)h=`<h2>Разбор резюме</h2><p class="muted">Что уже сильно и что поправить, глазами рекрутера.</p><div id="fbout">${p.feedback?fbHTML(p.feedback):`<div class="panel">${p.resume?"Читаю резюме…":"Резюме не загружено, разбор пропускаем. Вернуться к нему можно в профиле."}</div>`}</div>`;
   else if(onbStep===3)h=`<h2>Что и где ищем</h2><p class="muted">Можно выбрать несколько должностей и стран.</p>${rolesBlock()}<label class="l">Страны</label>${countryGrid(p.countries||[])}`;
-  else h=`<div style="text-align:center"><div class="radar ${esc(p.skin)}" style="width:min(300px,70vw);margin:10px auto 30px">${radarSVG(true)}${beam()}</div><h2>Всё готово${p.name?", "+esc(p.name):""}</h2><p class="muted">${plural((p.countries||[]).length,"страна","страны","стран")}${p.resume?" · резюме загружено":""}</p></div>`;
+  else h=`<div style="text-align:center"><div class="radar ${esc(p.skin)}" style="width:min(300px,70vw);margin:10px auto 30px">${radarSVG(true)}${beam()}</div><h2>Всё готово${p.name?", "+esc(p.name):""}</h2><p class="muted">${plural((p.countries||[]).length,"страна","страны","стран")}${p.resume?", резюме загружено":""}</p></div>`;
   const next=onbStep===4?`<button class="btn big" id="onbgo">Включить радар</button>`:`<button class="btn big" id="onbnext">${onbStep===1&&!P().resume?"Пропустить":"Дальше"}</button>`;
   O.innerHTML=`<div class="in"><div class="row" style="justify-content:space-between"><span class="logo"><span>Знакомство</span></span><span class="small muted">${acc==="test"?"Тестовый аккаунт":"Личный аккаунт"}</span></div>${dots}${h}<div class="nav">${onbStep?`<button class="btn ghost" id="onbback">Назад</button>`:"<span></span>"}${next}</div></div>`;
   if(onbStep===2&&p.resume&&!p.feedback)runFeedback(false);
@@ -3117,8 +3318,8 @@ const GAME_MS=9000,GAME_PER=10,GAME_DAY_CAP=10,CARD_MS=2600;
 let game=null,popKey="";
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 /* game 2 «Скам или норм»: real red flags of fake vacancies vs normal ones. [text, 1 = scam] */
-const SCAM=[["Дизайнер · $8 000 за 2 часа в день, опыт не нужен",1],["Оплати обучение 15 000 ₽, и оффер твой",1],["HR просит паспорт и номер карты до созвона",1],["Тестовое: бесплатно перерисовать всё приложение",1],["Lead Designer · полгода стажировки без оплаты",1],["Зарплата в крипте, без договора, пиши в личку",1],["Junior · опыт от 7 лет и 15 инструментов",1],["Оффер без собеседования, нужен код из СМС",1],
- ["Product Designer · вилка €4–5k, 3 этапа интервью",0],["Senior UX · релокация в Лимасол, помощь с визой",0],["Lead Designer · удалёнка, договор, ДМС",0],["Тестовое на 3–4 часа или разбор кейса из портфолио",0],["Product Designer · финтех, английский B1+, гибрид",0],["Head of Design · команда из 6 дизайнеров",0],["UX Researcher · вилка в вакансии, оплачиваемый отпуск",0],["Senior Designer · удалёнка из любой страны, $5–6k",0]];
+const SCAM=[["Дизайнер: $8 000 за 2 часа в день, опыт не нужен",1],["Оплати обучение 15 000 ₽, и оффер твой",1],["HR просит паспорт и номер карты до созвона",1],["Тестовое: бесплатно перерисовать всё приложение",1],["Lead Designer: полгода стажировки без оплаты",1],["Зарплата в крипте, без договора, пиши в личку",1],["Junior: опыт от 7 лет и 15 инструментов",1],["Оффер без собеседования, нужен код из СМС",1],
+ ["Product Designer: вилка €4–5k, 3 этапа интервью",0],["Senior UX: релокация в Лимасол, помощь с визой",0],["Lead Designer: удалёнка, договор, ДМС",0],["Тестовое на 3–4 часа или разбор кейса из портфолио",0],["Product Designer: финтех, английский B1+, гибрид",0],["Head of Design: команда из 6 дизайнеров",0],["UX Researcher: вилка в вакансии, оплачиваемый отпуск",0],["Senior Designer: удалёнка из любой страны, $5–6k",0]];
 function popText(el,t,bad){const r=el.parentElement;if(!r)return;const f=document.createElement("span");f.className="popf"+(bad?" bad":"");f.textContent=t;f.style.left=el.style.left||"50%";f.style.top=el.style.top||"24%";r.appendChild(f);setTimeout(()=>f.remove(),800);}
 function gameScore(){const g=$("#gs");if(g&&game)g.textContent=game.score;}
 function scoreHit(ok,el){if(!game)return;if(ok){game.score++;popText(el,"+1");}else{game.score=Math.max(0,game.score-1);popText(el,"−1",true);}gameScore();}
@@ -3189,8 +3390,8 @@ document.addEventListener("click",async e=>{
   if(b=T("[data-reason]")){setReason(b.dataset.key,b.dataset.reason);return;}
   if(b=T("[data-hide]")){e.stopPropagation();const k=b.dataset.hide,r=b.dataset.r||"";if(sheet==="job"){closeSheet();}hideJob(k,r);return;}
   if(b=T("[data-unhide]")){e.stopPropagation();unhide(b.dataset.unhide);return;}
-  if(b=T("[data-lay]")){if(st.layout===b.dataset.lay)return;const vt=!!document.startViewTransition&&!reducedMo();if(vt)vtCards();st.layout=b.dataset.lay;saveUI();smooth(()=>{render();if(vt)vtCards();},()=>{vtClear();revealDeck();});return;}
-  if(b=T("[data-fav]")){e.stopPropagation();const k=b.dataset.fav;saveMark(k,{fav:!(marks()[k]||{}).fav});return;}
+  if(b=T("[data-lay]")){if(st.layout===b.dataset.lay)return;st.layout=b.dataset.lay;saveUI();deckIn=st.layout==="swipe";render();revealDeck();return;}
+  if(b=T("[data-fav]")){e.stopPropagation();const k=b.dataset.fav,on=!(marks()[k]||{}).fav;saveMark(k,{fav:on});if(on)document.querySelectorAll(`[data-fav="${CSS.escape(k)}"]`).forEach(x=>x.classList.add("pop"));return;}
   if(b=T("[data-open]")){const k=b.dataset.open;openKey=k;openSheet("job");if(!(marks()[k]||{}).seen)saveMark(k,{seen:1});return;}
   if(T("[data-close]")){if(sheet==="resume")grabResume(),saveProf();closeSheet();render();return;}
   if(b=T("[data-tab]")){tab=b.dataset.tab;saveUI();render();window.scrollTo(0,0);return;}
@@ -3259,7 +3460,7 @@ document.addEventListener("click",async e=>{
   if(T("#refresh")){if(Date.now()-refAt<8000)return;refAt=Date.now();loadLive(true);return;}
 });
 let refAt=0;
-document.addEventListener("toggle",e=>{if(e.target&&e.target.id==="more")moreOpen=e.target.open;},true);
+document.addEventListener("toggle",e=>{if(e.target&&e.target.id==="more")moreOpen=e.target.open;if(e.target&&e.target.classList&&e.target.classList.contains("fmx"))st.fmore=e.target.open;},true);
 document.addEventListener("submit",e=>{
   e.preventDefault();
   if(e.target.id==="roleform"){const v=$("#rolein").value.trim().slice(0,60);if(!v)return;const p=P();p.roles=[...new Set([...(p.roles||[]),v])];saveProf();if(sheet)renderSheet();else renderOnb();render();return;}

@@ -56,7 +56,6 @@ function cover(j){
   else if(kind===2){for(let y=0;y<9;y++)for(let x=0;x<12;x++){const r=3+((x+y)%4)*3*rnd()+(x/12)*9;g+=`<circle cx="${x*36+18}" cy="${y*36+12}" r="${r.toFixed(1)}" fill="${(x+y)%5?a:b}"/>`;}}
   else if(kind===3){g+=`<circle cx="${rnd()*400}" cy="320" r="${180+rnd()*60}" fill="${a}"/><circle cx="${rnd()*400}" cy="-30" r="${110+rnd()*50}" fill="${b}"/><rect x="${rnd()*300}" y="${40+rnd()*120}" width="${80+rnd()*80}" height="${80+rnd()*80}" fill="${bg}" stroke="${ink}" stroke-width="3" transform="rotate(${rnd()*40-20} 200 150)"/>`;}
   else{for(let i=0;i<5;i++)g+=`<rect x="${-20+i*30}" y="${-20+i*30}" width="${440-i*60}" height="${340-i*60}" rx="${40+i*20}" fill="${i%2?a:b}" opacity="${i%2?1:.9}"/>`;}
-  const ini=initials(j.c);const fs=ini.length>2?74:104;
-  return `<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="300" fill="${bg}"/>${g}<text x="22" y="282" font-family="Unbounded,sans-serif" font-weight="700" font-size="${fs}" fill="${ink}" letter-spacing="-4" style="paint-order:stroke;stroke:${bg};stroke-width:10px">${esc(ini)}</text></svg>`;
+  return `<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="300" fill="${bg}"/>${g}</svg>`;
 }
 

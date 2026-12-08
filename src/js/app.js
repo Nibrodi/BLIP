@@ -10,11 +10,25 @@ function render(){
   document.querySelectorAll(".tab").forEach(b=>b.setAttribute("aria-pressed",b.dataset.tab===tab));
   $(".tabs").dataset.t=tab;document.body.classList.toggle("rt",tab==="radar");const prevTab=shownTab,moved=shownTab&&shownTab!==tab;shownTab=tab;
   const ae=document.activeElement,fid=ae&&ae.id&&$("#main").contains(ae)?ae.id:null,pos=fid&&ae.selectionStart;
+  const keepS=moved?[]:[".rright",".hscroll",".mrow",".rtabs"].map(q=>{const el=$("#main "+q);return el?[q,el.scrollTop,el.scrollLeft]:null;}).filter(Boolean);
+  if(moved&&tab==="found")deckIn=true;
   $("#main").innerHTML=tab==="radar"?renderRadar():tab==="magic"?renderMagic():renderFound();
+  deckIn=false;
+  keepS.forEach(([q,t,l])=>{const el=$("#main "+q);if(el){el.scrollTop=t;el.scrollLeft=l;}});
   if(moved){const m=$("#main");m.classList.remove("in-l","in-r");void m.offsetWidth;const TO={radar:0,found:1,magic:2};m.classList.add((TO[tab]||0)>(TO[prevTab]||0)?"in-r":"in-l");}
   if(fid){const n=document.getElementById(fid);if(n){n.focus();try{n.setSelectionRange(pos,pos);}catch(x){}}}
+  floatCookie();
   if(sheet&&sheet!=="resume"&&sheet!=="countries")renderSheet();
   checkAch();
+}
+/* Magic: the fortune cookie floats over the whole section, bottom right */
+function floatCookie(){
+  let fc=$("#mhcook");
+  if(tab!=="magic"){if(fc)fc.remove();return;}
+  if(!fc){fc=document.createElement("button");fc.id="mhcook";fc.setAttribute("aria-label","Печенька дня");document.body.appendChild(fc);}
+  const done=cookieOpen(),ph=t=>-(Date.now()%t)/1000+"s";
+  fc.className="fcook"+(done?" done":"");
+  fc.innerHTML=`<span class="mcs" style="animation-delay:${ph(3600)}"><span class="mcw" style="animation-delay:${ph(5000)}">${cookieSVG(84)}</span></span><em>${done?"Печенька дня":"Открой меня"}</em>`;
 }
 function switchAcc(a){if(a===acc)return;acc=a;saveUI();closeSheet();qResults=null;busy="";onbStep=0;render();renderOnb();toast(a==="test"?"Тестовый аккаунт":"Личный аккаунт");}
 

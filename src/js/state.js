@@ -66,7 +66,7 @@ const DEF={
 let acc="personal",profs={},marksBy={personal:{},test:{}},jobs=[],db=null,mcp=null,sampleFn=null;
 let shownTab="",source="snap",syncAt=null,syncErr="",tab="radar",sheet=null,openKey=null,onbStep=0,scanning=false,busy="";
 let peek="",lastRun=null,runTimers=[],qResults=null,qText="",retried=false,inviteFrom="";
-const st={q:"",m:"",tags:new Set(),country:"",sort:"best",view:"feed",layout:"grid",day:"",unseen:false,allC:false};
+const st={q:"",m:"",tags:new Set(),country:"",sort:"best",view:"feed",layout:"grid",day:"",unseen:false,allC:false,fmore:false};
 try{acc=localStorage.getItem("jr-acc")==="test"?"test":"personal";const u=JSON.parse(localStorage.getItem("jr-ui")||"{}");if(u.view)st.view=u.view;if(u.sort)st.sort=u.sort;if(u.layout)st.layout=u.layout==="list"?"grid":u.layout;if(u.tab)tab=u.tab;}catch(e){}
 for(const a of ["personal","test"]){let p={};try{p=JSON.parse(localStorage.getItem("jr-prof-"+a)||"{}");}catch(e){}profs[a]={...structuredClone(DEF[a]),...p};}
 try{marksBy.personal=JSON.parse(localStorage.getItem("jr-marks")||"{}");marksBy.test=JSON.parse(localStorage.getItem("jr-marks-test")||"{}");}catch(e){}

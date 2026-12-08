@@ -19,7 +19,7 @@ function careerUrl(u){
   }catch(e){return "";}
 }
 let moreOpen=false;
-function shareText(j){const where=j.countries.slice(0,2).join(", ")||(j.t.remote?"Удалёнка":"");return [`${j.role} в ${j.c}`,[where,j.hasSal?j.sal:"",j.en?"английский "+j.en:""].filter(Boolean).join(" · "),safeUrl(j.url),"","Нашлась в Блипе, радаре вакансий"].filter((x,i)=>x||i===3).join("\n");}
+function shareText(j){const where=j.countries.slice(0,2).join(", ")||(j.t.remote?"Удалёнка":"");return [`${j.role} в ${j.c}`,[where,j.hasSal?j.sal:"",j.en?"Английский "+j.en:""].filter(Boolean).join("\n"),safeUrl(j.url),"","Нашлась в Блипе, радаре вакансий"].filter((x,i)=>x||i===3).join("\n");}
 let shareOpen=false;
 function renderJob(){
   const j=jobs.find(x=>x.key===openKey);if(!j)return "";
@@ -39,14 +39,14 @@ function renderJob(){
     ${j.why?`<div class="jwhy"><h4>Почему подходит</h4><p>${esc(j.why)}</p><button class="lnk" id="similar" data-key="${j.key}">Похожие вакансии →</button></div>`:`<div class="jwhy plain"><button class="lnk" id="similar" data-key="${j.key}">Похожие вакансии →</button></div>`}
     ${w>=1&&w<9?`<div class="wavebox"><b>Поймана ${["первым","вторым","третьим"][w]||"дополнительным"} поиском в ${hhmm(j.found)}</b><span>С одним утренним поиском пришла бы только завтра.</span></div>`:""}
     <section class="jsec"><h3>Мой отклик</h3>
-      <div class="jlab"><span>Статус</span><small>+10 за отклик · +30 за собеседование · +100 за оффер</small></div>
+      <div class="jlab"><span>Статус</span><small>+10 за отклик, +30 за собеседование, +100 за оффер</small></div>
       <div class="stpick">${STATUSES.filter(x=>x!=="Не подходит"&&x!=="Отказ").map(x=>`<button data-st="${esc(x)}" aria-pressed="${x===s}">${esc(STL(x))}</button>`).join("")}</div>
       <div class="jlab"><span>Сопроводительное письмо</span></div>
-      ${mk.letter?`<div class="letter" id="letter">${esc(mk.letter)}</div><div class="row jrow"><button class="btn ghost" data-copy="letter">Скопировать</button></div>`:`<div class="letter muted" id="letter">Напишем письмо под эту вакансию по твоему резюме.</div><div class="row jrow"><button class="btn ink" id="mkletter" data-key="${j.key}">Написать · <i class="coin"></i> 25</button></div>`}
+      ${mk.letter?`<div class="letter" id="letter">${esc(mk.letter)}</div><div class="row jrow"><button class="btn ghost" data-copy="letter">Скопировать</button></div>`:`<div class="letter muted" id="letter">Напишем письмо под эту вакансию по твоему резюме.</div><div class="row jrow"><button class="btn ink" id="mkletter" data-key="${j.key}">Написать ${cost(25)}</button></div>`}
       <div class="jlab"><label for="note">Заметка</label><small id="saved">${db?"":"Сохраняется только в этом браузере"}</small></div>
       <textarea class="f" id="note" placeholder="Рекрутер, дата созвона, вопросы, ожидания по деньгам">${esc(mk.note||"")}</textarea>
     </section>
-    ${isClosed(j)?"":`<details class="more" id="more" ${moreOpen?"open":""}><summary>Ссылка не открывается?</summary><div class="deadbox">${ico("ghost",44)}<div><b>Пустая страница или 404</b><div class="small muted">Отметь, и вакансия уйдёт в архив.</div><div class="row" style="margin-top:10px"><button class="btn ink" id="deadbtn" data-key="${j.key}">Вакансия мертва · <i class="coin"></i> +3</button></div></div></div><div class="row alt">${cu?`<a class="chip" href="${esc(cu)}" target="_blank" rel="noopener">Все вакансии ${esc(j.c.slice(0,24))} ↗</a>`:""}<a class="chip" href="https://www.google.com/search?q=${encodeURIComponent(j.c+" "+j.role+" careers")}" target="_blank" rel="noopener">Найти в Google ↗</a></div></details>`}
+    ${isClosed(j)?"":`<details class="more" id="more" ${moreOpen?"open":""}><summary>Ссылка не открывается?</summary><div class="deadbox">${ico("ghost",44)}<div><b>Пустая страница или 404</b><div class="small muted">Отметь, и вакансия уйдёт в архив.</div><div class="row" style="margin-top:10px"><button class="btn ink" id="deadbtn" data-key="${j.key}">Вакансия мертва ${cost("+3")}</button></div></div></div><div class="row alt">${cu?`<a class="chip" href="${esc(cu)}" target="_blank" rel="noopener">Все вакансии ${esc(j.c.slice(0,24))} ↗</a>`:""}<a class="chip" href="https://www.google.com/search?q=${encodeURIComponent(j.c+" "+j.role+" careers")}" target="_blank" rel="noopener">Найти в Google ↗</a></div></details>`}
     ${isHidden(j)?`<div class="warn">Скрыта${mk.hideReason?": "+esc(mk.hideReason.toLowerCase()):""}. <button class="lnk" data-unhide="${j.key}">Вернуть в ленту</button></div>`:isClosed(j)?"":`<details class="more"><summary>Не подходит? Скрыть с причиной</summary><div class="chips hidebox">${REASONS.map(r=>`<button class="chip" data-hide="${j.key}" data-r="${esc(r)}">${esc(r)}</button>`).join("")}</div></details>`}
   </div>`,"job");
 }
