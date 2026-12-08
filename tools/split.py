@@ -8,16 +8,16 @@ ST=L.index('<style>')+1; STE=next(i for i,x in enumerate(L) if x.startswith('</s
 css='\n'.join(L[ST:STE-1])
 R,tail=rules(css); assert ''.join(R)+tail==css and tail.strip()==''
 # ---------- zones ----------
-Z=['tokens','shell','ui','radar','game','found','job','resume','profile','magic','onboarding']
+Z=['tokens','shell','ui','radar','game','found','job','resume','profile','magic','onboarding','system']
 KEY={
-'magic':'zhead zg zchg zrow zring zbars zw zline zadv zluck bqf bqs b8box b8w b8sh b8d b8q cap late ckpop ckfoot ckmore shuf deal crack mgrid mhero mstk mcard mh mtag mjobs tspread tslot tcard tback tface tsvg tm tverdict zs zres zpct zbar b8 ck ckt mfoot',
+'magic':'#bq zhead zg zchg zrow zring zbars zw zline zadv zluck bqf bqs b8box b8w b8sh b8d b8q cap late ckpop ckfoot ckmore shuf deal crack mgrid mhero mstk mcard mh mtag mjobs tspread tslot tcard tback tface tsvg tm tverdict zs zres zpct zbar b8 ck ckt mfoot',
 'shell':'topbar topin logo spacer coins coin me av tabs tab tabind wrap #main',
 'job':'jtop jm jco jchips jact jshare jwhy dbody why facts stpick letter deadbox alt more live',
 'game':'tgt popf qcard',
 'resume':'fb fbh fbs fx2 fbe score ring cl',
 'onboarding':'#onb steps hello nav ok drop',
 'profile':'face phead fc xl dayc dline dtr dpt dsm dcp credit accs acc achs ach shop item sw price lvl lvtop lvc lvbar lvsub lvinv fhint ptabs waves wavebox wrow slots slot sbar',
-'found':'fph fg fmore fhs fhtop fst unc flay fside fmain fp fopt dayg dayh un unseen mt fhead fhero fstats sync dot bar search sortb fbtn grid card badge meta closed board col list lrowj ltags lact tail swipe deck dcard dinfo stamp dbtns db rbar learn lrow swhint none empty sk hs stats stat',
+'found':'frow fbl fph fg fmore fhs fhtop fst unc flay fside fmain fp fopt dayg dayh un unseen mt fhead fhero fstats sync dot bar search sortb fbtn grid card badge meta closed board col list lrowj ltags lact tail swipe deck dcard dinfo stamp dbtns db rbar learn lrow swhint none empty sk hs stats stat',
 'radar':'mcook mcs rtab rtabs rmr cgs rqs zones rgrid rhead rleft rright radar legend sweep scanning blip halo rcap rbtns hero where cta qbar task tck tt trw tgo lhint htop hst hlast beam peek pk pm pb btip rlab rq rqh rqg rqc rqin rqx rqok minis mini xp hi bento tile tl ts tbar hscroll nudge ni blk',
 'ui':'bd s t-l t-v t-p t-s bart bnr bt fic uic hrt h0 h1 btn chip chips panel f l row between lnk seg lay sh pill fav cov ib toast scrim sheet sx warn msg i3 kicker muted small',
 }
@@ -72,8 +72,11 @@ def zsplit(r):
     for z,lst in groups.items():
         res.append((z,(lead if first else '\n')+','.join(lst)+body)); first=False
     return res
+SYS=next((k for k,r in enumerate(R) if '/* ==== design system' in r),len(R))
 for i,r in enumerate(R):
     head=strip_comments(r[:r.index('{')]).strip()
+    if i>=SYS:
+        seq.append((i,'system',r)); continue
     if head.startswith('@media'):
         lead=r[:r.index('@media')]
         inner_start=r.index('{')+1
@@ -103,6 +106,7 @@ TITLE={
 'profile':'Профиль: уровень, ачивки, магазин, аккаунты, друзья, история поисков, автопоиск',
 'magic':'Вкладка Магия: таро, гороскоп, шар, печенька',
 'onboarding':'Онбординг: 5 шагов знакомства, загрузка файла',
+'system':'Дизайн-система (08.12): шкала шрифтов, отступы, скругления для всех зон и правки после проверки. Идёт последним и перебивает зоны',
 }
 os.makedirs(OUT+'/css',exist_ok=True)
 for z in Z:

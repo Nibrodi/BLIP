@@ -8,7 +8,7 @@ const ROOT = dirname(fileURLToPath(import.meta.url));
 const SRC = join(ROOT, "src");
 
 // Порядок важен: CSS ниже по списку перебивает CSS выше.
-export const CSS = ["tokens", "shell", "ui", "radar", "game", "found", "job", "resume", "profile", "magic", "onboarding"];
+export const CSS = ["tokens", "shell", "ui", "radar", "game", "found", "job", "resume", "profile", "magic", "onboarding", "system"];
 
 // JS склеивается в один блок { ... }: все файлы видят функции и переменные друг друга.
 // Порядок важен только для кода, который выполняется сразу (state первым, main последним).

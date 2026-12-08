@@ -294,7 +294,7 @@ function renderMagic(){
     ${mg.ball&&!mg.asking&&mg.askedQ?`<p class="b8q">${esc(mg.askedQ)}</p>`:""}</section>
   <section class="mcard cookie"><div class="mh"><div><b>Печенька дня</b><span>Первая за день бесплатно</span></div></div>
     ${cookieHTML("m")}</section>
-  <p class="mfoot">Это развлечение. Карты, звёзды и печеньки не знают, кто ответит, а радар знает, где вакансии 🙂</p>
+  <p class="mfoot">Всё это для настроения. Вакансии ищет радар 🙂</p>
   </div>`;
 }
 

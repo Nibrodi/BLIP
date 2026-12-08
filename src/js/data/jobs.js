@@ -39,7 +39,7 @@ const dayIdx=j=>{const t=foundTime(j);if(!t)return 3;const a=new Date(),b=new Da
 const dayName=i=>["Сегодня","Вчера","Позавчера"][i]||"Раньше";
 /* Катерина: highlight vacancies I have not opened when a day has passed since the radar found them */
 const unseen=j=>!mark(j).seen&&visible(j)&&effStatus(j)==="Новая"&&dayIdx(j)>=1;
-function unseenText(j){const left=LIFE_DAYS*864e5-(Date.now()-foundTime(j));return left>0&&left<864e5?"Не открыта · уйдёт через "+Math.max(1,Math.round(left/36e5))+" ч":"Не открыта";}
+function unseenText(j){const left=LIFE_DAYS*864e5-(Date.now()-foundTime(j));return left>0&&left<864e5?"Уйдёт через "+Math.max(1,Math.round(left/36e5))+"\u00a0ч":"Не открыта";}
 function inSel(j,sel){return j.countries.some(c=>sel.includes(c))||(j.any&&sel.includes("Удалёнка отовсюду"))||(j.eu&&sel.some(c=>EU.has(c)));}
 function baseJobs(){return acc==="personal"?jobs:jobs.filter(j=>P().found.includes(j.key));}
 function myJobs(){const b=baseJobs(),p=P();return p.radars&&p.radars.length>1?b.filter(j=>radarOf(j,p)===p.ar):b;}

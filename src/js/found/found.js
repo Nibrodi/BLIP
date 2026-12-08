@@ -24,7 +24,7 @@ function cardHTML(j){
   const where=j.countries.slice(0,2).join(", ")||(j.t.remote?"Удалёнка":"");
   const un=unseen(j);
   return `<article class="${isArchived(j)?"closed":""}${un?" unseen":""}"><div class="card" role="button" tabindex="0" data-open="${j.key}"><div class="cov">${cover(j)}
-    <div class="badge">${j.m?`<span class="pill">${meter(j.m)}${esc(mlab(j.m))}</span>`:""}${isNew?`<span class="pill new">Новое</span>`:""}${un?`<span class="pill un">${esc(unseenText(j))}</span>`:""}${waveOf(j)>=1&&waveOf(j)<9&&!isClosed(j)?`<span class="pill wave">${esc(waveName(waveOf(j)))}</span>`:""}${s!=="Новая"?`<span class="pill st">${esc(s)}</span>`:""}</div>
+    <div class="badge">${j.m?`<span class="pill">${meter(j.m)}${esc(mlab(j.m))}</span>`:""}${isNew?`<span class="pill new">Новое</span>`:""}${un?`<span class="pill un">${esc(unseenText(j))}</span>`:""}${waveOf(j)>=1&&waveOf(j)<9&&!isClosed(j)?`<span class="pill wave">${esc(waveName(waveOf(j)))}</span>`:""}${s!=="Новая"?`<span class="pill st">${esc(STL(s))}</span>`:""}</div>
     <button class="fav ${isFav(j)?"on":""}" data-fav="${j.key}" aria-label="${isFav(j)?"Убрать из избранного":"В избранное"}" aria-pressed="${isFav(j)}">${li("heart",18)}</button></div>
     <div class="meta"><div class="role">${esc(j.role)}</div><div class="co"><span>${esc(j.c)}${where?" · "+esc(where):""}</span>${j.hasSal?`<b>${esc(j.sal.replace(/ в месяц| gross| на руки/g,"").slice(0,18))}</b>`:""}</div></div></div></article>`;
 }
@@ -65,11 +65,9 @@ function renderFound(){
     <div class="fhs"><button class="fst ${freshN?"hot":""}" data-day="0" aria-pressed="${st.day==="0"}"><b>${freshN?"+"+freshN:0}</b><span>сегодня</span></button><button class="fst" data-m="Высокое" aria-pressed="${st.m==="Высокое"}"><b>${hiN}</b><span>подходят</span></button><button class="fst ${unN?"unc":""}" data-un aria-pressed="${st.unseen}"><b>${unN}</b><span>не открыты</span></button><button class="fst" data-v="fav" aria-pressed="${st.view==="fav"}"><b>${favN}</b><span>в избранном</span></button></div>
     ${bart("radar","l")}</div></div>
   <div class="bar"><div class="wrap">
-    <div class="row"><label class="search">${li("search",18)}<input id="q" type="search" placeholder="Фильтр списка: компания, роль" value="${esc(st.q)}" autocomplete="off" aria-label="Фильтр найденного"></label>
+    <div class="frow"><div class="seg" role="group" aria-label="Раздел">${[["feed","Все",open.length],["fav","Избранное",favN],["board","Отклики",inproc]].map(([v,l,n])=>`<button data-v="${v}" aria-pressed="${st.view===v}">${l} <span class="n">${n}</span></button>`).join("")}</div><label class="search">${li("search",18)}<input id="q" type="search" placeholder="Компания, роль" value="${esc(st.q)}" autocomplete="off" aria-label="Фильтр найденного"></label>
       <div class="lay" role="group" aria-label="Вид ленты">${[["grid","Галерея","apps"],["swipe","Свайпы","swipe"]].map(([k,l,ic])=>`<button data-lay="${k}" aria-pressed="${st.layout===k}" aria-label="${l}" title="${l}">${li(ic,18)}</button>`).join("")}</div>
-      <button class="fbtn" data-sheet="filters">${li("sliders",18)}Фильтры${af.length?`<b>${af.length}</b>`:""}</button></div>
-    <div class="row between"><div class="seg" role="group" aria-label="Раздел">${[["feed","Все",open.length],["fav","Избранное",favN],["board","Отклики",inproc]].map(([v,l,n])=>`<button data-v="${v}" aria-pressed="${st.view===v}">${l} <span class="n">${n}</span></button>`).join("")}</div>
-</div>
+      <button class="fbtn" data-sheet="filters">${li("sliders",18)}<span class="fbl">Фильтры</span>${af.length?`<b>${af.length}</b>`:""}</button></div>
     ${af.length&&st.view!=="board"?`<div class="row hs">${af.map(([k,l])=>`<button class="chip on" data-rm="${k}" aria-label="Убрать фильтр ${esc(l)}">${esc(l)} ×</button>`).join("")}</div>`:""}
   </div></div><div class="wrap flay ${side?"":"noside"}">${side?`<aside class="fside" aria-label="Фильтры">${filterPanel()}</aside>`:""}<main class="fmain">${body}</main></div>`;
 }

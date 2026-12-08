@@ -21,8 +21,8 @@ function runGate(){
   return "";
 }
 const STATUSES=["Новая","Откликнулась","Собеседование","Оффер","Отказ","Не подходит"];
-const APPLIED=["Откликнулась","Собеседование","Оффер","Отказ"];
-const BOARD=[["fav","Избранное"],["Откликнулась","Откликнулась"],["Собеседование","Собеседование"],["Оффер","Оффер"]];
+const STL=x=>x==="Откликнулась"?"Отклик":x; const APPLIED=["Откликнулась","Собеседование","Оффер","Отказ"];
+const BOARD=[["fav","Избранное"],["Откликнулась","Отклик"],["Собеседование","Собеседование"],["Оффер","Оффер"]];
 const LIFE_DAYS=3; /* Катерина: a found vacancy lives 3 days in the feed, then quietly goes to the archive. No manual rejections */
 const MATCH_C={"Высокое":"#C9F04B","Среднее":"#B9A6FF","Низкое":"#8E9BC4"};
 /* match in plain words: the sheet stores Высокое/Среднее/Низкое, people see these */

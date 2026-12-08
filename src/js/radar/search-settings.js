@@ -37,7 +37,7 @@ async function suggestRoles(btn){
   btn.disabled=false;if(sheet)renderSheet();else renderOnb();
 }
 function fdone(n){return `<div class="nav"><span class="muted small" style="align-self:center">${n||""}</span><button class="btn" id="cdone">Готово</button></div>`;}
-function renderRolesSheet(){return sheetWrap(`<h2>Должность</h2>${rolesBlock()}${fdone("")}`);}
+function renderRolesSheet(){return sheetWrap(`<h2>Должности</h2>${rolesBlock().replace('<label class="l">Должности</label>',"")}${fdone("")}`);}
 function renderGeo(){const p=P();return sheetWrap(`<h2>Страны</h2>${countryGrid(p.countries||[])}${fdone(plural((p.countries||[]).length,"страна","страны","стран"))}`);}
 function renderFormats(){const p=P();return sheetWrap(`<h2>Формат</h2><p class="muted">Можно выбрать несколько</p><div class="chips">${["Удалёнка","Релокация","Офис","Гибрид"].map(x=>`<button class="chip" data-fm2="${x}" aria-pressed="${(p.formats||[]).includes(x)}">${x}</button>`).join("")}</div>${fdone((p.formats||[]).length?"":"Любой формат")}`);}
 function renderCountries(){

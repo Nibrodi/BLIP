@@ -39,8 +39,8 @@ function renderJob(){
     <div class="live small"><i class="${j.checked&&Date.now()-j.checked<48*3600e3?"ok":"old"}"></i>${esc(liveText(j))}</div>
     ${j.why?`<div class="jwhy"><h4>Почему подходит</h4><p>${esc(j.why)}</p><button class="chip" id="similar" data-key="${j.key}">Похожие вакансии</button></div>`:`<div class="row" style="margin-top:14px"><button class="chip" id="similar" data-key="${j.key}">Похожие вакансии</button></div>`}
     ${w>=1&&w<9?`<div class="wavebox"><b>Поймана ${["первым","вторым","третьим"][w]||"дополнительным"} поиском в ${hhmm(j.found)}</b><span>С одним утренним поиском пришла бы только завтра.</span></div>`:""}
-    <label class="l">Статус · отклик +10, собеседование +30, оффер +100 монет</label>
-    <div class="stpick">${STATUSES.filter(x=>x!=="Не подходит"&&x!=="Отказ").map(x=>`<button data-st="${esc(x)}" aria-pressed="${x===s}">${esc(x)}</button>`).join("")}</div>
+    <label class="l">Статус · +10 за отклик, +30 за собеседование, +100 за оффер</label>
+    <div class="stpick">${STATUSES.filter(x=>x!=="Не подходит"&&x!=="Отказ").map(x=>`<button data-st="${esc(x)}" aria-pressed="${x===s}">${esc(STL(x))}</button>`).join("")}</div>
     <label class="l">Сопроводительное письмо</label>
     ${mk.letter?`<div class="letter" id="letter">${esc(mk.letter)}</div><div class="row" style="margin-top:8px"><button class="btn ghost" data-copy="letter">Скопировать</button></div>`:`<div class="letter muted" id="letter">Напишем письмо под эту вакансию по твоему резюме.</div><div class="row" style="margin-top:8px"><button class="btn ink" id="mkletter" data-key="${j.key}">Написать · <i class="coin"></i> 25</button></div>`}
     <label class="l" for="note">Заметка</label><textarea class="f" id="note" placeholder="Рекрутер, дата созвона, вопросы, ожидания по деньгам">${esc(mk.note||"")}</textarea>

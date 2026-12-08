@@ -33,7 +33,7 @@ function rowHTML(j){
   const s=effStatus(j),where=j.countries.slice(0,2).join(", ")||(j.t.remote?"Удалёнка":"");
   return `<div class="lrowj ${isArchived(j)?"closed":""}" data-open="${j.key}" role="button" tabindex="0"><div class="cov">${cover(j)}</div>
   <div class="lmain"><div class="role">${esc(j.role)}</div><div class="co">${esc(j.c)}${where?" · "+esc(where):""}${j.hasSal?" · <b>"+esc(j.sal.replace(/ в месяц| gross| на руки/g,"").slice(0,18))+"</b>":""}</div>
-  <div class="ltags">${j.m?`<span>${meter(j.m)}${esc(mlab(j.m))}</span>`:""}${waveOf(j)>=1&&waveOf(j)<9?`<span class="w">${esc(waveName(waveOf(j)))}</span>`:""}${s!=="Новая"?`<span class="s">${esc(s)}</span>`:""}</div></div>
+  <div class="ltags">${j.m?`<span>${meter(j.m)}${esc(mlab(j.m))}</span>`:""}${waveOf(j)>=1&&waveOf(j)<9?`<span class="w">${esc(waveName(waveOf(j)))}</span>`:""}${s!=="Новая"?`<span class="s">${esc(STL(s))}</span>`:""}</div></div>
   <div class="lact"><button class="ib ${isFav(j)?"on":""}" data-fav="${j.key}" aria-label="В избранное" aria-pressed="${isFav(j)}">${li("heart",18)}</button>${isHidden(j)?`<button class="ib" data-unhide="${j.key}" aria-label="Вернуть">${li("undo",18)}</button>`:`<button class="ib" data-hide="${j.key}" aria-label="Скрыть">${li("x",18)}</button>`}</div></div>`;
 }
 function deckHTML(list){
