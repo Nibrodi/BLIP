@@ -1,4 +1,4 @@
-/* Дизайн-система (08.12): шкала шрифтов, отступы, скругления для всех зон и правки после проверки. Идёт последним и перебивает зоны */
+/* Дизайн-система (08.12): шкала шрифтов, отступы, скругления для всех зон и все слои, дописанные после неё (правки после проверки, шапка и гороскоп Магии). Идёт последним и перебивает зоны */
 /* ==== design system (2026-12-08, art-direction pass): one type scale, 4pt spacing, three radii ====
    Display, Unbounded 700: d1 40/30 page titles · d2 28/24 pop-up titles · d3 20/18 sections · d4 18/17 card titles
    Text, Manrope: 16 body and buttons · 15 list titles, chips, tabs · 14 secondary · 13 captions and labels · 12 badges
@@ -106,3 +106,41 @@ h1,h2,h3,.mh b,.rqc b,.meta .role,.tt b,.dinfo h3,.tile.lilac strong,.lvtop b,.m
  .task.bnr{padding-right:92px}
  .task.bnr .bart{width:112px;height:112px;right:-22px;bottom:-26px}
 }
+
+/* magic hero: white type (Катерина) */
+.mhero,.mhero h2,.mhero p{color:#fff}
+.mhero{background-image:linear-gradient(100deg,rgba(52,30,160,.42),rgba(52,30,160,.14) 50%,rgba(52,30,160,0) 78%),linear-gradient(115deg,#FF6FAE,#C9B8FF 28%,#96C8FF 52%,#B9A6FF 74%,#FF8FC0);background-size:100% 100%,320% 320%}
+.mhero::before{background:radial-gradient(circle at 32% 42%,rgba(100,70,240,.5),transparent 22%),radial-gradient(circle at 68% 58%,rgba(255,111,174,.55),transparent 24%),radial-gradient(circle at 54% 28%,rgba(150,200,255,.7),transparent 22%)}
+.mhero h2{text-shadow:0 1px 2px rgba(40,20,120,.18)}
+.mhero p{font-weight:600;text-shadow:0 1px 2px rgba(40,20,120,.22)}
+
+/* magic: two divination blocks side by side (tarot 7 + horoscope 5), ball 7 + cookie 5 */
+@media(min-width:1000px){
+ .mgrid{grid-template-columns:repeat(12,minmax(0,1fr));align-items:stretch}
+ .mgrid>.mhero,.mgrid>.mfoot{grid-column:1/-1}
+ .mgrid>.mcard.tarot,.mgrid>.mcard.ball{grid-column:span 7}
+ .mgrid>.mcard.zod,.mgrid>.mcard.cookie{grid-column:span 5}
+ .mgrid>.mcard,.mgrid>.mcard.tarot{padding:var(--pad-l)}
+ .mcard.tarot .tspread{gap:20px}
+}
+@media(max-width:999px){.mgrid{grid-template-columns:minmax(0,1fr)}.mgrid>*{grid-column:1/-1}}
+.mgrid>.mcard.tarot{display:flex;flex-direction:column;gap:20px}
+.mgrid>.mcard.tarot>.row{margin-top:auto}
+.mgrid>.mcard.cookie{display:flex;flex-direction:column;align-items:center;gap:16px}
+.mgrid>.mcard.cookie>.mh{align-self:stretch}
+.mgrid>.mcard.cookie>.ck{margin-top:auto}
+.mgrid>.mcard.cookie>:last-child{margin-bottom:auto}
+.mcard.zod{gap:16px}
+.seg.ztabs{display:flex}
+.seg.ztabs button{flex:1}
+.zper{display:grid;gap:2px}
+.zper small{font-size:13px;font-weight:700;color:var(--mute)}
+.zper b{font:700 18px/1.2 Unbounded,sans-serif;letter-spacing:-.02em}
+.zlead{margin:0;font-size:16px;line-height:1.5}
+.zfx{display:grid;grid-template-columns:68px minmax(0,1fr);gap:10px 12px;margin:0;padding-top:16px;border-top:1px solid var(--line)}
+.zfx dt{font-size:13px;font-weight:700;color:var(--mute);padding-top:1px}
+.zfx dd{margin:0;font-size:14px;line-height:1.45}
+.zdays{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.zdays small{flex-basis:100%;font-size:13px;font-weight:700;color:var(--mute)}
+.zdays span{background:rgba(255,255,255,.07);border-radius:999px;padding:7px 12px;font-size:13px;font-weight:700}
+.zadv.flat{transform:none}

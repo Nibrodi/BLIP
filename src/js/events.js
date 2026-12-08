@@ -60,7 +60,7 @@ document.addEventListener("click",async e=>{
   if(T("[data-ckopen]")){openCookie();render();mg.ckAnim=false;return;}
   if(T("#mcook")){openCookie();openSheet("cookie");render();mg.ckAnim=false;return;}
   if(T("[data-ckmore]")){if(spend(1)){const p=P();p.cookieN=(p.cookieN||1)+1;saveProf();mg.ckAnim=true;render();mg.ckAnim=false;}return;}
-  if(T("[data-zchg]")){mg.zpick=!mg.zpick;render();return;}
+  if(T("[data-zchg]")){mg.zpick=!mg.zpick;render();return;}   if(b=T("[data-zt]")){mg.zt=b.dataset.zt;render();return;}
   if(b=T("[data-radar]")){useRadar(b.dataset.radar);st.day="";st.unseen=false;render();return;}
   if(b=T("[data-nr]")){const i=$("#nrrole");if(i){i.value=b.dataset.nr;i.focus();}return;}
   if(T("#nrgo")){const role=(($("#nrrole")||{}).value||"").trim(),p=P();if(!role){$("#nrmsg").textContent="Напиши, кого ищет новый радар";return;}if(radars(p).length>=RADAR_MAX){closeSheet();return;}if(!spend(RADAR_PRICE))return;syncRadar(p);const id="r"+Date.now().toString(36);p.radars.push({id,roles:[role],countries:[...(p.countries||[])],formats:[...(p.formats||[])],focus:""});useRadar(id);closeSheet();tab="radar";saveUI();render();toast(`Радар «${radarName(p.radars.find(r=>r.id===id),p)}» готов. Включи его, и он поищет`);return;}

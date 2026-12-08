@@ -10,7 +10,7 @@ R,tail=rules(css); assert ''.join(R)+tail==css and tail.strip()==''
 # ---------- zones ----------
 Z=['tokens','shell','ui','radar','game','found','job','resume','profile','magic','onboarding','system']
 KEY={
-'magic':'#bq zhead zg zchg zrow zring zbars zw zline zadv zluck bqf bqs b8box b8w b8sh b8d b8q cap late ckpop ckfoot ckmore shuf deal crack mgrid mhero mstk mcard mh mtag mjobs tspread tslot tcard tback tface tsvg tm tverdict zs zres zpct zbar b8 ck ckt mfoot',
+'magic':'zper zlead zfx zdays ztabs #bq zhead zg zchg zrow zring zbars zw zline zadv zluck bqf bqs b8box b8w b8sh b8d b8q cap late ckpop ckfoot ckmore shuf deal crack mgrid mhero mstk mcard mh mtag mjobs tspread tslot tcard tback tface tsvg tm tverdict zs zres zpct zbar b8 ck ckt mfoot',
 'shell':'topbar topin logo spacer coins coin me av tabs tab tabind wrap #main',
 'job':'jtop jm jco jchips jact jshare jwhy dbody why facts stpick letter deadbox alt more live',
 'game':'tgt popf qcard',
@@ -106,7 +106,7 @@ TITLE={
 'profile':'Профиль: уровень, ачивки, магазин, аккаунты, друзья, история поисков, автопоиск',
 'magic':'Вкладка Магия: таро, гороскоп, шар, печенька',
 'onboarding':'Онбординг: 5 шагов знакомства, загрузка файла',
-'system':'Дизайн-система (08.12): шкала шрифтов, отступы, скругления для всех зон и правки после проверки. Идёт последним и перебивает зоны',
+'system':'Дизайн-система (08.12): шкала шрифтов, отступы, скругления для всех зон и все слои, дописанные после неё (правки после проверки, шапка и гороскоп Магии). Идёт последним и перебивает зоны',
 }
 os.makedirs(OUT+'/css',exist_ok=True)
 for z in Z:
