@@ -1984,16 +1984,16 @@ small.sfree{margin-left:6px;padding:2px 8px;border-radius:999px;background:rgba(
   .mgrid>.mcard.tarot>.tside>.tspread{gap:24px}
 }
 
-/* ==== patch49: filter column in its own frame ==== */
-.fopt[aria-pressed=true]{background:rgba(255,255,255,.08)}
-.fopt:not([aria-pressed=true]):hover{background:rgba(255,255,255,.045)}
+/* ==== patch49 + patch53: filter column without a background (09.12 «убери фон у фильтров») ==== */
+.fopt,.fopt[aria-pressed=true],.fopt:hover{background:none}
+@media(hover:hover){.fopt:hover{background:rgba(255,255,255,.045)}}
 @media(min-width:1000px){
-  .flay{grid-template-columns:minmax(0,1fr) 272px;gap:28px}
-  .fside{margin:0;padding:0 10px;max-height:calc(100dvh - 184px);background:var(--card);border:1px solid var(--line);border-radius:28px;overscroll-behavior:contain}
-  .fside>.fp{gap:18px;padding-bottom:40px}
-  .fside .fph{position:sticky;top:0;z-index:2;margin:0 -10px;padding:20px 20px 8px;background:var(--card)}
-  .fside .fph::after{content:"";position:absolute;left:0;right:0;top:100%;height:18px;background:linear-gradient(var(--card),transparent);pointer-events:none}
-  .fside::after{content:"";position:sticky;bottom:0;z-index:2;display:block;height:40px;margin:-40px -10px 0;background:linear-gradient(to bottom,transparent,var(--card));pointer-events:none}
+  .flay{grid-template-columns:minmax(0,1fr) 256px;gap:32px}
+  .fside{margin:0 -10px 0 0;padding:0;max-height:calc(100dvh - 260px);overscroll-behavior:contain}
+  .fside>.fp{gap:18px;padding-bottom:28px}
+  .fside .fph{position:sticky;top:0;z-index:2;padding:2px 10px 8px;background:var(--bg)}
+  .fside .fph::after{content:"";position:absolute;left:0;right:0;top:100%;height:14px;background:linear-gradient(var(--bg),transparent);pointer-events:none}
+  .fside::after{content:"";position:sticky;bottom:0;z-index:2;display:block;height:28px;margin-top:-28px;background:linear-gradient(to bottom,transparent,var(--bg));pointer-events:none}
 }
 
 /* ==== patch50: the radar shows it is searching ==== */
