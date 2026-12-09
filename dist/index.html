@@ -2204,6 +2204,21 @@ small.sfree{margin-left:6px;padding:2px 8px;border-radius:999px;background:rgba(
 .sd-rbw .rbcore{inset:0;border-radius:50%;background:radial-gradient(circle at 50% 50%,#0A1848 0%,#0C1E5C 16%,rgba(12,30,92,.85) 30%,rgba(12,30,92,.45) 48%,rgba(12,30,92,.12) 64%,rgba(12,30,92,0) 78%)}
 .sd-rbw .rbrim{inset:0;border-radius:50%;box-shadow:inset 0 0 0 2px rgba(255,255,255,.55),inset 0 0 14px rgba(255,255,255,.3)}
 .sd-rbw .bgi{display:none}
+
+/* ==== patch59 (Катерина 09.12): Стекло на градиентах по референсу, новые подложки Ретро и Неон-сити, Градиент спрятан ==== */
+.radar.glass{--rl:rgba(120,200,255,.22);--rb:#061634;--rb2:#1C5BD8;--d1:#DCC3FF;--d2:#FFF04A;--ds:rgba(255,255,255,.3);background:radial-gradient(circle at 50% 50%,#0B2258 0%,#0A1E4E 40%,#071840 70%,#06142E 100%);box-shadow:inset 0 0 0 3px rgba(130,225,255,.85),inset 0 0 0 5px rgba(80,180,255,.3),inset 0 0 26px rgba(70,190,255,.55),inset 0 30px 60px rgba(90,170,255,.16),inset 0 -40px 70px rgba(0,8,36,.6),0 0 0 1px rgba(150,230,255,.5),0 0 30px 4px rgba(60,180,255,.75),0 0 80px -6px rgba(40,140,255,.6)}
+.radar.glass .zones{opacity:.4}.radar.glass{--bs:305deg}
+.radar.glass .beam{filter:drop-shadow(0 0 8px rgba(201,240,75,.85))}
+.radar.glass .blip .bdot{filter:drop-shadow(0 0 6px rgba(230,210,255,.9))}
+.sd-gls .shade{background:radial-gradient(circle at 50% 50%,rgba(60,140,255,.12) 0%,rgba(4,18,70,0) 40%,rgba(4,18,70,.35) 80%,rgba(80,190,255,.18) 100%)}
+.sd-gls .hi{left:10%;top:2%;width:80%;height:30%;background:radial-gradient(ellipse at 50% 0%,rgba(255,255,255,.28),rgba(255,255,255,.06) 45%,rgba(255,255,255,0) 72%)}
+.sd-gls .rim{box-shadow:inset 0 0 0 1px rgba(200,245,255,.5),inset 0 0 16px rgba(120,220,255,.45);animation:gshine 6s ease-in-out infinite alternate}
+.sd-gls .rim2{inset:7%;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(120,220,255,.28),0 0 12px rgba(120,220,255,.2)}
+.sd-retro .hz{top:74%}
+.sd-retro .ray{top:10%;height:80%}
+.sd-city .haze{height:18%;background:linear-gradient(180deg,rgba(42,11,94,0),rgba(42,11,94,.45))}
+.sd-city .s1{top:66%}.sd-city .s2{top:72%}.sd-city .s3{top:78%}
+.radar.city{--rl:rgba(255,255,255,.28)}
 /* Адаптив (08.12): телефон в Telegram главный (высота экрана, вырезы, клавиатура, палец), веб, пасхалки. Идёт самым последним */
 /* ==== adaptive (2026-12-08): phone first, Telegram viewport and safe areas, keyboard, thumb zone; on the web the bar stays at the bottom ==== */
 /* --vh real visible height (minus keyboard), --vhs stable height, --sat/--sab safe areas incl. Telegram fullscreen, --tabh room the bottom bar takes */
@@ -2416,7 +2431,7 @@ const COUNTRIES=[
 const EU=new Set(["Кипр","Польша","Германия","Нидерланды","Испания","Португалия"]);
 const RELOC=["Кипр","Грузия","Армения","Сербия","ОАЭ","Таиланд","Португалия","Испания"];
 const PAL=[["#C9F04B","#071338","#B9A6FF","#071338"],["#B9A6FF","#071338","#FFFFFF","#071338"],["#0F1F52","#C9F04B","#96C8FF","#FFFFFF"],["#96C8FF","#071338","#C9F04B","#071338"],["#FFFFFF","#0F1F52","#FF6FAE","#071338"],["#FF6FAE","#071338","#FFD6E8","#071338"],["#182C68","#B9A6FF","#C9F04B","#FFFFFF"],["#071338","#96C8FF","#FF6FAE","#FFFFFF"],["#F2F0FF","#B9A6FF","#071338","#071338"],["#C9F04B","#96C8FF","#071338","#071338"]];
-const SKINS=[["classic","Марина","Тёмно-синий с лаймом, базовый",0,"#13285E"],["gradient","Градиент","Мягкий: глубина и плавные переходы",120,"#3B2E8C"],["neon","Техно","Как настоящий: зелёный экран и шкала градусов",120,"#03140B"],["cyber","Кибер","Контуры, прицелы и глубокий контраст",120,"#5B14A8"],["glass","Стекло","Чистое синее стекло с бликами",120,"#2E7BFF"],["city","Неон-сити","Пальмы, неон и закатные цвета",120,"#FF4F9A"],["retro","Ретро","Синтвейв: сетка и ретро-солнце",120,"#4A0E8F"],["rainbow","Радуга","Все цвета по кругу",120,"#B46BFF"],["sonar","Сонар","Глубокая вода, коралловые точки",120,"#0A3F66"]];
+const SKINS=[["classic","Марина","Тёмно-синий с лаймом, базовый",0,"#13285E"],["neon","Техно","Как настоящий: зелёный экран и шкала градусов",120,"#03140B"],["cyber","Кибер","Контуры, прицелы и глубокий контраст",120,"#5B14A8"],["glass","Стекло","Чистое синее стекло с бликами",120,"#2E7BFF"],["city","Неон-сити","Пальмы, неон и закатные цвета",120,"#FF4F9A"],["retro","Ретро","Синтвейв: сетка и ретро-солнце",120,"#4A0E8F"],["rainbow","Радуга","Все цвета по кругу",120,"#B46BFF"],["sonar","Сонар","Глубокая вода, коралловые точки",120,"#0A3F66"]];
 const LEVELS=[[0,"Стажёр радара"],[60,"Разведчик"],[180,"Охотник за офферами"],[400,"Снайпер откликов"],[800,"Гроза HR"],[1500,"Легенда рынка"],[3000,"Мастер радара"]];
 const ACH=[
  ["resume","CV","Резюме в деле","Загрузить резюме",20,s=>s.resume],
@@ -3002,9 +3017,9 @@ function skinDeco(sk){
     const cross=[[22,30,0],[78,24,900],[70,78,1700],[24,70,600]].map(([x,y,o])=>`<b class="cx" style="left:${x}%;top:${y}%;${ph(2600,o)}"></b>`).join("");
     return `<i class="sdeco sd-cyb" aria-hidden="true">${bg("cyber")}<svg class="cont" viewBox="0 0 400 400" style="${ph(90000)}">${cont}</svg><b class="scan" style="${ph(5200)}"></b>${cross}</i>`;}
   if(sk==="glass"){
-    return `<i class="sdeco sd-gls" aria-hidden="true">${bg("glass")}<b class="shade"></b><b class="sheen" style="${ph(16000)}"></b><b class="hi"></b><b class="lo"></b><b class="rim"></b><svg class="arcs" viewBox="0 0 400 400" style="${ph(48000)}"><path d="M60 110A170 170 0 0 1 200 30"/><path d="M340 300A170 170 0 0 1 220 368"/></svg>${star(28,26,10,3600,0)}${star(74,20,7,3600,1200)}</i>`;}
+    return `<i class="sdeco sd-gls" aria-hidden="true"><b class="shade"></b><b class="hi"></b><b class="rim"></b><b class="rim2"></b><svg class="arcs" viewBox="0 0 400 400" style="${ph(48000)}"><path d="M60 110A170 170 0 0 1 200 30"/><path d="M340 300A170 170 0 0 1 220 368"/></svg>${star(28,26,10,3600,0)}${star(74,20,7,3600,1200)}</i>`;}
   if(sk==="city"){
-    return `<i class="sdeco sd-city" aria-hidden="true">${bg("city")}<b class="sun" style="${ph(7000)}"></b><b class="shim s1" style="${ph(4000)}"></b><b class="shim s2" style="${ph(4000,1300)}"></b><b class="shim s3" style="${ph(4000,2600)}"></b><b class="haze"></b>${star(36,16,9,3200,0)}${star(64,12,7,3200,1400)}${star(20,30,6,3200,800)}</i>`;}
+    return `<i class="sdeco sd-city" aria-hidden="true">${bg("city")}<b class="shim s1" style="${ph(4000)}"></b><b class="shim s2" style="${ph(4000,1300)}"></b><b class="shim s3" style="${ph(4000,2600)}"></b><b class="haze"></b>${star(36,16,9,3200,0)}${star(64,12,7,3200,1400)}${star(20,30,6,3200,800)}</i>`;}
 
   if(sk==="retro"){
     return `<i class="sdeco sd-retro" aria-hidden="true">${bg("retro")}<b class="hz" style="${ph(5000)}"></b><b class="ray" style="${ph(6000)}"></b>${star(20,22,8,3000,0)}${star(80,18,10,3000,1000)}${star(62,30,6,3000,2000)}${star(42,12,7,3000,600)}</i>`;}

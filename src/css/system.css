@@ -963,3 +963,18 @@ small.sfree{margin-left:6px;padding:2px 8px;border-radius:999px;background:rgba(
 .sd-rbw .rbcore{inset:0;border-radius:50%;background:radial-gradient(circle at 50% 50%,#0A1848 0%,#0C1E5C 16%,rgba(12,30,92,.85) 30%,rgba(12,30,92,.45) 48%,rgba(12,30,92,.12) 64%,rgba(12,30,92,0) 78%)}
 .sd-rbw .rbrim{inset:0;border-radius:50%;box-shadow:inset 0 0 0 2px rgba(255,255,255,.55),inset 0 0 14px rgba(255,255,255,.3)}
 .sd-rbw .bgi{display:none}
+
+/* ==== patch59 (Катерина 09.12): Стекло на градиентах по референсу, новые подложки Ретро и Неон-сити, Градиент спрятан ==== */
+.radar.glass{--rl:rgba(120,200,255,.22);--rb:#061634;--rb2:#1C5BD8;--d1:#DCC3FF;--d2:#FFF04A;--ds:rgba(255,255,255,.3);background:radial-gradient(circle at 50% 50%,#0B2258 0%,#0A1E4E 40%,#071840 70%,#06142E 100%);box-shadow:inset 0 0 0 3px rgba(130,225,255,.85),inset 0 0 0 5px rgba(80,180,255,.3),inset 0 0 26px rgba(70,190,255,.55),inset 0 30px 60px rgba(90,170,255,.16),inset 0 -40px 70px rgba(0,8,36,.6),0 0 0 1px rgba(150,230,255,.5),0 0 30px 4px rgba(60,180,255,.75),0 0 80px -6px rgba(40,140,255,.6)}
+.radar.glass .zones{opacity:.4}.radar.glass{--bs:305deg}
+.radar.glass .beam{filter:drop-shadow(0 0 8px rgba(201,240,75,.85))}
+.radar.glass .blip .bdot{filter:drop-shadow(0 0 6px rgba(230,210,255,.9))}
+.sd-gls .shade{background:radial-gradient(circle at 50% 50%,rgba(60,140,255,.12) 0%,rgba(4,18,70,0) 40%,rgba(4,18,70,.35) 80%,rgba(80,190,255,.18) 100%)}
+.sd-gls .hi{left:10%;top:2%;width:80%;height:30%;background:radial-gradient(ellipse at 50% 0%,rgba(255,255,255,.28),rgba(255,255,255,.06) 45%,rgba(255,255,255,0) 72%)}
+.sd-gls .rim{box-shadow:inset 0 0 0 1px rgba(200,245,255,.5),inset 0 0 16px rgba(120,220,255,.45);animation:gshine 6s ease-in-out infinite alternate}
+.sd-gls .rim2{inset:7%;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(120,220,255,.28),0 0 12px rgba(120,220,255,.2)}
+.sd-retro .hz{top:74%}
+.sd-retro .ray{top:10%;height:80%}
+.sd-city .haze{height:18%;background:linear-gradient(180deg,rgba(42,11,94,0),rgba(42,11,94,.45))}
+.sd-city .s1{top:66%}.sd-city .s2{top:72%}.sd-city .s3{top:78%}
+.radar.city{--rl:rgba(255,255,255,.28)}

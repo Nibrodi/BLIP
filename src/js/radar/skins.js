@@ -20,9 +20,9 @@ function skinDeco(sk){
     const cross=[[22,30,0],[78,24,900],[70,78,1700],[24,70,600]].map(([x,y,o])=>`<b class="cx" style="left:${x}%;top:${y}%;${ph(2600,o)}"></b>`).join("");
     return `<i class="sdeco sd-cyb" aria-hidden="true">${bg("cyber")}<svg class="cont" viewBox="0 0 400 400" style="${ph(90000)}">${cont}</svg><b class="scan" style="${ph(5200)}"></b>${cross}</i>`;}
   if(sk==="glass"){
-    return `<i class="sdeco sd-gls" aria-hidden="true">${bg("glass")}<b class="shade"></b><b class="sheen" style="${ph(16000)}"></b><b class="hi"></b><b class="lo"></b><b class="rim"></b><svg class="arcs" viewBox="0 0 400 400" style="${ph(48000)}"><path d="M60 110A170 170 0 0 1 200 30"/><path d="M340 300A170 170 0 0 1 220 368"/></svg>${star(28,26,10,3600,0)}${star(74,20,7,3600,1200)}</i>`;}
+    return `<i class="sdeco sd-gls" aria-hidden="true"><b class="shade"></b><b class="hi"></b><b class="rim"></b><b class="rim2"></b><svg class="arcs" viewBox="0 0 400 400" style="${ph(48000)}"><path d="M60 110A170 170 0 0 1 200 30"/><path d="M340 300A170 170 0 0 1 220 368"/></svg>${star(28,26,10,3600,0)}${star(74,20,7,3600,1200)}</i>`;}
   if(sk==="city"){
-    return `<i class="sdeco sd-city" aria-hidden="true">${bg("city")}<b class="sun" style="${ph(7000)}"></b><b class="shim s1" style="${ph(4000)}"></b><b class="shim s2" style="${ph(4000,1300)}"></b><b class="shim s3" style="${ph(4000,2600)}"></b><b class="haze"></b>${star(36,16,9,3200,0)}${star(64,12,7,3200,1400)}${star(20,30,6,3200,800)}</i>`;}
+    return `<i class="sdeco sd-city" aria-hidden="true">${bg("city")}<b class="shim s1" style="${ph(4000)}"></b><b class="shim s2" style="${ph(4000,1300)}"></b><b class="shim s3" style="${ph(4000,2600)}"></b><b class="haze"></b>${star(36,16,9,3200,0)}${star(64,12,7,3200,1400)}${star(20,30,6,3200,800)}</i>`;}
 
   if(sk==="retro"){
     return `<i class="sdeco sd-retro" aria-hidden="true">${bg("retro")}<b class="hz" style="${ph(5000)}"></b><b class="ray" style="${ph(6000)}"></b>${star(20,22,8,3000,0)}${star(80,18,10,3000,1000)}${star(62,30,6,3000,2000)}${star(42,12,7,3000,600)}</i>`;}
