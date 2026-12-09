@@ -2156,6 +2156,44 @@ small.sfree{margin-left:6px;padding:2px 8px;border-radius:999px;background:rgba(
 .sd-city .s1{top:72%;width:30%;margin-left:-15%}.sd-city .s2{top:78%;width:20%;margin-left:-10%}.sd-city .s3{top:84%;width:12%;margin-left:-6%}
 .sd-retro .hz{left:-10%;right:-10%;top:52%;height:10%;background:radial-gradient(ellipse at 50% 50%,rgba(255,79,216,.55),rgba(255,79,216,0) 70%);animation:sglow 5s ease-in-out infinite}
 .sd-retro .ray{left:50%;top:-10%;width:60%;height:70%;margin-left:-30%;background:radial-gradient(ellipse at 50% 60%,rgba(255,209,102,.28),rgba(255,140,120,0) 70%);animation:sglow 6s ease-in-out infinite}
+
+/* ==== patch56: Радуга остаётся радугой (картинка крутится, без сдвига оттенка и белой дымки); единорог выезжает плавно ==== */
+.sd-rbw .bgi{inset:-10%;animation:rbturn 110s linear infinite;filter:saturate(1.3) contrast(1.05)}
+@keyframes rbturn{from{transform:rotate(0) scale(1.04)}to{transform:rotate(360deg) scale(1.04)}}
+.sd-rbw .gl{display:none}
+.uni{transition:none}
+.uni.on{animation:uin .8s cubic-bezier(.2,1.15,.4,1) both}
+@keyframes uin{from{transform:translateY(105%) rotate(-8deg)}to{transform:translateY(8%) rotate(0)}}
+.uni.on svg{animation-delay:.8s}
+.uni.hop{animation:none;transition:transform .25s ease-out}
+.uni.off{animation:uout .55s ease-in both}
+@keyframes uout{from{transform:translateY(8%) rotate(0)}to{transform:translateY(112%) rotate(-10deg)}}
+@media (prefers-reduced-motion:reduce){.uni,.uni.on,.uni.off{animation:none!important}}
+
+/* ==== patch57 (Катерина 09.12): Ретро с солнцем в центре, Стекло стекляннее, Сонар аккуратнее и глубже, Закат спрятан ==== */
+.sd-retro .hz{top:62%}
+.sd-retro .ray{top:12%;height:76%;background:radial-gradient(ellipse at 50% 50%,rgba(255,209,102,.22),rgba(255,140,120,0) 68%)}
+.radar.retro .zones{opacity:.42}
+/* Стекло: толстый светящийся край, блик сверху, отражение снизу, тёмная глубина к краю */
+.radar.glass{--d1:#DCC3FF;--d2:#FFE45C;--d3:rgba(255,255,255,.78);--ds:rgba(255,255,255,.35);--rl:rgba(190,230,255,.28);box-shadow:inset 0 0 0 2.5px rgba(255,255,255,.62),inset 0 0 0 7px rgba(140,220,255,.16),inset 0 0 34px rgba(110,200,255,.35),inset 0 28px 56px rgba(255,255,255,.14),inset 0 -34px 60px rgba(0,16,80,.5),0 0 0 2px rgba(120,215,255,.45),0 0 26px 3px rgba(70,180,255,.6),0 34px 70px -22px rgba(40,120,255,.85)}
+.radar.glass .blip .bdot{filter:drop-shadow(0 0 5px rgba(220,195,255,.85))}
+.radar.glass .zones{opacity:.55}
+.sd-gls .bgi{opacity:.85}
+.sd-gls .shade{inset:0;border-radius:50%;background:radial-gradient(circle at 50% 50%,rgba(4,18,70,0) 46%,rgba(4,18,70,.45) 84%,rgba(90,190,255,.25) 100%)}
+.sd-gls .hi{left:6%;top:1.5%;width:88%;height:36%;background:radial-gradient(ellipse at 50% 0%,rgba(255,255,255,.62),rgba(255,255,255,.16) 42%,rgba(255,255,255,0) 72%)}
+.sd-gls .lo{left:16%;bottom:2%;width:68%;height:20%;border-radius:50%;background:radial-gradient(ellipse at 50% 100%,rgba(150,225,255,.5),rgba(150,225,255,0) 70%)}
+.sd-gls .rim{inset:0;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(255,255,255,.4),inset 0 0 22px rgba(150,225,255,.45);animation:gshine 7s ease-in-out infinite alternate}
+@keyframes gshine{from{opacity:.75}to{opacity:1}}
+.sd-gls .sheen{background:linear-gradient(115deg,rgba(255,255,255,0) 40%,rgba(255,255,255,.3) 50%,rgba(255,255,255,0) 60%)}
+.sd-gls .arcs{stroke:rgba(255,255,255,.4);stroke-width:1.5}
+/* Сонар: толща воды темнеет вниз, свет сверху, пузырьки и кольца тише, отметки глубины мельче */
+.radar.sonar{background:radial-gradient(circle at 50% 18%,#1297B4 0%,#0B5C86 38%,#07305A 68%,#04172F 100%);box-shadow:inset 0 0 0 1px rgba(150,230,255,.22),inset 0 -40px 70px rgba(2,10,30,.55),0 0 0 12px rgba(127,243,255,.05)}
+.sd-sonar .deep{inset:0;border-radius:50%;background:linear-gradient(180deg,rgba(180,245,255,.14) 0%,rgba(180,245,255,0) 32%,rgba(2,10,30,0) 55%,rgba(2,10,30,.5) 100%)}
+.sd-sonar .ray{opacity:.75}
+.sd-sonar .png{border-width:1.5px;border-color:rgba(127,243,255,.42)}
+.sd-sonar .bub{border-width:1px;border-color:rgba(210,248,255,.42);background:radial-gradient(circle at 35% 35%,rgba(255,255,255,.45),rgba(255,255,255,0) 60%);transform:scale(.8)}
+.sd-sonar .dep text{fill-opacity:.38;font-size:8px;letter-spacing:.06em}
+.radar.sonar .zones{opacity:.55}
 /* Адаптив (08.12): телефон в Telegram главный (высота экрана, вырезы, клавиатура, палец), веб, пасхалки. Идёт самым последним */
 /* ==== adaptive (2026-12-08): phone first, Telegram viewport and safe areas, keyboard, thumb zone; on the web the bar stays at the bottom ==== */
 /* --vh real visible height (minus keyboard), --vhs stable height, --sat/--sab safe areas incl. Telegram fullscreen, --tabh room the bottom bar takes */
@@ -2368,7 +2406,7 @@ const COUNTRIES=[
 const EU=new Set(["Кипр","Польша","Германия","Нидерланды","Испания","Португалия"]);
 const RELOC=["Кипр","Грузия","Армения","Сербия","ОАЭ","Таиланд","Португалия","Испания"];
 const PAL=[["#C9F04B","#071338","#B9A6FF","#071338"],["#B9A6FF","#071338","#FFFFFF","#071338"],["#0F1F52","#C9F04B","#96C8FF","#FFFFFF"],["#96C8FF","#071338","#C9F04B","#071338"],["#FFFFFF","#0F1F52","#FF6FAE","#071338"],["#FF6FAE","#071338","#FFD6E8","#071338"],["#182C68","#B9A6FF","#C9F04B","#FFFFFF"],["#071338","#96C8FF","#FF6FAE","#FFFFFF"],["#F2F0FF","#B9A6FF","#071338","#071338"],["#C9F04B","#96C8FF","#071338","#071338"]];
-const SKINS=[["classic","Марина","Тёмно-синий с лаймом, базовый",0,"#13285E"],["gradient","Градиент","Мягкий: глубина и плавные переходы",120,"#3B2E8C"],["neon","Техно","Как настоящий: зелёный экран и шкала градусов",120,"#03140B"],["cyber","Кибер","Контуры, прицелы и глубокий контраст",120,"#5B14A8"],["glass","Стекло","Чистое синее стекло с бликами",120,"#2E7BFF"],["pink","Закат","Розовый в фиолетовый, тёмные точки",120,"#FF6FAE"],["city","Неон-сити","Пальмы, неон и закатные цвета",120,"#FF4F9A"],["retro","Ретро","Синтвейв: сетка и ретро-солнце",120,"#4A0E8F"],["rainbow","Радуга","Все цвета по кругу",120,"#B46BFF"],["sonar","Сонар","Глубокая вода, коралловые точки",120,"#0A3F66"]];
+const SKINS=[["classic","Марина","Тёмно-синий с лаймом, базовый",0,"#13285E"],["gradient","Градиент","Мягкий: глубина и плавные переходы",120,"#3B2E8C"],["neon","Техно","Как настоящий: зелёный экран и шкала градусов",120,"#03140B"],["cyber","Кибер","Контуры, прицелы и глубокий контраст",120,"#5B14A8"],["glass","Стекло","Чистое синее стекло с бликами",120,"#2E7BFF"],["city","Неон-сити","Пальмы, неон и закатные цвета",120,"#FF4F9A"],["retro","Ретро","Синтвейв: сетка и ретро-солнце",120,"#4A0E8F"],["rainbow","Радуга","Все цвета по кругу",120,"#B46BFF"],["sonar","Сонар","Глубокая вода, коралловые точки",120,"#0A3F66"]];
 const LEVELS=[[0,"Стажёр радара"],[60,"Разведчик"],[180,"Охотник за офферами"],[400,"Снайпер откликов"],[800,"Гроза HR"],[1500,"Легенда рынка"],[3000,"Мастер радара"]];
 const ACH=[
  ["resume","CV","Резюме в деле","Загрузить резюме",20,s=>s.resume],
@@ -2395,9 +2433,12 @@ let lastRunR=null,runEnd={};
 let onbRadar=false,peek="",lastRun=null,runTimers=[],qResults=null,qText="",retried=false,inviteFrom="";
 const st={q:"",m:"",tags:new Set(),country:"",sort:"best",view:"feed",layout:"grid",day:"",unseen:false,allC:false,fmore:false};
 try{acc=localStorage.getItem("jr-acc")==="test"?"test":"personal";const u=JSON.parse(localStorage.getItem("jr-ui")||"{}");if(u.view)st.view=u.view;if(u.sort)st.sort=u.sort;if(u.layout)st.layout=u.layout==="list"?"grid":u.layout;if(u.tab)tab=u.tab;}catch(e){}
-for(const a of ["personal","test"]){let p={};try{p=JSON.parse(localStorage.getItem("jr-prof-"+a)||"{}");}catch(e){}profs[a]={...structuredClone(DEF[a]),...p};}
+for(const a of ["personal","test"]){let p={};try{p=JSON.parse(localStorage.getItem("jr-prof-"+a)||"{}");}catch(e){}profs[a]={...structuredClone(DEF[a]),...p};if(!SKINS.some(x=>x[0]===profs[a].skin))profs[a].skin="classic";}
 try{marksBy.personal=JSON.parse(localStorage.getItem("jr-marks")||"{}");marksBy.test=JSON.parse(localStorage.getItem("jr-marks-test")||"{}");}catch(e){}
 if(/^#invite-[a-z0-9]+$/i.test(location.hash))inviteFrom=location.hash.slice(8);
+/* подарочная ссылка #gift-<код>: код из GIFTS зачисляется один раз на аккаунт */
+const GIFTS={"k1209":1000};
+function applyGift(){const m=/^#gift-([a-z0-9]+)$/i.exec(location.hash);if(!m)return;const code=m[1].toLowerCase(),n=GIFTS[code],p=P();if(!n||(p.gifts||[]).includes(code))return;p.gifts=[...(p.gifts||[]),code];p.giftCoins=(p.giftCoins||0)+n;saveProf();history.replaceState(null,"",location.pathname+location.search);setTimeout(()=>toast(`+${n} монет: подарок от Блипа`),900);}
 
 const P=()=>profs[acc];
 const marks=()=>marksBy[acc];
@@ -2700,7 +2741,7 @@ function economy(a=acc){
   const xp=s.applied*10+s.interviews*30+s.offers*100+s.friends*50+Math.min(s.dead,20)*3+unlocked.reduce((t,x)=>t+x[4],0);
   let li=0;LEVELS.forEach((l,i)=>{if(xp>=l[0])li=i;});
   const next=LEVELS[li+1];
-  return {s,unlocked,xp,coins:Math.max(0,xp+(GIFT[a]||0)-(p.spent||0)),level:LEVELS[li][1],li,from:LEVELS[li][0],to:next?next[0]:null};
+  return {s,unlocked,xp,coins:Math.max(0,xp+(GIFT[a]||0)+(p.giftCoins||0)-(p.spent||0)),level:LEVELS[li][1],li,from:LEVELS[li][0],to:next?next[0]:null};
 }
 function checkAch(){
   const p=P(),e=economy(),ids=e.unlocked.map(x=>x[0]);
@@ -2938,11 +2979,11 @@ function skinDeco(sk){
   const star=(x,y,sz,t,o)=>`<svg class="sdk" viewBox="-10 -10 20 20" style="left:${x}%;top:${y}%;width:${sz}px;height:${sz}px;${ph(t,o)}">${SPK}</svg>`;
   if(sk==="sonar"){
     const bub=[[24,9,7,0],[36,6,11,1700],[61,8,8,3900],[70,5,12,800],[47,7,9,5200],[30,5,10,6400],[78,6,9,2600]].map(([x,s2,d,o])=>`<b class="bub" style="left:${x}%;width:${s2}px;height:${s2}px;animation-duration:${d}s;${ph(d*1000,o)}"></b>`).join("");
-    return `<i class="sdeco sd-sonar" aria-hidden="true"><b class="ray"></b><b class="png" style="${ph(4200)}"></b><b class="png" style="${ph(4200,2100)}"></b>${bub}<svg class="dep" viewBox="0 0 400 400"><text x="206" y="25">200 м</text><text x="206" y="71">150 м</text><text x="206" y="118">100 м</text><text x="206" y="164">50 м</text></svg></i>`;}
+    return `<i class="sdeco sd-sonar" aria-hidden="true"><b class="deep"></b><b class="ray"></b><b class="png" style="${ph(4200)}"></b><b class="png" style="${ph(4200,2100)}"></b>${bub}<svg class="dep" viewBox="0 0 400 400"><text x="206" y="25">200 м</text><text x="206" y="71">150 м</text><text x="206" y="118">100 м</text><text x="206" y="164">50 м</text></svg></i>`;}
   if(sk==="pink"){
     return `<i class="sdeco sd-sun" aria-hidden="true">${bg("pink")}<b class="glow" style="${ph(6000)}"></b>${star(22,18,12,3200,0)}${star(74,14,9,3200,900)}${star(60,26,7,3200,1900)}${star(34,30,7,3200,2500)}<svg class="birds" viewBox="0 0 60 20"><path d="M4 12q5-6 10 0q5-6 10 0M34 6q4-5 8 0q4-5 8 0"/></svg></i>`;}
   if(sk==="rainbow"){
-    return `<i class="sdeco sd-rbw" aria-hidden="true">${bg("rainbow")}<b class="gl"></b>${star(18,24,14,2600,0)}${star(80,20,10,2600,700)}${star(84,70,13,2600,1400)}${star(14,72,9,2600,2000)}${star(50,9,8,2600,1100)}</i>`;}
+    return `<i class="sdeco sd-rbw" aria-hidden="true">${bg("rainbow")}${star(18,24,14,2600,0)}${star(80,20,10,2600,700)}${star(84,70,13,2600,1400)}${star(14,72,9,2600,2000)}${star(50,9,8,2600,1100)}</i>`;}
   if(sk==="neon"){return `<i class="sdeco sd-neon" aria-hidden="true">${bg("neon")}</i>`;}
   if(sk==="gradient"){
     return `<i class="sdeco sd-grad" aria-hidden="true">${bg("gradient")}<b class="aur a3" style="${ph(22000,3000)}"></b><b class="arc" style="${ph(40000)}"></b>${star(70,22,9,3400,0)}${star(26,66,7,3400,1500)}</i>`;}
@@ -2951,7 +2992,7 @@ function skinDeco(sk){
     const cross=[[22,30,0],[78,24,900],[70,78,1700],[24,70,600]].map(([x,y,o])=>`<b class="cx" style="left:${x}%;top:${y}%;${ph(2600,o)}"></b>`).join("");
     return `<i class="sdeco sd-cyb" aria-hidden="true">${bg("cyber")}<svg class="cont" viewBox="0 0 400 400" style="${ph(90000)}">${cont}</svg><b class="scan" style="${ph(5200)}"></b>${cross}</i>`;}
   if(sk==="glass"){
-    return `<i class="sdeco sd-gls" aria-hidden="true">${bg("glass")}<b class="sheen" style="${ph(16000)}"></b><b class="hi"></b><svg class="arcs" viewBox="0 0 400 400" style="${ph(48000)}"><path d="M60 110A170 170 0 0 1 200 30"/><path d="M340 300A170 170 0 0 1 220 368"/></svg>${star(28,26,10,3600,0)}${star(74,20,7,3600,1200)}</i>`;}
+    return `<i class="sdeco sd-gls" aria-hidden="true">${bg("glass")}<b class="shade"></b><b class="sheen" style="${ph(16000)}"></b><b class="hi"></b><b class="lo"></b><b class="rim"></b><svg class="arcs" viewBox="0 0 400 400" style="${ph(48000)}"><path d="M60 110A170 170 0 0 1 200 30"/><path d="M340 300A170 170 0 0 1 220 368"/></svg>${star(28,26,10,3600,0)}${star(74,20,7,3600,1200)}</i>`;}
   if(sk==="city"){
     return `<i class="sdeco sd-city" aria-hidden="true">${bg("city")}<b class="sun" style="${ph(7000)}"></b><b class="shim s1" style="${ph(4000)}"></b><b class="shim s2" style="${ph(4000,1300)}"></b><b class="shim s3" style="${ph(4000,2600)}"></b><b class="haze"></b>${star(36,16,9,3200,0)}${star(64,12,7,3200,1400)}${star(20,30,6,3200,800)}</i>`;}
 
@@ -2976,7 +3017,7 @@ function uniShow(){
   if(P().skin!=="rainbow"||document.hidden||sheet||$("#uni")){uniPlan();return;}
   const u=document.createElement("button");u.id="uni";u.className="uni";u.setAttribute("aria-label","Единорог");u.innerHTML=UNI;document.body.appendChild(u);
   requestAnimationFrame(()=>u.classList.add("on"));
-  const bye=()=>{u.classList.remove("on");u.classList.add("off");setTimeout(()=>u.remove(),700);uniPlan();};
+  const bye=()=>{u.classList.remove("hop");u.classList.add("off");setTimeout(()=>u.remove(),700);uniPlan();};
   u.onclick=()=>{clearTimeout(u.t);u.classList.add("hop");toast("Единорог пожелал удачи с откликами");setTimeout(bye,700);};
   u.t=setTimeout(bye,4200);
 }
@@ -4369,7 +4410,7 @@ document.addEventListener("drop",e=>{const d=e.target.closest&&e.target.closest(
 
 /* Старт приложения */
 {const p=P();if(p.onbPend&&p.onboarded){if(radars(p).some(r=>r.id===p.onbPend)){if(p.ar!==p.onbPend)useRadar(p.onbPend);onbRadar=true;onbStep=0;}else p.onbPend=null;}}
-render();renderOnb();boot();setTimeout(billSchedule,5000);uniPlan(true);
+applyGift();render();renderOnb();boot();setTimeout(billSchedule,5000);uniPlan(true);
 }
 </script>
 </body></html>

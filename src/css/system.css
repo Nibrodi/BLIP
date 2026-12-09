@@ -915,3 +915,41 @@ small.sfree{margin-left:6px;padding:2px 8px;border-radius:999px;background:rgba(
 .sd-city .s1{top:72%;width:30%;margin-left:-15%}.sd-city .s2{top:78%;width:20%;margin-left:-10%}.sd-city .s3{top:84%;width:12%;margin-left:-6%}
 .sd-retro .hz{left:-10%;right:-10%;top:52%;height:10%;background:radial-gradient(ellipse at 50% 50%,rgba(255,79,216,.55),rgba(255,79,216,0) 70%);animation:sglow 5s ease-in-out infinite}
 .sd-retro .ray{left:50%;top:-10%;width:60%;height:70%;margin-left:-30%;background:radial-gradient(ellipse at 50% 60%,rgba(255,209,102,.28),rgba(255,140,120,0) 70%);animation:sglow 6s ease-in-out infinite}
+
+/* ==== patch56: Радуга остаётся радугой (картинка крутится, без сдвига оттенка и белой дымки); единорог выезжает плавно ==== */
+.sd-rbw .bgi{inset:-10%;animation:rbturn 110s linear infinite;filter:saturate(1.3) contrast(1.05)}
+@keyframes rbturn{from{transform:rotate(0) scale(1.04)}to{transform:rotate(360deg) scale(1.04)}}
+.sd-rbw .gl{display:none}
+.uni{transition:none}
+.uni.on{animation:uin .8s cubic-bezier(.2,1.15,.4,1) both}
+@keyframes uin{from{transform:translateY(105%) rotate(-8deg)}to{transform:translateY(8%) rotate(0)}}
+.uni.on svg{animation-delay:.8s}
+.uni.hop{animation:none;transition:transform .25s ease-out}
+.uni.off{animation:uout .55s ease-in both}
+@keyframes uout{from{transform:translateY(8%) rotate(0)}to{transform:translateY(112%) rotate(-10deg)}}
+@media (prefers-reduced-motion:reduce){.uni,.uni.on,.uni.off{animation:none!important}}
+
+/* ==== patch57 (Катерина 09.12): Ретро с солнцем в центре, Стекло стекляннее, Сонар аккуратнее и глубже, Закат спрятан ==== */
+.sd-retro .hz{top:62%}
+.sd-retro .ray{top:12%;height:76%;background:radial-gradient(ellipse at 50% 50%,rgba(255,209,102,.22),rgba(255,140,120,0) 68%)}
+.radar.retro .zones{opacity:.42}
+/* Стекло: толстый светящийся край, блик сверху, отражение снизу, тёмная глубина к краю */
+.radar.glass{--d1:#DCC3FF;--d2:#FFE45C;--d3:rgba(255,255,255,.78);--ds:rgba(255,255,255,.35);--rl:rgba(190,230,255,.28);box-shadow:inset 0 0 0 2.5px rgba(255,255,255,.62),inset 0 0 0 7px rgba(140,220,255,.16),inset 0 0 34px rgba(110,200,255,.35),inset 0 28px 56px rgba(255,255,255,.14),inset 0 -34px 60px rgba(0,16,80,.5),0 0 0 2px rgba(120,215,255,.45),0 0 26px 3px rgba(70,180,255,.6),0 34px 70px -22px rgba(40,120,255,.85)}
+.radar.glass .blip .bdot{filter:drop-shadow(0 0 5px rgba(220,195,255,.85))}
+.radar.glass .zones{opacity:.55}
+.sd-gls .bgi{opacity:.85}
+.sd-gls .shade{inset:0;border-radius:50%;background:radial-gradient(circle at 50% 50%,rgba(4,18,70,0) 46%,rgba(4,18,70,.45) 84%,rgba(90,190,255,.25) 100%)}
+.sd-gls .hi{left:6%;top:1.5%;width:88%;height:36%;background:radial-gradient(ellipse at 50% 0%,rgba(255,255,255,.62),rgba(255,255,255,.16) 42%,rgba(255,255,255,0) 72%)}
+.sd-gls .lo{left:16%;bottom:2%;width:68%;height:20%;border-radius:50%;background:radial-gradient(ellipse at 50% 100%,rgba(150,225,255,.5),rgba(150,225,255,0) 70%)}
+.sd-gls .rim{inset:0;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(255,255,255,.4),inset 0 0 22px rgba(150,225,255,.45);animation:gshine 7s ease-in-out infinite alternate}
+@keyframes gshine{from{opacity:.75}to{opacity:1}}
+.sd-gls .sheen{background:linear-gradient(115deg,rgba(255,255,255,0) 40%,rgba(255,255,255,.3) 50%,rgba(255,255,255,0) 60%)}
+.sd-gls .arcs{stroke:rgba(255,255,255,.4);stroke-width:1.5}
+/* Сонар: толща воды темнеет вниз, свет сверху, пузырьки и кольца тише, отметки глубины мельче */
+.radar.sonar{background:radial-gradient(circle at 50% 18%,#1297B4 0%,#0B5C86 38%,#07305A 68%,#04172F 100%);box-shadow:inset 0 0 0 1px rgba(150,230,255,.22),inset 0 -40px 70px rgba(2,10,30,.55),0 0 0 12px rgba(127,243,255,.05)}
+.sd-sonar .deep{inset:0;border-radius:50%;background:linear-gradient(180deg,rgba(180,245,255,.14) 0%,rgba(180,245,255,0) 32%,rgba(2,10,30,0) 55%,rgba(2,10,30,.5) 100%)}
+.sd-sonar .ray{opacity:.75}
+.sd-sonar .png{border-width:1.5px;border-color:rgba(127,243,255,.42)}
+.sd-sonar .bub{border-width:1px;border-color:rgba(210,248,255,.42);background:radial-gradient(circle at 35% 35%,rgba(255,255,255,.45),rgba(255,255,255,0) 60%);transform:scale(.8)}
+.sd-sonar .dep text{fill-opacity:.38;font-size:8px;letter-spacing:.06em}
+.radar.sonar .zones{opacity:.55}
