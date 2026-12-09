@@ -39,7 +39,7 @@ function renderJob(){
     ${j.why?`<div class="jwhy"><h4>Почему подходит</h4><p>${esc(j.why)}</p><button class="lnk" id="similar" data-key="${j.key}">Похожие вакансии →</button></div>`:`<div class="jwhy plain"><button class="lnk" id="similar" data-key="${j.key}">Похожие вакансии →</button></div>`}
     ${w>=1&&w<9?`<div class="wavebox"><b>Поймана ${["первым","вторым","третьим"][w]||"дополнительным"} поиском в ${hhmm(j.found)}</b><span>С одним утренним поиском пришла бы только завтра.</span></div>`:""}
     <section class="jsec"><h3>Мой отклик</h3>
-      <div class="jlab"><span>Статус</span><small>+10 за отклик, +30 за собеседование, +100 за оффер</small></div>
+      <div class="jlab"><span>Статус</span><small>+10 за отклик (до 10 в день), +30 за собеседование, +100 за оффер</small></div>
       <div class="stpick">${STATUSES.filter(x=>x!=="Не подходит"&&x!=="Отказ").map(x=>`<button data-st="${esc(x)}" aria-pressed="${x===s}">${esc(STL(x))}</button>`).join("")}</div>
       <div class="jlab"><span>Сопроводительное письмо</span></div>
       ${mk.letter?`<div class="letter" id="letter">${esc(mk.letter)}</div><div class="row jrow"><button class="btn ghost" data-copy="letter">Скопировать</button></div>`:`<div class="letter muted" id="letter">Напишем письмо под эту вакансию по твоему резюме.</div><div class="row jrow"><button class="btn ink" id="mkletter" data-key="${j.key}">Написать ${cost(25)}</button></div>`}
@@ -50,11 +50,13 @@ function renderJob(){
     ${isHidden(j)?`<div class="warn">Скрыта${mk.hideReason?": "+esc(mk.hideReason.toLowerCase()):""}. <button class="lnk" data-unhide="${j.key}">Вернуть в ленту</button></div>`:isClosed(j)?"":`<details class="more"><summary>Не подходит? Скрыть с причиной</summary><div class="chips hidebox">${REASONS.map(r=>`<button class="chip" data-hide="${j.key}" data-r="${esc(r)}">${esc(r)}</button>`).join("")}</div></details>`}
   </div>`,"job");
 }
+const letterBusy={}; /* a second tap while the letter is being written must not charge again */
 async function makeLetter(key,btn){
   const j=jobs.find(x=>x.key===key),p=P();if(!j)return;
   if(!sampleFn){toast("Письма пишутся, когда приложение открыто в claude.ai");return;}
   if(!p.resume){toast("Сначала загрузи резюме");openSheet("resume");return;}
-  if(!spend(25))return;
+  if(letterBusy[key])return;
+  if(!spend(25))return;letterBusy[key]=1;
   btn.disabled=true;const el=$("#letter");
   const prompt=`Напиши короткое сопроводительное письмо (120-180 слов) от кандидата на вакансию. Язык письма: английский, если вакансия не на русскоязычном рынке, иначе русский. Без клише и выдуманных фактов: опирайся только на резюме.
 Вакансия: ${j.role} в ${j.c}. Формат: ${j.fmt}. Домен: ${j.dom}. Заметки о совпадении: ${j.why}
@@ -66,5 +68,6 @@ async function makeLetter(key,btn){
     const r=await sampleFn(prompt,{onText:({text})=>{const e2=$("#letter");if(e2){e2.classList.remove("muted");e2.textContent=text;}}});
     saveMark(key,{letter:r.text.trim()});
   }catch(e){refund(25);if(el)el.textContent=e&&e.code==="rate_limited"?"Claude просит передохнуть. Монетки вернули, попробуй через пару минут.":"Не получилось написать письмо, монетки вернули.";btn.disabled=false;}
+  finally{delete letterBusy[key];}
 }
 

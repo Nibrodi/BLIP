@@ -8,7 +8,7 @@ ST=L.index('<style>')+1; STE=next(i for i,x in enumerate(L) if x.startswith('</s
 css='\n'.join(L[ST:STE-1])
 R,tail=rules(css); assert ''.join(R)+tail==css and tail.strip()==''
 # ---------- zones ----------
-Z=['tokens','shell','ui','radar','game','found','job','resume','profile','magic','onboarding','system']
+Z=['tokens','shell','ui','radar','game','found','job','resume','profile','magic','onboarding','system','adaptive']
 KEY={
 'magic':'tjw tshint tside thint tlock fcook mcw ckv ckh ckhl ckhr b8hint b8fx mhcook dghost tqf tadv mstars tw spk zsel zarr zcur zn zdd zpop zind zbody zdl tverdict trv tjob ztile zmini zpair zper zlead zfx zdays ztabs #bq zhead zg zchg zrow zring zbars zw zline zadv zluck bqf bqs b8box b8w b8sh b8d b8q cap late ckpop ckfoot ckmore shuf deal crack mgrid mhero mstk mcard mh mtag mjobs tspread tslot tcard tback tface tsvg tm tverdict zs zres zpct zbar b8 ck ckt mfoot',
 'shell':'topbar topin logo spacer coins coin me av tabs tab tabind wrap #main',
@@ -73,8 +73,11 @@ def zsplit(r):
         res.append((z,(lead if first else '\n')+','.join(lst)+body)); first=False
     return res
 SYS=next((k for k,r in enumerate(R) if '/* ==== design system' in r),len(R))
+ADP=next((k for k,r in enumerate(R) if '/* ==== adaptive' in r),len(R))
 for i,r in enumerate(R):
     head=strip_comments(r[:r.index('{')]).strip()
+    if i>=ADP:
+        seq.append((i,'adaptive',r)); continue
     if i>=SYS:
         seq.append((i,'system',r)); continue
     if head.startswith('@media'):
@@ -106,7 +109,8 @@ TITLE={
 'profile':'Профиль: уровень, ачивки, магазин, аккаунты, друзья, история поисков, автопоиск',
 'magic':'Вкладка Магия: таро, гороскоп, шар, печенька',
 'onboarding':'Онбординг: 5 шагов знакомства, загрузка файла',
-'system':'Дизайн-система (08.12): шкала шрифтов, отступы, скругления для всех зон и все слои, дописанные после неё (правки после проверки, шапка и гороскоп Магии). Идёт последним и перебивает зоны',
+'system':'Дизайн-система (08.12): шкала шрифтов, отступы, скругления для всех зон и все слои, дописанные после неё (правки после проверки, шапка и гороскоп Магии). Идёт после зон и перебивает их',
+'adaptive':'Адаптив (08.12): телефон в Telegram главный (высота экрана, вырезы, клавиатура, палец), веб с табами в шапке, пасхалки. Идёт самым последним',
 }
 os.makedirs(OUT+'/css',exist_ok=True)
 for z in Z:
@@ -122,7 +126,7 @@ M=[('state','const $='),('ui/faces','/* ---------- funny faces'),('data/jobs','/
 ('profile/profile','let ptab='),('ui/sheets','function renderSheet('),('onboarding','/* ---------- onboarding'),
 ('resume/files','/* ---------- files'),('resume/review','/* ---------- Claude'),('job/job','async function makeLetter('),
 ('radar/scan','/* ---------- scan'),('game/games','/* ---------- mini games'),('radar/scan','function paintRadar('),
-('app','/* ---------- render'),('radar/skins','/* skins: their own life'),('magic/magic','/* Magic: the fortune cookie floats'),('app','function switchAcc('),('radar/tooltip','function blipTip('),('events','document.addEventListener("click"'),
+('app','/* ---------- render'),('radar/skins','/* skins: their own life'),('magic/magic','/* Magic: the fortune cookie floats'),('app','function switchAcc('),('radar/tooltip','function blipTip('),('ui/mobile','/* ---------- mobile'),('events','document.addEventListener("click"'),
 ('data/live','const MCP_MSG='),('main','render();renderOnb();boot();')]
 SC=L.index('<script>')+1; SE=L.index('</script>')+1  # 1-based
 assert L[SC]=='{' and L[SE-2]=='}'

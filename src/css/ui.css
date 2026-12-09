@@ -144,3 +144,6 @@ input.f,textarea.f,select.f,select.s{background:rgba(255,255,255,.07);border-col
 @media(prefers-reduced-motion:reduce){.sheet.in{animation:none}}
 .sheet.cookie{max-width:420px;text-align:center}
 .hrt{display:inline-flex;align-items:center;gap:10px}
+
+/* toast with an action («Вернуть» after deleting a radar) */
+.toast .tact{flex:none;border:0;background:none;color:inherit;font:inherit;font-weight:800;text-decoration:underline;text-underline-offset:3px;padding:6px 2px;margin:-6px 0;cursor:pointer}

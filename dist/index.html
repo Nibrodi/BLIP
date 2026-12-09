@@ -266,6 +266,9 @@ input.f,textarea.f,select.f,select.s{background:rgba(255,255,255,.07);border-col
 @media(prefers-reduced-motion:reduce){.sheet.in{animation:none}}
 .sheet.cookie{max-width:420px;text-align:center}
 .hrt{display:inline-flex;align-items:center;gap:10px}
+
+/* toast with an action («Вернуть» after deleting a radar) */
+.toast .tact{flex:none;border:0;background:none;color:inherit;font:inherit;font-weight:800;text-decoration:underline;text-underline-offset:3px;padding:6px 2px;margin:-6px 0;cursor:pointer}
 /* Главная (вкладка Радар): радар, луч, точки, превью, задание, «Что ищет радар», бенто-плитки, свежие */
 /* radar tab */
 .rgrid{display:grid;gap:18px;padding-block:18px 24px}
@@ -813,6 +816,9 @@ article.unseen .card{box-shadow:inset 0 0 0 1.5px rgba(255,111,174,.75),0 0 0 4p
   .fmain{min-width:0}
   .bar .fbtn{display:none}}
 .fhead .rtabs{margin-bottom:12px}
+
+/* speed: cards below the screen are not laid out or painted until you scroll to them; the margin keeps the hover lift and glow visible */
+.grid>article{content-visibility:auto;contain-intrinsic-size:auto 300px;overflow-clip-margin:14px}
 /* Карточка вакансии (шторка): факты, статусы, письмо, «Вакансия мертва», похожие */
 .dot.live{background:#00b37a}
 .sheet.job{padding:0 0 calc(30px + env(safe-area-inset-bottom,0px))}
@@ -925,6 +931,12 @@ details.more .deadbox{background:var(--card2)}.fhero .dot.live{background:#1E9E4
 .fbs .cl span{background:rgba(255,255,255,.08)}
 .fbe{display:grid;gap:6px;text-align:center;padding:26px 18px}
 .fbe b{font:700 16px Unbounded,sans-serif}
+
+/* paste the resume as text when there is no file (phone, LinkedIn) */
+.cvpaste{margin-top:10px}
+.cvpaste summary{cursor:pointer;list-style:none;font-weight:700;font-size:14px;color:var(--lime);padding:6px 0}
+.cvpaste summary::-webkit-details-marker{display:none}
+.cvpaste textarea{margin-top:6px;min-height:120px;resize:vertical}
 /* Профиль: уровень, ачивки, магазин, аккаунты, друзья, история поисков, автопоиск */
 .accs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
 .acc{border:2px solid var(--line);background:var(--card);border-radius:18px;padding:14px;text-align:left;cursor:pointer;display:grid;gap:8px}
@@ -1972,16 +1984,16 @@ small.sfree{margin-left:6px;padding:2px 8px;border-radius:999px;background:rgba(
   .mgrid>.mcard.tarot>.tside>.tspread{gap:24px}
 }
 
-/* ==== patch49: filter column in its own frame ==== */
-.fopt[aria-pressed=true]{background:rgba(255,255,255,.08)}
-.fopt:not([aria-pressed=true]):hover{background:rgba(255,255,255,.045)}
+/* ==== patch49 + patch53: filter column without a background (09.12 «убери фон у фильтров») ==== */
+.fopt,.fopt[aria-pressed=true],.fopt:hover{background:none}
+@media(hover:hover){.fopt:hover{background:rgba(255,255,255,.045)}}
 @media(min-width:1000px){
-  .flay{grid-template-columns:minmax(0,1fr) 272px;gap:28px}
-  .fside{margin:0;padding:0 10px;max-height:calc(100dvh - 184px);background:var(--card);border:1px solid var(--line);border-radius:28px;overscroll-behavior:contain}
-  .fside>.fp{gap:18px;padding-bottom:40px}
-  .fside .fph{position:sticky;top:0;z-index:2;margin:0 -10px;padding:20px 20px 8px;background:var(--card)}
-  .fside .fph::after{content:"";position:absolute;left:0;right:0;top:100%;height:18px;background:linear-gradient(var(--card),transparent);pointer-events:none}
-  .fside::after{content:"";position:sticky;bottom:0;z-index:2;display:block;height:40px;margin:-40px -10px 0;background:linear-gradient(to bottom,transparent,var(--card));pointer-events:none}
+  .flay{grid-template-columns:minmax(0,1fr) 256px;gap:32px}
+  .fside{margin:0 -10px 0 0;padding:0;max-height:calc(100dvh - 260px);overscroll-behavior:contain}
+  .fside>.fp{gap:18px;padding-bottom:28px}
+  .fside .fph{position:sticky;top:0;z-index:2;padding:2px 10px 8px;background:var(--bg)}
+  .fside .fph::after{content:"";position:absolute;left:0;right:0;top:100%;height:14px;background:linear-gradient(var(--bg),transparent);pointer-events:none}
+  .fside::after{content:"";position:sticky;bottom:0;z-index:2;display:block;height:28px;margin-top:-28px;background:linear-gradient(to bottom,transparent,var(--bg));pointer-events:none}
 }
 
 /* ==== patch50: the radar shows it is searching ==== */
@@ -2043,6 +2055,172 @@ small.sfree{margin-left:6px;padding:2px 8px;border-radius:999px;background:rgba(
 .sheet.tshare .tsimg{display:block;width:min(100%,360px);margin:16px auto 4px;border-radius:20px;box-shadow:0 20px 40px -20px rgba(0,0,0,.8)}
 .tsbar{flex-wrap:wrap;gap:10px}
 .tsbar .btn{gap:8px;text-decoration:none}
+
+/* system: readability pass 08.12 — подписи не мельче 13, бейджи 12, длинный текст с воздухом */
+.ptabs small:not(.sfree){font-size:13px}
+.jf b{line-height:1.45;font-weight:600}.jf.sal b{font-weight:700}
+.jwhy p{max-width:68ch}
+.tslot .tm{font-size:12px}
+.tslot p{line-height:1.5}
+.slot>span{min-width:0}
+.slot select.s{flex-shrink:0}
+@media(max-width:640px){
+ .tslot>small{font-size:13px}
+ .fmi{padding-inline:8px}
+ .fmi span{font-size:13px;line-height:1.2;-webkit-hyphens:auto;hyphens:auto;overflow-wrap:anywhere}
+ .mhcook em{font-size:12px}
+}
+@media(max-width:640px){
+ .seg.ptabs button{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:9px 6px;line-height:1.1;border-radius:20px}
+ .seg.ptabs{border-radius:24px}
+ .ptabs small.sfree{margin-left:0}
+ .ptabs .pp{display:inline-flex;align-items:center;gap:3px}
+}
+@media(max-width:520px){.tslot .tm{font:800 12px/1.2 Manrope,sans-serif;letter-spacing:0}}
+/* зарплата на телефоне: в обложке она обрезалась до «от …», переносим строкой под компанию */
+.msal{display:none}
+@media(max-width:600px){
+ .grid .cov .salt,.hscroll .cov .salt{display:none}
+ .grid .msal,.hscroll .msal{display:block;margin-top:6px;font:800 14px/1.25 Manrope,sans-serif;color:var(--lime);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .msal small{margin-left:2px;font-size:13px;font-weight:700;color:var(--mute)}
+}
+@media(max-width:600px){.meta .role{font-size:15px;line-height:1.3}}
+@media(min-width:641px){.jgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* Адаптив (08.12): телефон в Telegram главный (высота экрана, вырезы, клавиатура, палец), веб, пасхалки. Идёт самым последним */
+/* ==== adaptive (2026-12-08): phone first, Telegram viewport and safe areas, keyboard, thumb zone; on the web the bar stays at the bottom ==== */
+/* --vh real visible height (minus keyboard), --vhs stable height, --sat/--sab safe areas incl. Telegram fullscreen, --tabh room the bottom bar takes */
+:root{--vh:100dvh;--vhs:100svh;--sat:max(env(safe-area-inset-top,0px),var(--tg-top,0px));--sab:max(env(safe-area-inset-bottom,0px),var(--tg-bottom,0px));--hdr:68px;--tabh:calc(90px + var(--sab))}
+@media(max-width:600px){:root{--hdr:56px}}
+
+/* ---------- touch basics ---------- */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{-webkit-tap-highlight-color:transparent;padding-bottom:calc(var(--tabh) + 18px);overscroll-behavior-y:none}
+button,a,[role=button],[data-open],label{touch-action:manipulation}
+.tab,.btn,.chip,.seg button,.tile,.rqc,.fav,.coins,.me,.logo,.dcard,.mch,.b8,.tcard{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+/* iOS zooms into fields under 16px: keep them at 16 on touch screens */
+@media(pointer:coarse){input:not([type=checkbox]):not([type=radio]),textarea,select{font-size:16px!important}}
+/* press feedback instead of a sticky hover on touch */
+@media(hover:none){
+  .btn:active:not(:disabled),.tile:active,.rqc:active,.chip:active,.nudge:active,.card:active,.mch:active,.coins:active,.me:active{transform:scale(.97);transition:transform .08s}
+  .tab:active{transform:scale(.95)}
+}
+/* bigger hit areas for small targets without moving anything */
+.lnk,.mcook{position:relative}
+.lnk::after,.mcook::after{content:"";position:absolute;inset:-8px -6px}
+@media(pointer:coarse){.blip::after{content:"";position:absolute;inset:-7px;border-radius:50%}}
+/* popups scroll inside, the page underneath stays put */
+#layer .sheet{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.rright,.fside,.hscroll,.rtabs{overscroll-behavior-x:contain}
+
+/* ---------- header and safe areas ---------- */
+.topbar{padding-top:var(--sat)}
+.topin{height:var(--hdr)}
+.wrap{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+
+/* ---------- bottom tab bar (phone, tablet, Telegram desktop window) ---------- */
+.tabs{bottom:calc(12px + var(--sab));transition:transform .28s cubic-bezier(.2,.9,.25,1),opacity .2s}
+/* keyboard open: the bar steps aside, fields get the room */
+body.kb .tabs,body.kb .fcook,body.kb .uni{transform:translate(-50%,calc(100% + 40px));opacity:0;pointer-events:none}
+body.kb .fcook,body.kb .uni{transform:translateY(160px)}
+body.kb{padding-bottom:24px}
+@media(max-width:600px){
+  .tabs{width:calc(100% - 24px);padding:5px}
+  .tab{height:48px}
+}
+@media(max-width:360px){
+  .tab{font-size:13px;gap:5px}
+  .tab b{font-size:0;width:8px;height:8px;padding:0;margin-left:2px;background:var(--lime)}
+  .tab b.hot{background:var(--pink)}
+  .tab[aria-pressed=true] b{background:var(--navy)}
+}
+
+/* ---------- toast: one line, never squeezed into half the screen ---------- */
+.toast{width:max-content;max-width:calc(100vw - 32px);bottom:calc(var(--tabh) + 10px);display:flex;align-items:center;gap:10px;line-height:1.3;text-align:left}
+.toast .coin{flex:none}
+body.kb .toast{bottom:auto;top:calc(var(--sat) + 12px)}
+/* phone: the toast drops from under the header, so it never hides the main button */
+@media(max-width:600px){.toast{bottom:auto;top:calc(var(--sat) + var(--hdr) + 6px)}.toast.pop{animation-name:toastdn}}
+@keyframes toastdn{from{transform:translate(-50%,-14px);opacity:0}}
+
+/* ---------- floating bits sit above the bar ---------- */
+@media(max-width:600px){.fcook{bottom:calc(var(--tabh) + 8px)}.uni{bottom:calc(var(--tabh) - 14px)}.rbar{bottom:calc(var(--tabh) + 2px)}}
+
+/* ---------- phone: Радар fits the first screen, the main button above the thumb bar ---------- */
+@media(max-width:899px){
+  .rgrid{padding-top:10px}
+  .rtabs{margin-bottom:-2px}
+  .hero .cta{margin-top:30px}
+  .hero .radar{margin-top:14px}
+  .hlast{min-height:20px}
+}
+.htop>span:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:360px){.htop{font-size:13px}}
+/* «1 поиск в день»: the chip drops under the title instead of squeezing it */
+.dch{flex-wrap:wrap;row-gap:8px}
+.dch b{white-space:nowrap}
+/* horizontal strips run edge to edge and snap */
+@media(max-width:899px){
+  .rtabs{scroll-snap-type:x proximity;scroll-padding-inline:16px;-webkit-mask:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask:linear-gradient(90deg,#000 calc(100% - 28px),transparent)}
+  .rtabs>*{scroll-snap-align:start;flex:none}
+  .hscroll{grid-auto-columns:minmax(220px,72%)}
+}
+@media(min-width:601px) and (max-width:899px){.hscroll{grid-auto-columns:minmax(220px,42%)}}
+
+/* ---------- phone: Найдено ---------- */
+@media(max-width:600px){
+  /* heart moves to the bottom corner of the cover: badges get the whole top line, the thumb reaches it */
+  .grid .cov .fav,.hscroll .cov .fav{top:auto;bottom:8px;right:8px;width:40px;height:40px}
+  .grid .cov .badge,.hscroll .cov .badge{right:8px;left:8px;top:8px}
+  .grid .cov .salt,.hscroll .cov .salt{max-width:calc(100% - 64px)}
+  .cov .badge .pill{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .fminis .ft small,.fminis em{line-height:1.2}
+}
+/* swipe deck: card, buttons and hint fit between the header and the bar */
+@media(max-width:899px){
+  .fswipe .deck{height:clamp(220px,calc(var(--vhs) - var(--sat) - var(--hdr) - var(--tabh) - 204px),580px);min-height:0;margin-top:22px}
+  .fswipe .dbtns{margin:14px 0 4px}
+}
+
+/* ---------- phone: popups respect the notch, the bar and the keyboard ---------- */
+@media(max-width:600px){
+  #layer .sheet{width:calc(100% - 16px);max-height:calc(var(--vh) - var(--sat) - 24px);padding-left:18px;padding-right:18px}
+  #layer .sheet .sx{width:44px;height:44px}
+}
+body.kb #layer .sheet{max-height:calc(var(--vh) - var(--sat) - 16px);top:calc(var(--sat) + 8px);bottom:auto;margin-top:0}
+/* a grab hint on touch: the top edge can be pulled down */
+@media(pointer:coarse) and (max-width:600px){#layer .sheet::before{content:"";position:sticky;display:block;top:-14px;width:40px;height:4px;margin:-12px auto 10px;border-radius:4px;background:rgba(255,255,255,.18);z-index:2}}
+
+/* ---------- phone sideways: short screen ---------- */
+@media(orientation:landscape) and (max-height:500px){
+  :root{--hdr:52px;--tabh:calc(70px + var(--sab))}
+  .tabs{width:min(420px,calc(100% - 24px));padding:4px}
+  .tab{height:40px}
+  .hero .radar{width:min(calc(100% - 44px),max(170px,calc(var(--vhs) - 190px)))}
+  .hero .cta{margin-top:22px}
+}
+
+/* ---------- web: the tab bar stays at the bottom, as on the phone; the radar card ends above it ---------- */
+@media(min-width:900px) and (min-height:680px){
+  body.rt .rgrid{--off:426px}
+  body.rt .rgrid.has-task{--off:542px}
+}
+/* wide screens: a bit more air, cards don't stretch forever */
+@media(min-width:1440px){.wrap{max-width:1280px}}
+
+/* ---------- easter eggs ---------- */
+.ping{position:fixed;z-index:60;width:24px;height:24px;margin:-12px 0 0 -12px;border-radius:50%;pointer-events:none;box-shadow:0 0 0 2px var(--lime),0 0 24px 2px rgba(201,240,75,.5);animation:ping 1.3s cubic-bezier(.2,.7,.3,1) forwards}
+@keyframes ping{to{transform:scale(90);opacity:0}}
+.logo.spin svg{animation:lspin .9s cubic-bezier(.3,1.3,.5,1)}
+@keyframes lspin{to{transform:rotate(360deg)}}
+.tab.wob{animation:wob .5s}
+@keyframes wob{20%{transform:rotate(-6deg)}40%{transform:rotate(5deg)}60%{transform:rotate(-3deg)}80%{transform:rotate(2deg)}}
+.radar.jolt .blip{animation:jolt .6s}
+@keyframes jolt{25%{translate:4px -6px}50%{translate:-5px 3px}75%{translate:3px 4px}}
+.unirun{position:fixed;z-index:60;bottom:12%;left:0;width:150px;height:167px;pointer-events:none;animation:unirun 3s cubic-bezier(.45,.05,.55,.95) forwards}
+.unirun svg{width:100%;height:100%;animation:unihop .35s ease-in-out infinite alternate}
+@keyframes unirun{from{transform:translateX(-170px)}to{transform:translateX(calc(100vw + 20px))}}
+@keyframes unihop{to{translate:0 -14px;rotate:-6deg}}
+@media(prefers-reduced-motion:reduce){.ping,.logo.spin svg,.tab.wob,.radar.jolt .blip,.unirun,.unirun svg{animation-duration:.01s}.tabs{transition:none}}
 </style></head><body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
 <linearGradient id="gB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fb0ff"/><stop offset=".55" stop-color="#2a6bff"/><stop offset="1" stop-color="#0a3fc0"/></linearGradient>
@@ -2086,8 +2264,8 @@ const hhmm=t=>new Date(t).toLocaleTimeString("ru-RU",{hour:"2-digit",minute:"2-d
 const plural=(n,a,b,c)=>{const m=n%10,h=n%100;return n+" "+(m===1&&h!==11?a:m>=2&&m<=4&&(h<12||h>14)?b:c);};
 const APP_URL="https://claude.ai/artifact/E7TMjC6WCR4WxFQ3zq4vo8";
 
-const SHEET={ref:{object:"node",id:"bd943436-11bd"},container:{kind:"project",id:"9318ce4b-3fc8-4514-a5cf-8816518a7b4f"},engine:"workbook",payload:{kind:"readCells",sheet:"Вакансии",range:"A1:O800"}};
-let sheetRev=null;
+const SHEET={ref:{object:"node",id:"bd943436-11bd"},container:{kind:"project",id:"9318ce4b-3fc8-4514-a5cf-8816518a7b4f"},engine:"workbook",payload:{kind:"readCells",sheet:"Вакансии",range:"A1:R3000"}};
+let sheetRev=null,sheetSettings=null,sheetDone="",loadFail=false;
 const SHEET_URL="https://claude.ai/artifact/KAXD2zPtBP75fDY3zMAvaS";
 const TRIGGER="trig_01PuMSysDZVLHx8dAjis82r6";
 const COOLDOWN=10*60*1000,SEARCH_MS=35*60*1000,RUN_TYP=20*60*1000;
@@ -2095,7 +2273,7 @@ const RUN_CAP=6; /* manual runs per day: protects the search task from spam clic
 function runGate(){
   const p=P(),n=p.runDay===today()?(p.runN||0):0;
   if(n>=RUN_CAP)return `Сегодня радар включали ${RUN_CAP} раз. Дальше он ищет сам по расписанию`;
-  if(lastRun&&Date.now()-lastRun<COOLDOWN&&!p.boosts)return "Радар ещё ищет. Следующий поиск после "+hhmm(lastRun+COOLDOWN);
+  if(p.runAt&&Date.now()-p.runAt<COOLDOWN&&!p.boosts)return "Радар ещё ищет. Следующий поиск после "+hhmm(p.runAt+COOLDOWN); /* own pause for each radar */
   return "";
 }
 const STATUSES=["Новая","Откликнулась","Собеседование","Оффер","Отказ","Не подходит"];
@@ -2156,7 +2334,7 @@ const marks=()=>marksBy[acc];
 function saveUI(){try{localStorage.setItem("jr-ui",JSON.stringify({view:st.view,sort:st.sort,tab,layout:st.layout}));localStorage.setItem("jr-acc",acc);}catch(e){}}
 let profTimer={};
 function saveProf(a=acc){
-  const p=profs[a];p.t=Date.now();if(p.radars)syncRadar(p);
+  const p=profs[a];p.t=Date.now();if(p.radars)syncRadar(p);if(a==="personal")syncSettingsSoon();
   try{localStorage.setItem("jr-prof-"+a,JSON.stringify(p));}catch(e){}
   clearTimeout(profTimer[a]);
   if(db)profTimer[a]=setTimeout(()=>db.collection("profiles").doc(a).set(profs[a]).catch(()=>{}),600);
@@ -2199,12 +2377,12 @@ function faceSVG(seed,sz=32){
 function cellText(c){if(c==null)return "";if(typeof c!=="object")return String(c);if(c.markdown!=null)return String(c.markdown);if(c.date)return c.date;if(c.dateTime)return c.dateTime.slice(0,10);if(c.shown!=null)return String(c.shown);if(c.value!=null)return cellText(c.value);if(c.number!=null)return String(c.number);return "";}
 function urlOf(c){const t=cellText(c);const m=t.match(/\((https:\/\/[^)\s]+)\)/)||t.match(/https:\/\/\S+/);return m?(m[1]||m[0]):"";}
 function build(r){
-  const [c,role,m,fmt,en,ru,sal,dom,why,pub,add,url,status,checked,foundAt]=r.map(x=>String(x??""));
+  const [c,role,m,fmt,en,ru,sal,dom,why,pub,add,url,status,checked,foundAt,,rq]=r.map(x=>String(x??""));
   const all=[role,fmt,dom].join(" ");
   const j={c,role,m,fmt,en,ru,sal,dom,why,pub,add,url,status:status||"Новая",row:r.row||null};
   const ct=checked?new Date(checked.trim().replace(" ","T")):null;j.checked=ct&&!isNaN(ct)?ct.getTime():0;
   const ft=foundAt?new Date(foundAt.trim().replace(" ","T")):null;j.found=ft&&!isNaN(ft)?ft.getTime():0;
-  j.key=hash(url||c+role);
+  j.key=hash(url||c+role);j.rq=(rq||"").trim(); /* Q: id of the radar whose search found it */
   j.countries=COUNTRIES.filter(x=>x[2]&&x[2].test(fmt)).map(x=>x[0]);
   j.any=/любая страна|любой точки|любой страны/i.test(fmt);
   j.eu=/\bЕС\b|Европ/i.test(fmt);
@@ -2218,8 +2396,9 @@ function fromSheet(payload){
   let p=payload;if(typeof p==="string"){try{p=JSON.parse(p);}catch(e){return null;}}
   const v=p&&(p.value||p);if(!v||!v.rows)return null;
   const out=[];
-  for(const [n,row] of Object.entries(v.rows)){if(n==="1"||!row)continue;const r=Array.from({length:15},(_,i)=>i===11?urlOf(row[i]):i>=13?checkedText(row[i]):cellText(row[i]).trim());if(!r[0]&&!r[1])continue;r.row=+n;out.push(r);}
+  for(const [n,row] of Object.entries(v.rows)){if(n==="1"||!row)continue;const r=Array.from({length:17},(_,i)=>i===11?urlOf(row[i]):i===13||i===14?checkedText(row[i]):cellText(row[i]).trim());if(!r[0]&&!r[1])continue;r.row=+n;out.push(r);}
   if(v.revision!=null)sheetRev=v.revision;
+  {const r2=v.rows["2"],r4=v.rows["4"];sheetSettings=r2?cellText(r2[17]).trim():"";sheetDone=r4?cellText(r4[17]).trim():"";}
   return out;
 }
 const mark=j=>marks()[j.key]||{};
@@ -2239,12 +2418,15 @@ const unseen=j=>!mark(j).seen&&visible(j)&&effStatus(j)==="Новая"&&dayIdx(j
 function unseenText(j){const left=LIFE_DAYS*864e5-(Date.now()-foundTime(j));return left>0&&left<864e5?"Уйдёт через "+Math.max(1,Math.round(left/36e5))+"\u00a0ч":"Не открыта";}
 function inSel(j,sel){return j.countries.some(c=>sel.includes(c))||(j.any&&sel.includes("Удалёнка отовсюду"))||(j.eu&&sel.some(c=>EU.has(c)));}
 function baseJobs(){const p=P(),b=acc==="personal"?jobs:jobs.filter(j=>p.found.includes(j.key));if(!(p.dropped||[]).length)return b;const dr=new Set(p.dropped);return b.filter(j=>!dr.has(j.key));}
-function myJobs(){const b=baseJobs(),p=P();return p.radars&&p.radars.length>1?b.filter(j=>radarOf(j,p)===p.ar):b;}
+function myJobs(){const b=baseJobs(),p=P();return (p.radars&&p.radars.length>1)||b.some(j=>j.rq)?b.filter(j=>radarOf(j,p)===(p.ar||radars(p)[0].id)):b;}
 /* several radars (Катерина: a designer radar and a product-manager radar side by side, not in one pile; extra radars for coins).
    The active radar's settings live in p.roles/countries/formats/focus as before, so search and the task keep working; p.radars keeps each radar's copy.
    A vacancy belongs to the radar whose roles match its title best. */
 function initials(name){if(/скрыта|NDA|рекрутер/i.test(name))return "NDA";const w=name.replace(/\(.*?\)/g,"").replace(/[«»".]/g," ").trim().split(/[\s\-]+/).filter(Boolean);if(!w.length)return "?";return (w.length>1&&w[0].length<=6?w[0][0]+w[1][0]:w[0].slice(0,2)).toUpperCase();}
-function cover(j){
+/* a cover is the same picture every time for a vacancy: draw it once, reuse the string */
+const COVERS=new Map();
+function cover(j){const ck=j.c+"\u0001"+j.role;let v=COVERS.get(ck);if(!v){v=coverRaw(j);COVERS.set(ck,v);}return v;}
+function coverRaw(j){
   let s=0;for(const ch of j.c+j.role)s=(s*31+ch.charCodeAt(0))%2147483647;s=s||7;
   const rnd=()=>(s=s*16807%2147483647)/2147483647;
   const [bg,a,b,ink]=PAL[Math.floor(rnd()*PAL.length)];const kind=Math.floor(rnd()*5);let g="";
@@ -2282,6 +2464,34 @@ async function reportAlive(key){
   await saveMark(key,{status:"Новая",dead:false});
   if(acc==="personal"&&mcp){const j=jobs.find(x=>x.key===key);if(j&&j.status==="Закрыта")await writeSheetStatus(key,"Новая");}
   toast("Вернули в ленту");
+}
+
+/* radar settings for the scheduled search: the task reads cell R2 of «Вакансии» (Катерина 08.12: «пусть берёт из приложения»).
+   Plain text, one line per radar; rewritten only when it differs from what the sheet already holds */
+function likedAll(){const m=marksBy.personal;return Object.entries(m).filter(([,v])=>v.fav||APPLIED.includes(v.status)).sort((a,b)=>(b[1].t||0)-(a[1].t||0)).map(([k])=>jobs.find(x=>x.key===k)).filter(Boolean).slice(0,8).map(j=>j.role+" ("+j.c+")").join("; ");}
+function settingsText(){
+  const p=profs.personal;if(p.radars)syncRadar(p);const R=radars(p);
+  const L=R.map((r,i)=>{const own=r.id===p.ar,g=k=>own?p[k]:r[k],roles=g("roles")||[],cs=g("countries")||[],fm=g("formats")||[],lv=g("level")||"",hs=[...(g("sched")||[9])].sort((a,b)=>a-b),cv=own?p.resume:r.resume;
+    return `Радар ${i+1} [${r.id}] «${radarName(r,p)}»${i===0?" (основной, профиль Екатерины)":" (отдельный профиль, не Екатерина)"}: должности: ${roles.join(", ")||"не заданы"}; уровень: ${lv||"любой"}; страны: ${cs.join(", ")||"не выбраны, весь мир"}; формат: ${fm.join(", ")||"любой"}; поиск по расписанию к ${hs.map(h=>pad2(h)+":00").join(", ")}`+(i>0&&cv&&cv.text?`; резюме, начало: «${cv.text.replace(/\s+/g," ").slice(0,500)}»`:"")+".";});
+  const lk=likedAll();
+  return [`Пояс расписания: ${TZ}.`,...L,lk?"Понравилось (избранное и отклики): "+lk+".":""].filter(Boolean).join("\n");
+}
+let setT=null,setBusy=false,setFailAt=0;
+function syncSettingsSoon(){clearTimeout(setT);setT=setTimeout(syncSettings,4000);}
+async function syncSettings(){
+  if(!mcp||source!=="live"||sheetSettings==null||setBusy||Date.now()-setFailAt<10*60000)return;
+  const t=settingsText();if(t===sheetSettings)return;
+  setBusy=true;
+  try{const ok=await writeRange("R1",[["Настройки радаров из приложения (пишет Блип, не править)"],[t]]);if(!ok)setFailAt=Date.now();}
+  finally{setBusy=false;}
+}
+function writeRange(topLeft,rows){const r=wq.then(()=>writeRangeNow(topLeft,rows));wq=r.catch(()=>{});return r;}
+async function writeRangeNow(topLeft,rows){
+  if(!mcp)return false;
+  const once=async()=>{if(sheetRev==null)return false;await mcp.callTool("Claude Docs","update",{ref:SHEET.ref,container:SHEET.container,engine:"workbook",payload:{kind:"applyEdits",base:sheetRev,edits:[{kind:"writeCells",sheet:"Вакансии",topLeft,rows}]}},{cache:false});return true;};
+  try{if(await once()){setBusy=false;await loadLive(false);return true;}}catch(e){}
+  try{await loadLive(false);if(await once()){setBusy=false;await loadLive(false);return true;}}catch(e){}
+  return false;
 }
 /* Данные: волны поиска (какой запуск поймал вакансию) и история поисков */
 /* ---------- waves: which run caught it ---------- */
@@ -2322,14 +2532,15 @@ function searchHistory(p){
 const MCP_MSG={server_not_connected:"подключи Claude Docs в настройках claude.ai",needs_reauth:"переподключи Claude Docs",not_in_manifest:"нет доступа к таблице",approval_required:"нужно разрешение, нажми «Обновить»",blocked_by_policy:"чтение таблицы недоступно",tool_error:"таблица не ответила",response_too_large:"таблица слишком большая"};
 async function loadLive(manual){
   if(!mcp){syncErr=manual?"живая синхронизация доступна в claude.ai":"";render();return;}
-  try{const res=await mcp.callTool("Claude Docs","read",SHEET,{cache:false});const rows=fromSheet(res.payload);if(!rows||!rows.length)throw {code:"tool_error"};{const before=new Set(jobs.map(x=>x.key)),hadLive=source==="live";jobs=rows.map(build);if(hadLive){const fresh=jobs.filter(x=>!before.has(x.key));if(fresh.length){const pp=P();radars(pp).forEach(r=>{const at=r.id===pp.ar?pp.runAt:r.runAt;if(!at||Date.now()-at>=SEARCH_MS)return;const n=fresh.filter(x=>radarOf(x,pp)===r.id).length;if(!n)return;const e=runEnd[r.id];runEnd[r.id]={at,n:(e&&e.at===at?e.n:0)+n,t:Date.now()};});}const extra=fresh.filter(x=>waveOf(x)>=1&&waveOf(x)<9);if(extra.length)toast(`${waveName(waveOf(extra[0]))} поймал ещё ${plural(extra.length,"вакансию","вакансии","вакансий")}!`,true);else if(fresh.length)toast(`Радар поймал ${plural(fresh.length,"новую вакансию","новые вакансии","новых вакансий")}`);}}source="live";syncAt=Date.now();syncErr="";seedCountries();render();}
+  try{const res=await mcp.callTool("Claude Docs","read",SHEET,{cache:false});const rows=fromSheet(res.payload);if(!rows||!rows.length)throw {code:"tool_error"};{const before=new Set(jobs.map(x=>x.key)),hadLive=source==="live";jobs=rows.map(build);if(hadLive){const fresh=jobs.filter(x=>!before.has(x.key));if(fresh.length){const pp=P();radars(pp).forEach(r=>{const at=r.id===pp.ar?pp.runAt:r.runAt;if(!at||Date.now()-at>=SEARCH_MS)return;const n=fresh.filter(x=>radarOf(x,pp)===r.id).length;if(!n)return;const e=runEnd[r.id];runEnd[r.id]={at,n:(e&&e.at===at?e.n:0)+n,t:Date.now(),done:!!(e&&e.at===at&&e.done)};});}const extra=fresh.filter(x=>waveOf(x)>=1&&waveOf(x)<9);if(extra.length)toast(`${waveName(waveOf(extra[0]))} поймал ещё ${plural(extra.length,"вакансию","вакансии","вакансий")}!`,true);else if(fresh.length)toast(`Радар поймал ${plural(fresh.length,"новую вакансию","новые вакансии","новых вакансий")}`);}}source="live";syncAt=Date.now();syncErr="";markRunsDone();seedCountries();render();syncSettingsSoon();}
   catch(e){const code=e&&e.code||"upstream_error";if(e&&e.retryable&&!retried){retried=true;setTimeout(()=>loadLive(false),(e.retryAfterMs||1500)+Math.random()*800);return;}
     if(["not_granted","capability_disabled","capability_removed","held_export"].includes(code)){syncErr="";mcp=null;}else syncErr=MCP_MSG[code]||"не удалось обновить";render();}
 }
 function seedCountries(){const p=profs.personal;if(p.countries==null&&jobs.length){const s=new Set();jobs.forEach(j=>{j.countries.forEach(c=>s.add(c));if(j.any)s.add("Удалёнка отовсюду");});p.countries=COUNTRIES.map(c=>c[0]).filter(c=>s.has(c));saveProf("personal");}}
 
+async function loadSnap(){try{const r=await fetch("jobs.json");if(!r.ok)throw 0;const arr=await r.json();loadFail=false;if(!jobs.length){jobs=arr.map(build);seedCountries();}render();}catch(e){loadFail=true;render();}}
 async function boot(){
-  try{const r=await fetch("jobs.json");const arr=await r.json();if(!jobs.length){jobs=arr.map(build);seedCountries();render();}}catch(e){render();}
+  await loadSnap();
   const c=window.claude;if(!c||!c.use)return;
   c.use("db").then(d=>{
     if(!d)return;db=d;
@@ -2341,6 +2552,9 @@ async function boot(){
   c.use("sample").then(s=>{sampleFn=s;}).catch(()=>{});
   c.use("downloads").then(d=>{dlNS=d;}).catch(()=>{});
 }
+
+/* the search task writes «Готово run-<stamp>: N» into R4 when a manual run is over; until then rows may arrive in portions */
+function markRunsDone(){if(!sheetDone)return;const pp=profs.personal;radars(pp).forEach(r=>{const at=r.id===pp.ar?pp.runAt:r.runAt;if(!at||!sheetDone.includes("run-"+at))return;const e=runEnd[r.id];if(e&&e.at===at&&e.done)return;const m=sheetDone.match(/:\s*(\d+)/);runEnd[r.id]={at,n:e&&e.at===at?e.n:(m?+m[1]:0),t:Date.now(),done:true};});}
 /* Иконки: 3D-набор, медали ачивок, иконки скинов, линейные иконки */
 /* ---------- icons: one glossy 3D set, light from top-left, gradients live in the sprite ---------- */
 const IC={
@@ -2381,11 +2595,14 @@ function li(k,sz=22){return `<svg class="uic" width="${sz}" height="${sz}" viewB
 function sheetWrap(inner,cls=""){return `<div class="scrim" data-close></div><div class="sheet ${cls}" role="dialog" aria-modal="true"><button class="sx" data-close aria-label="Закрыть">${li("x",20)}</button>${inner}</div>`;}
 function renderSheet(){
   const L=$("#layer"),old=L.querySelector(".sheet"),top=old?old.scrollTop:0,sk=sheet+"|"+(openKey||""),k=sk+"|"+ptab+"|"+rtab,same=L.dataset.k===k,sameSheet=L.dataset.s===sk;
-  const keep=document.activeElement&&document.activeElement.id==="note"?document.activeElement.value:null;
+  /* a background redraw (sync, timers, billing) must not wipe what the person is typing: keep unsaved field values, focus and caret */
+  const ae=document.activeElement,typed=sameSheet?[...L.querySelectorAll("input[id],textarea[id]")].filter(x=>x.type!=="file"&&x.type!=="checkbox"&&x.type!=="radio"&&x.value!==x.defaultValue).map(x=>[x.id,x.value,x.defaultValue]):[];
+  const fid=sameSheet&&ae&&ae.id&&L.contains(ae)?ae.id:null,sel=fid&&typeof ae.selectionStart==="number"?[ae.selectionStart,ae.selectionEnd]:null;
   L.innerHTML=sheet==="tshare"?renderTShare():sheet==="pickcv"?renderPickCv():sheet==="cookie"?renderCookieSheet():sheet==="newradar"?renderNewRadar():sheet==="rmradar"?renderRmRadar():sheet==="job"?renderJob():sheet==="countries"?renderCountries():sheet==="roles"?renderRolesSheet():sheet==="geo"?renderGeo():sheet==="formats"?renderFormats():sheet==="resume"?renderResume():sheet==="profile"?renderProfile():sheet==="filters"?renderFilters():sheet==="schedule"?renderSchedule():"";
   L.dataset.k=k;L.dataset.s=sk;const ns=L.querySelector(".sheet");if(ns&&same)ns.scrollTop=top;
   if(!sameSheet){const sc=L.querySelector(".scrim");if(ns)ns.classList.add("in");if(sc)sc.classList.add("in");}
-  if(keep!=null){const n=$("#note");if(n){n.value=keep;n.focus();}}
+  typed.forEach(([id,v,d])=>{const n=document.getElementById(id);if(n&&L.contains(n)&&(n.defaultValue===d||id==="note"))n.value=v;});
+  if(fid){const n=document.getElementById(fid);if(n&&L.contains(n)){n.focus({preventScroll:true});if(sel)try{n.setSelectionRange(sel[0],sel[1]);}catch(x){}}}
 }
 function openSheet(k){if(k==="schedule")schedDraft=null;if(k==="job"){moreOpen=false;shareOpen=false;}sheet=k;renderSheet();const x=$(".sx");if(x)x.focus({preventScroll:true});}
 function closeSheet(){invDel=-1;sheet=null;openKey=null;const L=$("#layer");L.innerHTML="";delete L.dataset.k;delete L.dataset.s;}
@@ -2393,12 +2610,18 @@ function closeSheet(){invDel=-1;sheet=null;openKey=null;const L=$("#layer");L.in
 /* Экономика: опыт, уровни, монетки, ачивки, тост */
 /* ---------- game economy ---------- */
 function stats(a=acc){
-  const m=marksBy[a],p=profs[a];let applied=0,interviews=0,offers=0,dead=0,decided=0;
-  for(const k in m){const s=m[k].status;if(m[k].dead)dead++;if(m[k].fav||m[k].hidden)decided++;if(APPLIED.includes(s))applied++;if(s==="Собеседование"||s==="Оффер")interviews++;if(s==="Оффер")offers++;}
+  const m=marksBy[a],p=profs[a];let dead=0,decided=0;const ap=[],iv=[],of=[];
+  for(const k in m){const x=m[k],s=x.status;if(x.dead)dead++;if(x.fav||x.hidden)decided++;
+    if(APPLIED.includes(s))ap.push(x.appAt||x.t||0);if(s==="Собеседование"||s==="Оффер")iv.push(x.intAt||x.t||0);if(s==="Оффер")of.push(x.offAt||x.t||0);}
+  /* rewards have ceilings (mirrored on the server): 10 applications and 3 interviews a day, one offer a week */
+  const perDay=(ts,cap)=>{const d={};ts.forEach(t=>{const k=new Date(t).toDateString();d[k]=(d[k]||0)+1;});return Object.values(d).reduce((s,n)=>s+Math.min(n,cap),0);};
+  const perWeek=ts=>{let n=0,last=-Infinity;ts.sort((x,y)=>x-y).forEach(t=>{if(t-last>=7*864e5){n++;last=t;}});return n;};
+  const applied=perDay(ap,ECO_CAP.applied),interviews=perDay(iv,ECO_CAP.interviews),offers=perWeek(of);
   const friends=(p.invites||[]).filter(x=>x.joined).length;
   const extraCaught=(a==="personal"?jobs:jobs.filter(j=>(p.found||[]).includes(j.key))).filter(j=>{const w=waveOf(j,a);return w>=1&&w<9;}).length;
   return {applied,interviews,offers,friends,dead,decided,extraCaught,resume:!!(p.resume||(p.radars||[]).some(r=>r&&r.resume)),countries:Math.max((p.countries||[]).length,...(p.radars||[]).map(r=>(r&&r.countries||[]).length))};
 }
+const ECO_CAP={applied:10,interviews:3};
 /* coins given by hand, on top of what was earned (Катерина asked for 1000, 2026-12-08) */
 const GIFT={personal:1000,test:1000};
 function economy(a=acc){
@@ -2415,10 +2638,11 @@ function checkAch(){
   const fresh=e.unlocked.filter(x=>!p.seenAch.includes(x[0]));
   if(fresh.length){p.seenAch=ids;saveProf();const x=fresh[fresh.length-1];toast(`Ачивка «${x[2]}», +${x[4]}`,true);}
 }
-function spend(n){const e=economy();if(e.coins<n){toast(`Нужно ${n} монет, у тебя ${e.coins}. Откликайся, и монетки придут`);return false;}P().spent=(P().spent||0)+n;saveProf();render();return true;}
+function spend(n){const e=economy();if(e.coins<n){toast(`Нужно ${n} монет, у тебя ${e.coins}`,true,{label:"Как заработать",fn:()=>{ptab="progress";openSheet("profile");}});return false;}P().spent=(P().spent||0)+n;saveProf();render();return true;}
 function refund(n){P().spent=Math.max(0,(P().spent||0)-n);saveProf();render();}
 let toastT;
-function toast(t,coin){const el=$("#toast");el.innerHTML=(coin?'<i class="coin"></i>':"")+"<span></span>";el.lastChild.textContent=t;el.classList.remove("pop");void el.offsetWidth;el.classList.add("pop");clearTimeout(toastT);toastT=setTimeout(()=>{el.innerHTML="";},3800);}
+let toastAct=null;
+function toast(t,coin,act){const el=$("#toast");toastAct=act||null;el.innerHTML=(coin?'<i class="coin"></i>':"")+"<span></span>"+(act?`<button class="tact" data-toastact>${esc(act.label)}</button>`:"");el.querySelector("span").textContent=t;el.classList.remove("pop");void el.offsetWidth;el.classList.add("pop");clearTimeout(toastT);toastT=setTimeout(()=>{el.innerHTML="";toastAct=null;},act?7000:3800);}
 
 /* Отрисовка экрана целиком: render(), смена аккаунта, отметки вакансий */
 /* ---------- render ---------- */
@@ -2454,10 +2678,14 @@ function render(){
   checkAch();
 }
 
-function switchAcc(a){if(a===acc)return;acc=a;saveUI();closeSheet();qResults=null;busy="";onbStep=0;render();renderOnb();toast(a==="test"?"Тестовый аккаунт":"Личный аккаунт");}
+function switchAcc(a){if(a===acc)return;acc=a;saveUI();closeSheet();qResults=null;busy="";onbStep=0;onbRadar=false;{const p=P();if(p.onboarded&&p.onbPend&&radars(p).some(r=>r.id===p.onbPend)){if(p.ar!==p.onbPend)useRadar(p.onbPend);onbRadar=true;}}render();renderOnb();toast(a==="test"?"Тестовый аккаунт":"Личный аккаунт");}
 
 async function saveMark(k,patch){
-  const a=acc,m=marksBy[a];m[k]={...(m[k]||{}),...patch,t:Date.now()};render();
+  const a=acc,m=marksBy[a],now=Date.now(),was=m[k]||{},s=patch.status,ts={};
+  if(s&&APPLIED.includes(s)&&!was.appAt)ts.appAt=now;
+  if((s==="Собеседование"||s==="Оффер")&&!was.intAt)ts.intAt=now;
+  if(s==="Оффер"&&!was.offAt)ts.offAt=now;
+  m[k]={...was,...patch,...ts,t:now};render();
   const col=a==="personal"?"marks":"marks_test";
   if(db){try{await db.collection(col).doc(k).set(m[k]);const el=$("#saved");if(el)el.textContent="Сохранено";}catch(e){const el=$("#saved");if(el)el.textContent="Не сохранилось";}}
   else{try{localStorage.setItem(a==="personal"?"jr-marks":"jr-marks-test",JSON.stringify(m));}catch(e){}}
@@ -2477,13 +2705,14 @@ function blips(){
 }
 /* the server search after a manual run: on while it goes (until rows arrive or 35 min), then a short "done" card */
 function runState(){const p=P(),at=p.runAt;if(acc!=="personal"||!at||scanning)return null;const now=Date.now(),el=now-at,e=runEnd[p.ar||"r1"];
-  if(e&&e.at===at)return now-e.t<15*60000?{done:true,n:e.n,t:e.t}:null;
-  if(el<SEARCH_MS)return {on:true,el};if(el<SEARCH_MS+15*60000)return {done:true,n:0,t:at};return null;}
+  const got=e&&e.at===at?e.n:0;
+  if(e&&e.at===at&&e.done)return now-e.t<15*60000?{done:true,n:e.n,t:e.t}:null;
+  if(el<SEARCH_MS)return {on:true,el,n:got};if(el<SEARCH_MS+15*60000)return {done:true,n:got,t:got?e.t:at};return null;}
 /* is this radar's own server search still going (for its tab) */
-function radarSearching(r,p=P()){if(acc!=="personal")return false;const at=r.id===p.ar?p.runAt:r.runAt,e=runEnd[r.id];return !!at&&Date.now()-at<SEARCH_MS&&!(e&&e.at===at);}
+function radarSearching(r,p=P()){if(acc!=="personal")return false;const at=r.id===p.ar?p.runAt:r.runAt,e=runEnd[r.id];return !!at&&Date.now()-at<SEARCH_MS&&!(e&&e.at===at&&e.done);}
 function runMin(el){const m=Math.floor(el/60000);return m<1?"только что начал":"идёт "+m+" мин";}
 function runBox(rs){if(!rs)return "";
-  if(rs.on){const fr=Math.min(.96,Math.max(.03,rs.el/RUN_TYP));return `<div class="runbox" role="status"><div class="rbh"><span class="rspin" aria-hidden="true"></span><b>Радар ищет вакансии</b><span class="rbt" id="runel">${runMin(rs.el)}</span></div><div class="rprog" aria-hidden="true"><i style="animation-delay:-${(rs.el/1000).toFixed(1)}s;--p:${fr.toFixed(3)}"></i></div><p>${rs.el<RUN_TYP?"Обычно это 10–20 минут. Можно закрыть приложение, новые вакансии появятся здесь сами.":"Сегодня дольше обычного. Новые вакансии появятся здесь сами."}</p></div>`;}
+  if(rs.on){const fr=Math.min(.96,Math.max(.03,rs.el/RUN_TYP));return `<div class="runbox" role="status"><div class="rbh"><span class="rspin" aria-hidden="true"></span><b>${rs.n?"Уже +"+plural(rs.n,"вакансия","вакансии","вакансий")+", ищет дальше":"Радар ищет вакансии"}</b><span class="rbt" id="runel">${runMin(rs.el)}</span></div><div class="rprog" aria-hidden="true"><i style="animation-delay:-${(rs.el/1000).toFixed(1)}s;--p:${fr.toFixed(3)}"></i></div><p>${rs.el<RUN_TYP?"Обычно это 10–20 минут. Можно закрыть приложение, новые вакансии появятся здесь сами.":"Сегодня дольше обычного. Новые вакансии появятся здесь сами."}</p></div>`;}
   return `<div class="runbox done" role="status"><div class="rbh"><span class="rok" aria-hidden="true">${li("check",14)}</span><b>${rs.n?"Поиск закончен: +"+plural(rs.n,"вакансия","вакансии","вакансий"):"Новых вакансий нет"}</b><span class="rbt">${rs.n?"в "+hhmm(rs.t):"искал с "+hhmm(rs.t)}</span></div>${rs.n?`<button class="lnk" data-tab="found">Смотреть ${li("arrow",16)}</button>`:`<p>Если что-то найдётся позже, появится здесь.</p>`}</div>`;}
 setInterval(()=>{const e=document.getElementById("runel");if(e&&P().runAt)e.textContent=runMin(Date.now()-P().runAt);},30000);
 Object.assign(LN,{check:"<path d=\"M5 12.5l4.5 4.5L19 7.5\"/>"});
@@ -2548,7 +2777,7 @@ function renderRadar(){
   const rq=`<div class="rq"><div class="rqh"><b>Что ищет радар</b>${radars(p).length>1?`<button class="lnk rmr" data-sheet="rmradar">Удалить радар</button>`:""}</div>
     <div class="rqg"><button class="rqc" data-sheet="roles"><small>Должности</small><b>${esc(rtxt||p.role||"Любая")}</b></button><button class="rqc" data-sheet="geo"><small>Страны</small><b>${esc(geoText(cs))}</b>${geoDots(cs)}</button><button class="rqc" data-sheet="formats"><small>Формат</small><b>${esc(fm.length?fm.join(", "):"Любой")}</b></button><button class="rqc" data-sheet="schedule"><small>Автопоиск</small><b>${esc(schedText(p))}</b></button><button class="rqc rqres${p.resume?"":" need"}" data-sheet="resume"><small>Резюме</small><b>${p.resume?esc(p.resume.name):"Не загружено"}</b>${p.resume?"":`<span class="rqgo">Загрузить${stats().resume?"":`<em class="trw"><i class="coin"></i>+20</em>`}</span>`}</button></div>
     </div>`;
-  const rqs=`<form class="rqin rqs" id="rqform" role="search">${li("search",18)}<input id="rqq" maxlength="120" enterkeyhint="done" placeholder="Что ищем? Например, финтех или Дубай" value="${esc(p.focus||"")}" aria-label="Что ищет радар">${p.focus?`<button type="button" class="rqx" id="rqclear" aria-label="Убрать уточнение">×</button>`:""}</form>`;
+  const rqs=`<form class="rqin rqs" id="rqform" role="search">${li("search",18)}<input id="rqq" maxlength="120" enterkeyhint="done" placeholder="Что ищем? Финтех, Дубай…" value="${esc(p.focus||"")}" aria-label="Что ищет радар">${p.focus?`<button type="button" class="rqx" id="rqclear" aria-label="Убрать уточнение">×</button>`:""}</form>`;
   const task="";
   let cv="";
   if(!p.resume)cv="";
@@ -2590,7 +2819,15 @@ function useRadar(id){const p=P();syncRadar(p);const R=radars(p),cur=R.find(x=>x
 function radarCv(r,p=P()){return r.id===p.ar?p.resume:r.resume;}
 const RSTOP=new Set(["senior","lead","head","junior","middle","principal","staff","chief","of","the","and","sr","jr","in","for","with","старший","ведущий","главный","младший","и"]),RSOFT=new Set(["product","ux","ui","digital"]);
 function rtoks(roles){const t=new Set();(roles||[]).forEach(r=>String(r).toLowerCase().split(/[^a-zа-яё0-9+#]+/).forEach(w=>{if(w.length>1&&!RSTOP.has(w))t.add(w);}));return t;}
-function radarOf(j,p=P()){const R=radars(p);if(R.length<2)return R[0].id;const title=(j.role||"").toLowerCase();let best=R[0].id,bs=0;R.forEach(r=>{let sc=0;rtoks(r.id===p.ar?p.roles:r.roles).forEach(w=>{if(title.includes(w))sc+=RSOFT.has(w)?.4:1;});if(sc>bs){bs=sc;best=r.id;}});return best;}
+/* which radar a vacancy belongs to: remembered until any radar's roles change (the feed asks this for every card many times per screen) */
+let roMemo={sig:null,tk:null,m:new Map()};
+/* the sheet names the radar (column Q): trust it; a row of a deleted radar belongs to nobody ("gone") */
+function radarOf(j,p=P()){const R=radars(p);if(j.rq)return R.some(r=>r.id===j.rq)?j.rq:"gone";if(R.length<2)return R[0].id;
+  const sig=R.map(r=>r.id+":"+((r.id===p.ar?p.roles:r.roles)||[]).join("\u0001")).join("\u0002");
+  if(roMemo.sig!==sig)roMemo={sig,tk:R.map(r=>[r.id,rtoks(r.id===p.ar?p.roles:r.roles)]),m:new Map()};
+  const hit=roMemo.m.get(j.key);if(hit)return hit;
+  const title=(j.role||"").toLowerCase();let best=R[0].id,bs=0;roMemo.tk.forEach(([id,tk])=>{let sc=0;tk.forEach(w=>{if(title.includes(w))sc+=RSOFT.has(w)?.4:1;});if(sc>bs){bs=sc;best=id;}});
+  roMemo.m.set(j.key,best);return best;}
 function radarName(r,p=P()){const x=((r.id===p.ar?p.roles:r.roles)||[])[0]||"";return x.replace(/^(senior|lead|head of|junior|middle|principal|staff)\s+/i,"").slice(0,26)||"Радар";}
 function radarTabs(){const p=P(),R=radars(p);return `<div class="rtabs" role="group" aria-label="Радары">${R.map(r=>`<button class="rtab${r.id===p.ar&&R.length>1?" hasx":""}${R.length>1&&radarSearching(r,p)?" srch":""}" data-radar="${r.id}" aria-pressed="${r.id===p.ar}"><i aria-hidden="true"></i>${esc(radarName(r,p))}<small>${baseJobs().filter(j=>visible(j)&&radarOf(j,p)===r.id).length}</small></button>${r.id===p.ar&&R.length>1?`<button class="rtx" data-sheet="rmradar" aria-label="Удалить радар «${esc(radarName(r,p))}»" title="Удалить радар">${li("x",14)}</button>`:""}`).join("")}${R.length<RADAR_MAX?`<button class="rtab add" data-sheet="newradar">${li("plus",15)}Ещё радар<small><i class="coin"></i>${RADAR_PRICE}</small></button>`:""}</div>`;}
 const ROLE_PICKS=["Product Manager","UX Researcher","Product Analyst","Project Manager","Design Lead","Frontend Developer","Marketing Manager","Data Analyst"];
@@ -2602,6 +2839,26 @@ function renderNewRadar(){const p=P(),cur=radars(p).find(r=>r.id===p.ar);return 
   <div class="sbar"><button class="btn ghost" data-close>Отмена</button><button class="btn" id="nrgo">Создать ${cost(RADAR_PRICE)}</button></div>`);}
 function renderRmRadar(){const p=P(),r=radars(p).find(x=>x.id===p.ar);return sheetWrap(`<h2>Удалить радар?</h2><p class="muted">«${esc(radarName(r,p))}» перестанет искать, а вакансии, которые он нашёл, удалятся. Монеты за радар не возвращаются.</p><div class="sbar"><button class="btn ghost" data-close>Отмена</button><button class="btn danger" id="rmgo">Удалить</button></div>`);}
 
+
+/* delete: the radar and its feed disappear at once, but the radar is kept 7 days so «Вернуть» brings everything back (server: deleted_at, purge after 7 days) */
+const RADAR_KEEP=7*864e5;
+function removeRadar(){
+  const p=P(),R=radars(p);if(R.length<2){closeSheet();return;}
+  const cur=p.ar,idx=R.findIndex(r=>r.id===cur),keys=baseJobs().filter(j=>radarOf(j,p)===cur).map(j=>j.key);
+  useRadar(R.find(r=>r.id!==cur).id);const obj=p.radars.find(r=>r.id===cur);
+  p.radars=p.radars.filter(r=>r.id!==cur);p.dropped=[...new Set([...(p.dropped||[]),...keys])];
+  p.radarsGone=[...(p.radarsGone||[]).filter(g=>Date.now()-g.at<RADAR_KEEP),{r:obj,at:Date.now(),idx,keys}];
+  if(p.onbPend===cur)p.onbPend=null;
+  saveProf();closeSheet();st.day="";st.unseen=false;render();
+  toast(keys.length?"Радар и его вакансии удалены":"Радар удалён",false,{label:"Вернуть",fn:()=>restoreRadar(cur)});
+}
+function restoreRadar(id){
+  const p=P(),g=(p.radarsGone||[]).find(x=>x.r&&x.r.id===id);if(!g)return;
+  if(radars(p).length>=RADAR_MAX){toast(`Больше ${RADAR_MAX} радаров не бывает`);return;}
+  p.radars.splice(Math.min(g.idx,p.radars.length),0,g.r);p.radarsGone=p.radarsGone.filter(x=>x!==g);
+  const back=new Set(g.keys||[]);p.dropped=(p.dropped||[]).filter(k=>!back.has(k));
+  useRadar(id);saveProf();render();toast("Радар вернулся вместе с вакансиями");
+}
 /* Скины радара: своя жизнь под кольцами, единорог */
 /* skins: their own life under the rings. Phases come from the clock so a re-render does not restart them */
 const SPK='<path d="M0 -10C1 -3 3 -1 10 0C3 1 1 3 0 10C-1 3-3 1-10 0C-3-1-1-3 0-10Z"/>';
@@ -2723,7 +2980,7 @@ function renderSchedule(){
   const RR=radars(p),rname=RR.length>1?radarName(RR.find(r=>r.id===p.ar)||RR[0],p):"";
   return sheetWrap(`<h2>Автопоиск</h2><p class="muted">${rname?`Расписание радара «${esc(rname)}». У каждого радара своё, первый поиск в день у каждого бесплатно.`:"Радар сам находит новые вакансии к выбранному часу."}</p>
   <label class="l">Сколько раз в день</label>
-  <div class="seg ptabs" role="group" aria-label="Сколько раз в день">${[1,2,3].map(k=>`<button data-scount="${k}" aria-pressed="${n===k}">${k===1?`1 <small class="sfree">бесплатно</small>`:`${k} ${cost(k-1)}<small>/день</small>`}</button>`).join("")}</div>
+  <div class="seg ptabs" role="group" aria-label="Сколько раз в день">${[1,2,3].map(k=>`<button data-scount="${k}" aria-pressed="${n===k}"><span class="pn">${k}</span> <span class="pp">${k===1?`<small class="sfree">бесплатно</small>`:`${cost(k-1)}<small>/день</small>`}</span></button>`).join("")}</div>
   ${(()=>{const n2=myJobs().filter(j=>waveOf(j)>=1&&waveOf(j)<9).length;return n2?`<div class="wavebox" style="margin-top:12px"><b>Дополнительные поиски уже поймали ${plural(n2,"вакансию","вакансии","вакансий")}</b><span>На полдня раньше, чем с одним поиском.</span></div>`:`<div class="wavebox" style="margin-top:12px"><b>Зачем второй поиск</b><span>Вакансии выходят весь день. Вечерний поиск ловит дневные, и откликнуться можно в тот же день.</span></div>`;})()}
   <label class="l">К какому времени, ${esc(TZ.replace("_"," "))}</label>
   <div class="slots">${schedDraft.map((h,i)=>`<label class="slot"><span>${i===0?"Первый поиск":i===1?"Второй":"Третий"}${i===0?` <small class="sfree">бесплатно</small>`:""}</span><select class="s" data-slot="${i}" aria-label="Время ${i+1}-го поиска">${hours.map(x=>`<option value="${x}" ${x===h?"selected":""}>к ${pad2(x)}:00</option>`).join("")}</select></label>`).join("")}</div>
@@ -2772,11 +3029,14 @@ const RUN_MSG={approval_required:"Нужно разрешение на запу�
 function scheduleRefresh(at){runTimers.forEach(clearTimeout);runTimers=[];for(const d of [3,5,7,9,12,15,18,22,27,35]){const ms=at+d*60000-Date.now();if(ms>0)runTimers.push(setTimeout(()=>loadLive(false),ms));}const end=at+COOLDOWN-Date.now();if(end>0)runTimers.push(setTimeout(render,end+500));const se=at+SEARCH_MS-Date.now();if(se>0)runTimers.push(setTimeout(render,se+800));}
 function radarBrief(p){const R=radars(p);if(R.length<2||R[0].id===p.ar)return "";const r=R.find(x=>x.id===p.ar)||{};
   return ` Это отдельный радар «${radarName(r,p)}» для другого профиля, не для Екатерины`+(p.level?`, уровень ${p.level}`:"")+((p.formats||[]).length?`, формат: ${p.formats.join(", ")}`:"")+". «Совпадение» и «Почему подходит» оценивай по должности, уровню и резюме этого радара, а не по её опыту; правило «Middle и ниже пропускай» к нему не применяй."+(p.resume&&p.resume.text?" Резюме этого радара, начало: «"+p.resume.text.replace(/\s+/g," ").slice(0,600)+"».":" Резюме у этого радара нет.");}
+/* what she liked: favourites and vacancies she applied to, newest first. The search looks for more like these */
+function likedText(){const m=marks(),own=new Set(myJobs().map(j=>j.key));return Object.entries(m).filter(([k,v])=>(v.fav||APPLIED.includes(v.status))&&own.has(k)).sort((a,b)=>(b[1].t||0)-(a[1].t||0)).map(([k])=>jobs.find(x=>x.key===k)).filter(Boolean).slice(0,6).map(j=>j.role+" ("+j.c+")").join("; ");}
+function mainBrief(p){const R=radars(p);if(R.length>1&&R[0].id!==p.ar)return "";const f=p.formats||[],kw=p.feedback&&p.feedback.keywords||[];return (f.length?" Формат из приложения: "+f.join(", ")+".":"")+(kw.length?" Ключевые слова из разбора резюме: "+kw.slice(0,8).join(", ")+".":"");}
 async function fireTrigger(focus){
   if(!mcp)return "Живой поиск в сети работает, когда приложение открыто в claude.ai.";
-  const p=P();
-  const text="Ручной запуск радара из приложения «Блип». Лимит — до 8 новых строк за этот запуск."+(learnedText()?" Что пользователь скрыл в приложении (учти, похожее не добавляй): "+learnedText()+".":"")+((p.roles||[]).length?" Должности из приложения: "+p.roles.join(", ")+". Ищи именно их, даже если это не дизайнерские роли.":"")+((p.countries||[]).length?" Страны, выбранные в приложении: "+p.countries.join(", ")+". Начни с них"+(p.countries.includes("Удалёнка отовсюду")?" и удалённых вакансий из любой страны":"")+". Если там меньше 3 свежих открытых вакансий, ищи по всему миру: другие страны и удалёнка; такие строки в «Почему подходит и риски» начинай со слов «Вне выбранных стран: ».":" Страны не выбраны: ищи по всему миру.")+radarBrief(p)+(focus?" Запрос пользователя: «"+focus+"». Ищи именно по нему, даже если это другая профессия; правила проверки ссылок те же.":" Сделай всё по инструкции выше.");
-  try{await mcp.callTool("Claude Code Remote","fire_trigger",{trigger_id:TRIGGER,text},{cache:false});lastRun=Date.now();lastRunR=p.ar||null;p.runAt=lastRun;{const d=today();if(p.runDay!==d){p.runDay=d;p.runN=0;}p.runN=(p.runN||0)+1;saveProf();}if(db)db.collection("system").doc("manual_run").set({at:lastRun,focus,r:lastRunR}).catch(()=>{});scheduleRefresh(lastRun);return "";}
+  const p=P(),stamp=Date.now();
+  const text="Ручной запуск радара из приложения «Блип». Лимит — до 8 новых строк за этот запуск."+(learnedText()?" Что пользователь скрыл в приложении (учти, похожее не добавляй): "+learnedText()+".":"")+((p.roles||[]).length?" Должности из приложения: "+p.roles.join(", ")+". Ищи именно их, даже если это не дизайнерские роли.":"")+((p.countries||[]).length?" Страны, выбранные в приложении: "+p.countries.join(", ")+". Начни с них"+(p.countries.includes("Удалёнка отовсюду")?" и удалённых вакансий из любой страны":"")+". Если там меньше 3 свежих открытых вакансий, ищи по всему миру: другие страны и удалёнка; такие строки в «Почему подходит и риски» начинай со слов «Вне выбранных стран: ».":" Страны не выбраны: ищи по всему миру.")+radarBrief(p)+mainBrief(p)+(likedText()?" Что пользователю понравилось (в избранном или откликнулся), ищи похожее: "+likedText()+".":"")+" Радар: "+(p.ar||"r1")+". Метка запуска: run-"+stamp+"."+(focus?" Запрос пользователя: «"+focus+"». Ищи именно по нему, даже если это другая профессия; правила проверки ссылок те же.":" Сделай всё по инструкции выше.");
+  try{await mcp.callTool("Claude Code Remote","fire_trigger",{trigger_id:TRIGGER,text},{cache:false});lastRun=stamp;lastRunR=p.ar||null;p.runAt=lastRun;{const d=today();if(p.runDay!==d){p.runDay=d;p.runN=0;}p.runN=(p.runN||0)+1;saveProf();}if(db)db.collection("system").doc("manual_run").set({at:lastRun,focus,r:lastRunR}).catch(()=>{});scheduleRefresh(lastRun);return "";}
   catch(e){const c=e&&e.code||"upstream_error";return ["not_granted","capability_disabled","capability_removed"].includes(c)?"Запуск здесь недоступен, открой приложение в claude.ai.":RUN_MSG[c]||RUN_MSG.upstream_error;}
 }
 function paintRadar(){
@@ -2868,7 +3128,7 @@ function cardHTML(j){
   return `<article class="${isArchived(j)?"closed":""}${un?" unseen":""}"><div class="card" role="button" tabindex="0" data-open="${j.key}"><div class="cov">${cover(j)}
     <div class="badge">${j.m?`<span class="pill">${meter(j.m)}${esc(mlab(j.m))}</span>`:""}${isNew?`<span class="pill new">Новое</span>`:""}${un?`<span class="pill un">${esc(unseenText(j))}</span>`:""}${waveOf(j)>=1&&waveOf(j)<9&&!isClosed(j)?`<span class="pill wave">${esc(waveName(waveOf(j)))}</span>`:""}${s!=="Новая"?`<span class="pill st">${esc(STL(s))}</span>`:""}</div>
     <button class="fav ${isFav(j)?"on":""}" data-fav="${j.key}" aria-label="${isFav(j)?"Убрать из избранного":"В избранное"}" aria-pressed="${isFav(j)}">${li("heart",18)}</button>${(x=>x?`<span class="salt${x.raw?" raw":""}" title="${esc(j.sal)}"><b>${esc(x.amt)}</b>${x.per?`<small>${x.per}</small>`:""}</span>`:"")(salShort(j))}</div>
-    <div class="meta"><div class="role">${esc(j.role)}</div><div class="co"><span>${cw(j.c,where)}</span></div></div></div></article>`;
+    <div class="meta"><div class="role">${esc(j.role)}</div><div class="co"><span>${cw(j.c,where)}</span></div>${(x=>x?`<div class="msal">${esc(x.amt)}${x.per?`<small>${x.per}</small>`:""}</div>`:"")(salShort(j))}</div></div></article>`;
 }
 function gridHTML(list){
   if(st.tags.has("closed")||st.tags.has("hidden"))return `<div class="grid">${list.map(cardHTML).join("")}</div>`;
@@ -2905,9 +3165,9 @@ function renderFound(){
   const all=myJobs(),open=all.filter(visible),hidN=all.filter(j=>isHidden(j)&&!isClosed(j)).length;
   const inproc=all.filter(j=>APPLIED.slice(0,3).includes(effStatus(j))).length,favN=all.filter(isFav).length,af=activeFilters();
   let body;
-  if(!all.length)body=jobs.length?`<div class="empty">${ico("radar",72)}<strong>Радар ещё не включали</strong>Выбери страны и включи радар<div style="margin-top:18px"><button class="btn" data-tab="radar">К радару</button></div></div>`:`<div class="grid" aria-busy="true" aria-label="Загружаю вакансии">${'<div class="card sk"><div class="cov"></div><div class="meta"><i></i><i></i></div></div>'.repeat(6)}</div>`;
+  if(!all.length)body=jobs.length?`<div class="empty">${ico("radar",72)}<strong>Радар ещё не включали</strong>Выбери страны и включи радар<div style="margin-top:18px"><button class="btn" data-tab="radar">К радару</button></div></div>`:loadFail?`<div class="empty">${ico("radar",72)}<strong>Не получилось загрузить вакансии</strong>Проверь интернет и попробуй ещё раз<div style="margin-top:18px"><button class="btn" id="reload">Обновить</button></div></div>`:`<div class="grid" aria-busy="true" aria-label="Загружаю вакансии">${'<div class="card sk"><div class="cov"></div><div class="meta"><i></i><i></i></div></div>'.repeat(6)}</div>`;
   else if(st.view==="board")body=`<div class="board">${BOARD.map(([k,label])=>{const items=all.filter(j=>k==="fav"?isFav(j)&&effStatus(j)==="Новая":effStatus(j)===k);return `<section class="col"><h3>${esc(label)} <span class="muted">${items.length}</span></h3>${items.map(j=>`<button class="mini" data-open="${j.key}"><div class="cov">${cover(j)}</div><div><div class="role">${esc(j.role)}</div><div class="co">${esc(j.c)}</div></div></button>`).join("")||`<div class="none">${k==="fav"?"Жми сердечко на карточке, чтобы отложить":"Пока пусто"}</div>`}</section>`;}).join("")}</div>`;
-  else{const list=filtered(),lay=st.view==="fav"&&st.layout==="swipe"?"grid":st.layout==="list"?"grid":st.layout;const tail=hidN&&!st.tags.has("hidden")?`<div class="tail"><button class="lnk" data-t="hidden">Скрытые (${hidN})</button></div>`:"";body=lay==="swipe"&&!st.tags.has("hidden")?deckHTML(list)+tail:list.length?gridHTML(list)+tail:(()=>{const bare=!af.length&&!st.q,e=st.view==="fav"&&bare?["heart","В избранном пусто","Жми сердечко на карточке, чтобы отложить",""]:bare?["radar","Свежих вакансий нет",`Найденные живут ${LIFE_DAYS} дня, потом уходят в архив. Новые принесёт следующий поиск радара.`,`<button class="btn ghost" data-t="closed">Открыть архив</button>`]:["lens","Ничего не нашлось","Сними пару фильтров или поменяй запрос",af.length?`<button class="btn ghost" id="freset">Сбросить фильтры</button>`:""];return `<div class="empty">${ico(e[0],72)}<strong>${e[1]}</strong>${e[2]}${e[3]?`<div style="margin-top:18px">${e[3]}</div>`:""}</div>`;})()+tail;}
+  else{const list=filtered(),lay=st.view==="fav"&&st.layout==="swipe"?"grid":st.layout==="list"?"grid":st.layout;const tail=hidN&&!st.tags.has("hidden")?`<div class="tail"><button class="lnk" data-t="hidden">Скрытые (${hidN})</button></div>`:"";body=lay==="swipe"&&!st.tags.has("hidden")?deckHTML(list)+tail:list.length?gridHTML(list)+tail:(()=>{const bare=!af.length&&!st.q,e=st.view==="fav"&&bare?["heart","В избранном пусто","Жми сердечко на карточке, чтобы отложить",""]:bare?["radar","Свежих вакансий нет",`Найденные живут ${LIFE_DAYS} дня, потом уходят в архив. Новые принесёт следующий поиск радара.`,`<button class="btn ghost" data-t="closed">Открыть архив</button>`]:["lens","Ничего не нашлось","Сними пару фильтров или поменяй запрос",af.length?`<button class="btn ghost" id="freset">Сбросить фильтры</button>`:st.q?`<button class="btn ghost" id="qreset">Очистить поиск</button>`:""];return `<div class="empty">${ico(e[0],72)}<strong>${e[1]}</strong>${e[2]}${e[3]?`<div style="margin-top:18px">${e[3]}</div>`:""}</div>`;})()+tail;}
   const label=acc==="personal"?(source==="live"?`Синхронизировано в ${syncAt?hhmm(syncAt):""}`:"Снимок таблицы"):"Тестовый аккаунт, демо из общей базы";
   const viewNav=`<div class="wrap fview"><div class="lay" role="group" aria-label="Вид ленты">${[["grid","Галерея","apps"],["swipe","Свайпы","swipe"]].map(([k,l,ic])=>`<button data-lay="${k}" aria-pressed="${st.layout===k}">${li(ic,18)}<span>${l}</span></button>`).join("")}</div></div>`;
   if(st.layout==="swipe"&&all.length)return viewNav+`<div class="wrap fswipe">${deckHTML(swipeList())}</div>`;
@@ -2923,7 +3183,7 @@ function renderFound(){
     <div class="frow"><div class="seg" role="group" aria-label="Раздел">${[["feed","Все",open.length],["fav","Избранное",favN],["board","Отклики",inproc]].map(([v,l,n])=>`<button data-v="${v}" aria-pressed="${st.view===v}">${l} <span class="n">${n}</span></button>`).join("")}</div><label class="search">${li("search",18)}<input id="q" type="search" placeholder="Компания, роль" value="${esc(st.q)}" autocomplete="off" aria-label="Фильтр найденного"></label>
       <button class="fbtn" data-sheet="filters">${li("sliders",18)}<span class="fbl">Фильтры</span>${pin.length?`<b>${pin.length}</b>`:""}</button></div>
     ${pin.length&&st.view!=="board"?`<div class="row hs">${pin.map(([k,l])=>`<button class="chip on" data-rm="${k}" aria-label="Убрать фильтр ${esc(l)}">${esc(l)} ×</button>`).join("")}</div>`:""}
-  </div></div><div class="wrap flay ${side?"":"noside"}"><main class="fmain">${body}</main>${side?`<aside class="fside" aria-label="Фильтры">${filterPanel()}</aside>`:""}</div>`;
+  </div></div><div class="wrap flay ${side?"":"noside"}"><div class="fmain">${body}</div>${side?`<aside class="fside" aria-label="Фильтры">${filterPanel()}</aside>`:""}</div>`;
 }
 
 /* Найдено: панель «Фильтр списка» */
@@ -2981,7 +3241,7 @@ function deckHTML(list){
   <div class="swhint"><span class="swk"><kbd>←</kbd>не моё</span><span class="swc"><b>${deck.length}</b>в колоде</span><span class="swk">хочу<kbd>→</kbd></span></div></div>`;
 }
 function commitSwipe(dir){
-  const c=$(".dcard.top");if(!c)return;const key=c.dataset.key;try{navigator.vibrate&&navigator.vibrate(10);}catch(e){}
+  const c=$(".dcard.top:not(.gone)");if(!c)return;c.classList.add("gone");const key=c.dataset.key;haptic("light");
   c.style.transition="transform .28s ease, opacity .28s";c.style.transform=`translateX(${dir==="right"?140:-140}%) rotate(${dir==="right"?18:-18}deg)`;c.style.opacity="0";
   setTimeout(()=>{if(dir==="right"){lastSwipe={key,prev:{...(marks()[key]||{})}};saveMark(key,{fav:true});toast("В избранном");}else hideJob(key,"");},230);
 }
@@ -3034,7 +3294,7 @@ function renderJob(){
     ${j.why?`<div class="jwhy"><h4>Почему подходит</h4><p>${esc(j.why)}</p><button class="lnk" id="similar" data-key="${j.key}">Похожие вакансии →</button></div>`:`<div class="jwhy plain"><button class="lnk" id="similar" data-key="${j.key}">Похожие вакансии →</button></div>`}
     ${w>=1&&w<9?`<div class="wavebox"><b>Поймана ${["первым","вторым","третьим"][w]||"дополнительным"} поиском в ${hhmm(j.found)}</b><span>С одним утренним поиском пришла бы только завтра.</span></div>`:""}
     <section class="jsec"><h3>Мой отклик</h3>
-      <div class="jlab"><span>Статус</span><small>+10 за отклик, +30 за собеседование, +100 за оффер</small></div>
+      <div class="jlab"><span>Статус</span><small>+10 за отклик (до 10 в день), +30 за собеседование, +100 за оффер</small></div>
       <div class="stpick">${STATUSES.filter(x=>x!=="Не подходит"&&x!=="Отказ").map(x=>`<button data-st="${esc(x)}" aria-pressed="${x===s}">${esc(STL(x))}</button>`).join("")}</div>
       <div class="jlab"><span>Сопроводительное письмо</span></div>
       ${mk.letter?`<div class="letter" id="letter">${esc(mk.letter)}</div><div class="row jrow"><button class="btn ghost" data-copy="letter">Скопировать</button></div>`:`<div class="letter muted" id="letter">Напишем письмо под эту вакансию по твоему резюме.</div><div class="row jrow"><button class="btn ink" id="mkletter" data-key="${j.key}">Написать ${cost(25)}</button></div>`}
@@ -3045,11 +3305,13 @@ function renderJob(){
     ${isHidden(j)?`<div class="warn">Скрыта${mk.hideReason?": "+esc(mk.hideReason.toLowerCase()):""}. <button class="lnk" data-unhide="${j.key}">Вернуть в ленту</button></div>`:isClosed(j)?"":`<details class="more"><summary>Не подходит? Скрыть с причиной</summary><div class="chips hidebox">${REASONS.map(r=>`<button class="chip" data-hide="${j.key}" data-r="${esc(r)}">${esc(r)}</button>`).join("")}</div></details>`}
   </div>`,"job");
 }
+const letterBusy={}; /* a second tap while the letter is being written must not charge again */
 async function makeLetter(key,btn){
   const j=jobs.find(x=>x.key===key),p=P();if(!j)return;
   if(!sampleFn){toast("Письма пишутся, когда приложение открыто в claude.ai");return;}
   if(!p.resume){toast("Сначала загрузи резюме");openSheet("resume");return;}
-  if(!spend(25))return;
+  if(letterBusy[key])return;
+  if(!spend(25))return;letterBusy[key]=1;
   btn.disabled=true;const el=$("#letter");
   const prompt=`Напиши короткое сопроводительное письмо (120-180 слов) от кандидата на вакансию. Язык письма: английский, если вакансия не на русскоязычном рынке, иначе русский. Без клише и выдуманных фактов: опирайся только на резюме.
 Вакансия: ${j.role} в ${j.c}. Формат: ${j.fmt}. Домен: ${j.dom}. Заметки о совпадении: ${j.why}
@@ -3061,12 +3323,14 @@ async function makeLetter(key,btn){
     const r=await sampleFn(prompt,{onText:({text})=>{const e2=$("#letter");if(e2){e2.classList.remove("muted");e2.textContent=text;}}});
     saveMark(key,{letter:r.text.trim()});
   }catch(e){refund(25);if(el)el.textContent=e&&e.code==="rate_limited"?"Claude просит передохнуть. Монетки вернули, попробуй через пару минут.":"Не получилось написать письмо, монетки вернули.";btn.disabled=false;}
+  finally{delete letterBusy[key];}
 }
 
 /* Резюме: шторка «Резюме и портфолио» (вкладки Резюме и Разбор) */
 function resumeForm(){
   const p=P();
   return `<label class="drop" id="drop"><input type="file" id="cv" accept=".pdf,.docx,.txt,.md,.rtf,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain"><b>${p.resume?"Заменить резюме":"Загрузить резюме"}</b><span class="small muted">PDF, Word или текстовый файл</span>${p.resume?`<div class="ok small" style="margin-top:6px">${esc(p.resume.name)}, ${plural(p.resume.text.length,"символ","символа","символов")}</div>`:""}</label>
+  <details class="cvpaste"><summary>Нет файла? Вставь текст резюме</summary><textarea class="f" id="cvtext" rows="6" maxlength="20000" placeholder="Скопируй текст резюме из LinkedIn, hh.ru или документа"></textarea></details>
   <label class="l" for="pf">Ссылка на портфолио</label><input class="f" id="pf" type="url" inputmode="url" placeholder="https://behance.net/…" value="${esc(p.portfolio)}">
   <label class="drop" style="margin-top:10px;padding:14px"><input type="file" id="pffile" accept=".pdf,application/pdf"><b style="font-size:15px">${p.portfolioText?"Портфолио PDF загружено, заменить":"Или PDF портфолио"}</b></label>
   <div class="msg" id="cvmsg"></div>`;
@@ -3131,7 +3395,7 @@ async function onFile(input,kind){
     if(kind==="cv"){p.resume={name:file.name,text:text.slice(0,20000)};p.feedback=null;}
     else p.portfolioText=text.slice(0,8000);
     saveProf();checkAch();
-    if(sheet)renderSheet();if(!p.onboarded)renderOnb();
+    if(sheet)renderSheet();if(!p.onboarded||onbRadar)renderOnb();
     const m2=$("#cvmsg");if(m2)m2.textContent=kind==="cv"?"Резюме прочитано":"Портфолио прочитано";
   }catch(e){const m2=$("#cvmsg");if(m2)m2.textContent=(e&&e.message)||"Не получилось прочитать файл";}
   render();
@@ -3595,10 +3859,12 @@ function smooth(fn,after){if(document.startViewTransition&&!reducedMo()){try{con
 function vtCards(){const d=$("#deck");let els;if(d){els=[d.querySelector(".dcard.top"),...[...d.querySelectorAll(".dcard:not(.top)")].reverse()].filter(Boolean);while(els.length<6){const g=document.createElement("i");g.className="dghost";d.appendChild(g);els.push(g);}}else els=[...document.querySelectorAll(".fmain .card[data-open]")].filter(c=>{const r=c.getBoundingClientRect();return r.bottom>60&&r.top<innerHeight-40;}).slice(0,6);els.forEach((e,k)=>e.style.viewTransitionName="vc"+k);}
 function vtClear(){document.querySelectorAll(".dghost").forEach(x=>x.remove());for(let k=0;k<6;k++)document.querySelectorAll(`[style*="vc${k}"]`).forEach(x=>x.style.viewTransitionName="");}
 function revealDeck(){if(tab!=="found"||st.layout!=="swipe"||innerWidth<1000)return;const h=$(".swhint");if(!h)return;const r=h.getBoundingClientRect(),lim=innerHeight-104;if(r.bottom>lim)scrollBy({top:r.bottom-lim,behavior:reducedMo()?"auto":"smooth"});}
+/* знак гороскопа: свой, а пока не выбран, знак текущего сезона (экрана «Выбери знак» нет, Катерина 09.12) */
+function zSign(p=P()){if(p.zodiac&&SIGNS.includes(p.zodiac))return p.zodiac;const d=new Date(),md=(d.getMonth()+1)*100+d.getDate(),S=[[120,10],[219,11],[321,0],[420,1],[521,2],[621,3],[723,4],[823,5],[923,6],[1023,7],[1122,8],[1222,9]];let k=9;for(const [m,i] of S)if(md>=m)k=i;return SIGNS[k];}
 function renderMagic(){
   const p=P();
   const sp=mg.spread,op=mg.open||[],allOpen=!!sp&&[0,1,2].every(k=>op[k]),tl=tLocked(),ask=tl||allOpen?mg.tAsk||{q:TQ[0][0],k:0}:{q:mg.tq===-1&&mg.tqText?mg.tqText:TQ[mg.tq>=0?mg.tq:0][0]},lv=allOpen?tarotLevel(sp,mg.rev):2,jd=mg.justDone;
-  const sign=p.zodiac||"",si=SIGNS.indexOf(sign),rn=((p.roles||[])[0]||p.role||"твоя работа").replace(/^(senior|lead|head of|junior|middle)\s+/i,"");
+  const sign=zSign(p),si=SIGNS.indexOf(sign),rn=((p.roles||[])[0]||p.role||"твоя работа").replace(/^(senior|lead|head of|junior|middle)\s+/i,"");
   const rr=rng(sign+rn+today()),pct=sign?62+Math.floor(rng(sign+today()+"pct")()*36):0,bars=["Дедлайны","Созвоны","Команда","Удача"].map(x=>[x,35+Math.floor(rr()*65)]);
   const horo=sign?HORO[Math.floor(rng(sign+today())()*HORO.length)]:"",adv=sign?ADVICE[Math.floor(rng(sign+today()+"adv")()*ADVICE.length)]:"";
   const lr=rng(sign+today()+"luck"),lh=9+Math.floor(lr()*9),lm=["05","10","15","20","25","30","40","45","50","55"][Math.floor(lr()*10)],lc=LUCKC[Math.floor(lr()*LUCKC.length)];
@@ -3669,7 +3935,7 @@ function grabOnb(){
 }
 function grabResume(){
   const p=P(),t=$("#cvtext"),f=$("#pf");
-  if(t){const v=t.value.trim();if(v&&(!p.resume||v!==p.resume.text.slice(0,6000))){p.resume={name:p.resume&&p.resume.text.startsWith(v.slice(0,200))?p.resume.name:"Текст из поля",text:v.slice(0,20000)};p.feedback=null;}}
+  if(t){const v=t.value.trim();if(v.length>=80&&(!p.resume||v!==p.resume.text.slice(0,6000))){p.resume={name:p.resume&&p.resume.text.startsWith(v.slice(0,200))?p.resume.name:"Текст из поля",text:v.slice(0,20000)};p.feedback=null;}}
   if(f){const v=f.value.trim();if(v!==p.portfolio){p.portfolio=/^https:\/\//.test(v)?v:v?"https://"+v.replace(/^\w+:\/\//,""):"";}}
 }
 
@@ -3732,6 +3998,152 @@ function endGame(){
   if(!score)return "";
   return (p.gameCoins||0)>=GAME_DAY_CAP?" Монетки за игры на сегодня уже собраны.":` Мини-игра: до монетки ещё ${GAME_PER-p.gameHits%GAME_PER}.`;
 }
+/* Телефон и веб: Telegram (развернуть, кнопка «Назад», вибрация, цвета), высота экрана и клавиатура, жест закрытия попапа, горячие клавиши, пасхалки */
+/* ---------- mobile ---------- */
+const TGW=()=>window.Telegram&&Telegram.WebApp&&Telegram.WebApp.initData!==undefined?Telegram.WebApp:null;
+const tgVer=v=>{const w=TGW();return !!(w&&w.isVersionAtLeast&&w.isVersionAtLeast(v));};
+/* one haptic call for the whole app: Telegram first, vibration on Android browsers, silence elsewhere */
+function haptic(k="light"){
+  const w=TGW();
+  try{
+    if(w&&tgVer("6.1")&&w.HapticFeedback){const h=w.HapticFeedback;if(k==="tick")h.selectionChanged();else if(k==="ok"||k==="error"||k==="warning")h.notificationOccurred(k);else h.impactOccurred(k);return;}
+    if(navigator.vibrate&&matchMedia("(pointer:coarse)").matches)navigator.vibrate(k==="tick"?6:k==="heavy"?24:k==="ok"?[10,40,14]:12);
+  }catch(e){}
+}
+/* screen height that ignores the keyboard (--vhs) and the real visible height (--vh) */
+const mob={kb:false,max:0,o:""};
+function setVH(){
+  const r=document.documentElement.style,w=TGW(),vv=window.visualViewport;
+  const full=w&&w.viewportStableHeight?w.viewportStableHeight:window.innerHeight;
+  const vis=vv?vv.height:window.innerHeight;
+  r.setProperty("--vhs",full+"px");r.setProperty("--vh",(w&&w.viewportHeight?Math.min(w.viewportHeight,vis):vis)+"px");
+  const typing=document.activeElement&&/INPUT|TEXTAREA/.test(document.activeElement.tagName)&&!/checkbox|radio|file|range/.test(document.activeElement.type||"");
+  const o=innerWidth>innerHeight?"l":"p";if(mob.o!==o){mob.o=o;mob.max=0;}if(!typing)mob.max=Math.max(mob.max||0,innerHeight,vis);
+  const kb=typing&&matchMedia("(pointer:coarse)").matches&&Math.max(mob.max||0,innerHeight)-vis>140;
+  if(kb!==mob.kb){mob.kb=kb;document.body.classList.toggle("kb",kb);}
+  if(w){const s=w.safeAreaInset||{},c=w.contentSafeAreaInset||{};r.setProperty("--tg-top",((s.top||0)+(c.top||0))+"px");r.setProperty("--tg-bottom",(s.bottom||0)+"px");}
+}
+if(window.visualViewport){visualViewport.addEventListener("resize",setVH);visualViewport.addEventListener("scroll",setVH);}
+addEventListener("resize",setVH);
+document.addEventListener("focusin",()=>setTimeout(setVH,300));
+document.addEventListener("focusout",()=>setTimeout(setVH,120));
+
+/* Telegram: the SDK is loaded only when the page runs inside Telegram */
+function tgBoot(){
+  const w=TGW();if(!w)return;document.documentElement.classList.add("tg");
+  try{w.ready();w.expand();}catch(e){}
+  try{if(tgVer("6.1")){w.setHeaderColor("#050C27");w.setBackgroundColor("#050C27");}if(tgVer("7.10")&&w.setBottomBarColor)w.setBottomBarColor("#050C27");}catch(e){}
+  try{if(tgVer("7.7"))w.disableVerticalSwipes();}catch(e){}
+  ["viewportChanged","safeAreaChanged","contentSafeAreaChanged","fullscreenChanged"].forEach(ev=>{try{w.onEvent(ev,setVH);}catch(e){}});
+  if(tgVer("6.1")&&w.BackButton)w.BackButton.onClick(()=>{haptic("light");if(sheet){closeSheet();render();}else if(tab!=="radar"){tab="radar";saveUI();render();scrollTo(0,0);}tgSync();});
+  /* deep link: t.me/bot/app?startapp=found opens the tab */
+  const sp=w.initDataUnsafe&&w.initDataUnsafe.start_param;if(sp&&["radar","found","magic"].includes(sp)){tab=sp;render();}
+  tgSync();setVH();
+}
+/* back button on popups and on the second and third tab; ask before closing while the radar is searching */
+function tgSync(){
+  const w=TGW();if(!w)return;
+  try{if(tgVer("6.1")&&w.BackButton){if(sheet||tab!=="radar")w.BackButton.show();else w.BackButton.hide();}}catch(e){}
+  try{if(tgVer("6.2")){if(document.body.classList.contains("rseek"))w.enableClosingConfirmation();else w.disableClosingConfirmation();}}catch(e){}
+}
+(function tgLoad(){
+  if(window.Telegram&&Telegram.WebApp){tgBoot();return;}
+  const inTg=/tgWebApp(Data|Version|Platform)/.test(location.hash+location.search)||window.TelegramWebviewProxy||window.external&&"notify" in window.external;
+  if(!inTg)return;
+  const s=document.createElement("script");s.src="https://telegram.org/js/telegram-web-app.js";s.onload=tgBoot;document.head.appendChild(s);
+})();
+new MutationObserver(tgSync).observe($("#layer"),{childList:true});
+new MutationObserver(tgSync).observe(document.body,{attributes:true,attributeFilter:["class"]});
+new MutationObserver(tgSync).observe($(".tabs"),{attributes:true,attributeFilter:["data-t"]});
+/* a coin in the toast means a reward: a little success buzz */
+new MutationObserver(()=>{const t=$("#toast");if(t&&t.querySelector(".coin"))haptic("ok");}).observe($("#toast"),{childList:true});
+
+/* haptics on taps: tabs and chips tick, big buttons knock */
+document.addEventListener("click",e=>{
+  const t=e.target.closest&&e.target.closest("button,[role=button],[data-open]");if(!t||t.disabled)return;
+  if(t.matches(".tab,.seg button,.chip,[aria-pressed],.rtab,.mch,.fopt"))haptic("tick");
+  else if(t.matches(".btn.big,#scan,.b8,.dbtns button"))haptic("medium");
+},true);
+
+/* phone: drag a popup down by its top edge to close it */
+let sDrag=null;
+document.addEventListener("pointerdown",e=>{
+  if(e.pointerType!=="touch")return;const s=e.target.closest&&e.target.closest("#layer .sheet");if(!s||s.scrollTop>2)return;
+  if(e.clientY-s.getBoundingClientRect().top>96||e.target.closest("input,textarea,select,.hscroll,.rtabs,[draggable]"))return;
+  sDrag={s,y:e.clientY,dy:0};
+},{passive:true});
+document.addEventListener("pointermove",e=>{
+  if(!sDrag)return;sDrag.dy=Math.max(0,e.clientY-sDrag.y);
+  if(sDrag.dy>6){sDrag.s.style.transition="none";sDrag.s.style.transform=`translateY(${sDrag.dy}px)`;sDrag.s.style.opacity=String(Math.max(.4,1-sDrag.dy/420));}
+},{passive:true});
+const sDrop=()=>{
+  if(!sDrag)return;const {s,dy}=sDrag;sDrag=null;
+  if(dy>110){haptic("light");s.style.transition="transform .2s,opacity .2s";s.style.transform="translateY(60vh)";s.style.opacity="0";setTimeout(()=>{closeSheet();render();},180);return;}
+  s.style.transition="transform .25s cubic-bezier(.2,.9,.25,1),opacity .25s";s.style.transform="";s.style.opacity="";
+};
+document.addEventListener("pointerup",sDrop);document.addEventListener("pointercancel",sDrop);
+
+/* web: 1 2 3 switch tabs, / jumps to search */
+document.addEventListener("keydown",e=>{
+  if(e.metaKey||e.ctrlKey||e.altKey||sheet||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName||"")||$("#onb").innerHTML)return;
+  const T={"1":"radar","2":"found","3":"magic"}[e.key];
+  if(T){if(tab!==T){tab=T;saveUI();render();scrollTo(0,0);}return;}
+  if(e.key==="/"){const q=$("#q")||$("#rqq")||$("#tqin");if(q){e.preventDefault();q.focus();}}
+  egg.k=(egg.k+","+e.key).slice(-120);if(egg.k.endsWith(KONAMI))eggUni();
+});
+
+/* ---------- easter eggs ---------- */
+const KONAMI="ArrowUp,ArrowUp,ArrowDown,ArrowDown,ArrowLeft,ArrowRight,ArrowLeft,ArrowRight,b,a";
+const egg={k:"",tabs:[],logoT:0,shook:0,land:false,owl:false};
+const once=k=>{try{if(sessionStorage.getItem("egg-"+k))return false;sessionStorage.setItem("egg-"+k,"1");}catch(e){}return true;};
+/* logo: hold it and the radar pings the whole screen */
+document.addEventListener("pointerdown",e=>{if(!e.target.closest||!e.target.closest("#home"))return;clearTimeout(egg.logoT);egg.logoT=setTimeout(eggPing,550);});
+["pointerup","pointerleave","pointercancel"].forEach(ev=>document.addEventListener(ev,()=>clearTimeout(egg.logoT)));
+document.addEventListener("contextmenu",e=>{if(e.target.closest&&e.target.closest("#home"))e.preventDefault();});
+function eggPing(){
+  haptic("heavy");egg.pinged=true;const l=$("#home");if(!l)return;const b=l.querySelector("svg").getBoundingClientRect();
+  const r=document.createElement("i");r.className="ping";r.style.left=b.left+b.width/2+"px";r.style.top=b.top+b.height/2+"px";document.body.appendChild(r);setTimeout(()=>r.remove(),1400);
+  l.classList.add("spin");setTimeout(()=>l.classList.remove("spin"),900);
+  toast(["Пинг. Связь есть","Блип-блип","Радар на месте, капитан"][Math.floor(Math.random()*3)]);
+}
+/* tapping the tab you are already on, five times */
+document.addEventListener("click",e=>{
+  const t=e.target.closest&&e.target.closest(".tab");if(!t)return;const now=Date.now();
+  egg.tabs=egg.tabs.filter(x=>now-x.t<1600&&x.k===t.dataset.tab);egg.tabs.push({t:now,k:t.dataset.tab});
+  if(egg.tabs.length===5&&t.dataset.tab===tab){egg.tabs=[];haptic("warning");t.classList.add("wob");setTimeout(()=>t.classList.remove("wob"),600);toast({radar:"Ты уже на радаре",found:"Вакансии не убегут",magic:"Магия любит терпеливых"}[tab]);}
+},true);
+/* shake the phone: on Магия it shakes the 8-ball, on Радар the blips jump */
+let shk={n:0,t:0};
+function onShake(){
+  if(sheet||$("#onb").innerHTML||Date.now()-egg.shook<2500)return;egg.shook=Date.now();haptic("heavy");
+  if(tab==="magic"&&$("#ball")){askBall();setTimeout(()=>{const b=$("#ball");if(b)b.scrollIntoView({block:"center",behavior:"smooth"});},60);return;}
+  if(tab==="radar"){const r=$(".hero .radar");if(r){r.classList.add("jolt");setTimeout(()=>r.classList.remove("jolt"),700);}if(once("shake"))toast("Радар не трясут, он и так ищет");}
+}
+function shakeOn(){
+  addEventListener("devicemotion",e=>{const a=e.accelerationIncludingGravity||e.acceleration;if(!a)return;const g=Math.abs(a.x||0)+Math.abs(a.y||0)+Math.abs(a.z||0),now=Date.now();
+    if(g>34){if(now-shk.t>900)shk.n=0;shk.n++;shk.t=now;if(shk.n>=3){shk.n=0;onShake();}}},{passive:true});
+}
+if(window.DeviceMotionEvent&&matchMedia("(pointer:coarse)").matches){
+  if(typeof DeviceMotionEvent.requestPermission==="function"){
+    /* iOS asks once: on the first tap at the ball */
+    document.addEventListener("click",function ask(e){if(!e.target.closest||!e.target.closest("#ball"))return;document.removeEventListener("click",ask,true);DeviceMotionEvent.requestPermission().then(s=>{if(s==="granted")shakeOn();}).catch(()=>{});},true);
+  }else shakeOn();
+}
+/* phone turned sideways */
+function onTurn(){
+  const land=matchMedia("(orientation:landscape) and (max-height:500px)").matches;
+  if(land&&!egg.land&&once("land"))toast("Радар круглый, ему всё равно");egg.land=land;
+}
+matchMedia("(orientation:landscape)").addEventListener&&matchMedia("(orientation:landscape)").addEventListener("change",onTurn);
+/* night owl */
+setTimeout(()=>{const h=new Date().getHours();if(h>=0&&h<5&&P().onboarded&&once("owl"))toast("Совы тоже ищут работу. Радар не спит");},2500);
+/* Konami on the web: the rainbow unicorn runs across the screen */
+function eggUni(){
+  if($("#uniRun"))return;haptic("ok");
+  const u=document.createElement("div");u.id="uniRun";u.className="unirun";u.setAttribute("aria-hidden","true");u.innerHTML=UNI;document.body.appendChild(u);
+  setTimeout(()=>u.remove(),3200);toast("↑↑↓↓←→←→BA. Единорог одобряет");
+}
+setVH();
 /* Все клики, ввод, отправка форм, перетаскивание файлов (один общий обработчик) */
 document.addEventListener("click",async e=>{
   const T=x=>e.target.closest(x);let b;
@@ -3758,7 +4170,7 @@ document.addEventListener("click",async e=>{
   if(b=T("[data-tab]")){tab=b.dataset.tab;saveUI();render();window.scrollTo(0,0);return;}
   if(b=T("[data-rtab]")){if(sheet==="resume"){grabResume();saveProf();}rtab=b.dataset.rtab;renderSheet();return;}
   if(b=T("[data-sheet]")){if(sheet==="resume")grabResume();if(b.dataset.s2){openSheet("schedule");schedDraft=[...(P().sched||[9])].slice(0,2).concat(+b.dataset.s2);renderSheet();return;}if(b.dataset.sheet==="resume")rtab=b.dataset.rt||"cv";openSheet(b.dataset.sheet);return;}
-  if(b=T("[data-st]")){if(openKey)saveMark(openKey,{status:b.dataset.st});return;}
+  if(b=T("[data-st]")){if(openKey){const k=openKey,s=b.dataset.st;saveMark(k,{status:s});if(acc==="personal")writeSheetStatus(k,s);}return;}
   if(b=T("[data-acc]")){switchAcc(b.dataset.acc);return;}
   if(T("#home")){e.preventDefault();tab="radar";saveUI();closeSheet();render();return;}
   if(T("#coinsBtn")){ptab="shop";openSheet("profile");return;}
@@ -3770,7 +4182,7 @@ document.addEventListener("click",async e=>{
   if(b=T("[data-peek]")){peek=peek===b.dataset.peek?"":b.dataset.peek;render();return;}
   if(T("[data-peekx]")){peek="";render();return;}
   if(b=T("[data-fm2]")){const p=P(),f=b.dataset.fm2;p.formats=(p.formats||[]).includes(f)?p.formats.filter(x=>x!==f):[...(p.formats||[]),f];saveProf();if(sheet)renderSheet();render();return;}
-  if(b=T("#qweb")){const g=runGate();if(g){toast(g);return;}const p=P();if(lastRun&&Date.now()-lastRun<COOLDOWN){p.boosts--;saveProf();}b.disabled=true;const m=await fireTrigger(qText);busy=m||`Радар ищет «${qText}». Результаты появятся в «Найдено» через 10–20 минут.`;render();return;}
+  if(b=T("#qweb")){const g=runGate();if(g){toast(g);return;}const p=P();if(p.runAt&&Date.now()-p.runAt<COOLDOWN&&p.boosts){p.boosts--;saveProf();}b.disabled=true;const m=await fireTrigger(qText);busy=m||`Радар ищет «${qText}». Результаты появятся в «Найдено» через 10–20 минут.`;render();return;}
   if(b=T("[data-c]")){const p=P(),c=b.dataset.c;p.countries=p.countries||[];p.countries=p.countries.includes(c)?p.countries.filter(x=>x!==c):[...p.countries,c];b.setAttribute("aria-pressed",p.countries.includes(c));saveProf();if(sheet==="countries")renderSheet();render();return;}
   if(b=T("[data-preset]")){const p=P(),k=b.dataset.preset;p.countries=k==="all"?COUNTRIES.map(c=>c[0]):k==="none"?[]:[...new Set([...(p.countries||[]),...RELOC,"Удалёнка отовсюду"])];saveProf();if(sheet)renderSheet();else renderOnb();render();return;}
   if(T("#cdone")){closeSheet();render();return;}
@@ -3780,11 +4192,11 @@ document.addEventListener("click",async e=>{
   if(T("#onbback")){grabOnb();onbStep--;renderOnb();return;}
   if(b=T("[data-cvr]")){useRadar(b.dataset.cvr);rtab="fb";openSheet("resume");render();return;}
   if(T("[data-gofound]")){closeSheet();tab="found";saveUI();render();toast("Открой вакансию: письмо пишется в её карточке");return;}
-  if(T("#onbskip")){onbRadar=false;onbStep=0;saveProf();renderOnb();render();return;}
-  if(T("#onbgo")&&onbRadar){onbRadar=false;onbStep=0;saveProf();renderOnb();tab="radar";saveUI();render();scan("");return;}
+  if(T("#onbskip")){onbRadar=false;onbStep=0;P().onbPend=null;saveProf();renderOnb();render();return;}
+  if(T("#onbgo")&&onbRadar){onbRadar=false;onbStep=0;P().onbPend=null;saveProf();renderOnb();tab="radar";saveUI();render();scan("");return;}
   if(T("#onbgo")){const p=P();p.onboarded=true;if(inviteFrom&&!p.invitedBy&&inviteFrom!==hash(acc+(p.name||"x")).slice(1,7)){p.invitedBy=inviteFrom;p.spent=(p.spent||0)-50;}saveProf();renderOnb();tab="radar";saveUI();render();scan("");return;}
   if(T("#reonb")){P().onboarded=false;onbStep=0;saveProf();closeSheet();renderOnb();return;}
-  if(T("#wipe")){profs.test=structuredClone(DEF.test);marksBy.test={};try{localStorage.removeItem("jr-marks-test");}catch(x){}if(db)for(const k in marksBy.test)db.collection("marks_test").doc(k).delete().catch(()=>{});saveProf("test");closeSheet();onbStep=0;render();renderOnb();return;}
+  if(T("#wipe")){const oldKeys=Object.keys(marksBy.test);profs.test=structuredClone(DEF.test);marksBy.test={};try{localStorage.removeItem("jr-marks-test");}catch(x){}if(db)for(const k of oldKeys)db.collection("marks_test").doc(k).delete().catch(()=>{});saveProf("test");closeSheet();onbStep=0;render();renderOnb();return;}
   if(T("#fbgo")){if(sheet==="resume"&&rtab!=="fb"){grabResume();saveProf();rtab="fb";renderSheet();}runFeedback(false);return;}
   if(T("#deep")){runFeedback(true);return;}
   if(b=T("#mkletter")){makeLetter(b.dataset.key,b);return;}
@@ -3797,8 +4209,8 @@ document.addEventListener("click",async e=>{
   if(b=T("[data-copy]")){const k=b.dataset.copy;let t="";if(k==="letter")t=$("#letter").textContent;else t=`${b.dataset.name?b.dataset.name+", м":"М"}еняю работу с Блипом: его радар сам находит вакансии по миру под резюме. Заходи, тебе +50 монет на старте: ${APP_URL}#${b.dataset.code}`;try{await navigator.clipboard.writeText(t);toast("Скопировано");}catch(x){toast("Не дали скопировать, выдели текст вручную");}return;}
   if(b=T("[data-mjob]")){mg.job=b.dataset.mjob;render();return;}
   if(T("#tarot")){dealTarot();return;}
-  if(b=T("[data-zs]")){const z=b.dataset.zs,was=P().zodiac;P().zodiac=z;saveProf();mg.zpick=false;if(was===z){render();return;}mg.zanim=true;smooth(()=>{render();mg.zanim=false;});return;}
-  if(b=T("[data-zstep]")){const i=(SIGNS.indexOf(P().zodiac)+(+b.dataset.zstep)+12)%12;P().zodiac=SIGNS[i];saveProf();mg.zpick=false;mg.zanim=true;smooth(()=>{render();mg.zanim=false;});return;}
+  if(b=T("[data-zs]")){const z=b.dataset.zs,was=zSign();P().zodiac=z;saveProf();mg.zpick=false;if(was===z){render();return;}mg.zanim=true;smooth(()=>{render();mg.zanim=false;});return;}
+  if(b=T("[data-zstep]")){const i=(SIGNS.indexOf(zSign())+(+b.dataset.zstep)+12)%12;P().zodiac=SIGNS[i];saveProf();mg.zpick=false;mg.zanim=true;smooth(()=>{render();mg.zanim=false;});return;}
   if(T("#ball")){askBall();return;}
   if(b=T("[data-bq]")){askBall(b.dataset.bq);return;}
   if(T("[data-ckopen]")){openCookie();render();mg.ckAnim=false;return;}
@@ -3806,10 +4218,11 @@ document.addEventListener("click",async e=>{
   if(T("#mhcook")){if(!cookieOpen())openCookie();openSheet("cookie");render();mg.ckAnim=false;return;}
   if(T("[data-ckmore]")){if(spend(1)){const p=P();p.cookieN=(p.cookieN||1)+1;saveProf();mg.ckAnim=true;render();mg.ckAnim=false;}return;}
   if(T("[data-zchg]")){mg.zpick=!mg.zpick;mg.zpin=mg.zpick;render();mg.zpin=false;return;}   if(b=T("[data-tq]")){if(tLocked()){toast("Сначала открой все три карты");return;}const all=!!mg.spread&&[0,1,2].every(k=>mg.open[k]);mg.tq=+b.dataset.tq;mg.tqText="";const qi=$("#tqin");if(qi)qi.value="";if(all){dealTarot();return;}render();return;}   if(b=T("[data-tflip]")){flipTarot([+b.dataset.tflip]);return;}   if(T("#topen")){flipTarot([0,1,2]);return;}   if(T("#tshare")){tShare();return;}   if(T("#tsgo")){const t=tShot;if(t&&t.blob){const f=new File([t.blob],"blip-taro.png",{type:"image/png"});navigator.share({files:[f],text:t.text}).catch(e=>{if(e&&e.name!=="AbortError")toast("Не получилось отправить, сохрани картинку");});}return;}   if(T("#tsdl")){const t=tShot;if(t&&t.blob&&dlNS)dlNS.save({filename:"blip-taro.png",data:t.blob}).then(()=>toast("Картинка сохранена")).catch(e=>{if(e&&e.code==="declined")return;toast(e&&e.code==="host_unavailable"?"Здесь сохранить нельзя, открой Блип в браузере":"Не получилось сохранить");});return;}   if(T("#tscopy")){const t=tShot;if(t)(navigator.clipboard?navigator.clipboard.writeText(t.text):Promise.reject()).then(()=>toast("Текст скопирован")).catch(()=>toast("Не получилось скопировать"));return;}   if(b=T("[data-zt]")){if(mg.zt===b.dataset.zt)return;mg.zt=b.dataset.zt;mg.zpick=false;smooth(render);return;}
+  if(T("[data-toastact]")){const a=toastAct;toastAct=null;const el=$("#toast");if(el)el.innerHTML="";if(a&&a.fn)a.fn();return;}
   if(b=T("[data-radar]")){useRadar(b.dataset.radar);st.day="";st.unseen=false;render();return;}
   if(b=T("[data-nr]")){const i=$("#nrrole");if(i){i.value=b.dataset.nr;i.focus();}return;}
-  if(T("#nrgo")){const role=(($("#nrrole")||{}).value||"").trim(),p=P();if(!role){$("#nrmsg").textContent="Напиши, кого ищет новый радар";return;}if(radars(p).length>=RADAR_MAX){closeSheet();return;}if(!spend(RADAR_PRICE))return;syncRadar(p);const id="r"+Date.now().toString(36);p.radars.push({id,roles:[role],countries:[],formats:[],focus:"",role,level:"",resume:null,feedback:null,portfolio:"",portfolioText:"",sched:[9],billedDay:null,billedExtra:0});useRadar(id);closeSheet();tab="radar";saveUI();render();onbRadar=true;onbStep=0;renderOnb();return;}
-  if(T("#rmgo")){const p=P(),R=radars(p);if(R.length<2){closeSheet();return;}const cur=p.ar,gone=baseJobs().filter(j=>radarOf(j,p)===cur).map(j=>j.key);useRadar(R.find(r=>r.id!==cur).id);p.radars=p.radars.filter(r=>r.id!==cur);p.dropped=[...new Set([...(p.dropped||[]),...gone])];saveProf();closeSheet();render();toast(gone.length?"Радар и его вакансии удалены":"Радар удалён");return;}
+  if(T("#nrgo")){const role=(($("#nrrole")||{}).value||"").trim(),p=P();if(!role){$("#nrmsg").textContent="Напиши, кого ищет новый радар";return;}if(radars(p).length>=RADAR_MAX){closeSheet();return;}if(!spend(RADAR_PRICE))return;syncRadar(p);const id="r"+Date.now().toString(36);p.radars.push({id,roles:[role],countries:[],formats:[],focus:"",role,level:"",resume:null,feedback:null,portfolio:"",portfolioText:"",sched:[9],billedDay:null,billedExtra:0});useRadar(id);p.onbPend=id;saveProf();closeSheet();tab="radar";saveUI();render();onbRadar=true;onbStep=0;renderOnb();return;}
+  if(T("#rmgo")){removeRadar();return;}
   if(T("#reface")||T("#reface2")){const p=P();p.face=Math.random().toString(36).slice(2,10);saveProf();render();renderSheet();return;}
   if(T("#sharebtn")){shareOpen=!shareOpen;renderSheet();if(shareOpen){const t=$("#sharetxt");if(t)t.focus();}return;}
   if(b=T("#sharetg")){const t=$("#sharetxt"),j=jobs.find(x=>x.key===openKey);if(t&&j){const u=safeUrl(j.url);b.href="https://t.me/share/url?url="+encodeURIComponent(u)+"&text="+encodeURIComponent(t.value.replace(u,"").replace(/\n{3,}/g,"\n\n").trim());}return;}
@@ -3824,6 +4237,8 @@ document.addEventListener("click",async e=>{
   if(b=T("[data-fc]")){st.country=b.dataset.fc;fRender();return;}
   if(b=T("[data-sort]")){st.sort=b.dataset.sort;saveUI();render();return;}
   if(b=T("[data-rm]")){const k=b.dataset.rm;if(k==="d")st.day="";else if(k==="un")st.unseen=false;else if(k==="m")st.m="";else if(k==="c")st.country="";else st.tags.delete(k.slice(2));fRender();return;}
+  if(T("#reload")){loadFail=false;render();loadSnap();if(mcp)loadLive(true);return;}
+  if(T("#qreset")){st.q="";render();return;}
   if(T("#freset")){st.m="";st.country="";st.day="";st.unseen=false;st.tags.clear();fRender();return;}
   if(T("#refresh")){if(Date.now()-refAt<8000)return;refAt=Date.now();loadLive(true);return;}
 });
@@ -3847,25 +4262,27 @@ document.addEventListener("keydown",e=>{
   if((e.key==="Enter"||e.key===" ")&&e.target.matches("[data-peek]")){e.preventDefault();peek=e.target.dataset.peek;render();return;}
   if((e.key==="Enter"||e.key===" ")&&e.target.matches("[data-open]:not(button)")){e.preventDefault();openKey=e.target.dataset.open;openSheet("job");}
 });
-let noteTimer;
+let noteTimer,qTimer;
 document.addEventListener("input",e=>{
   if(e.target.id==="tqin"){mg.tqText=e.target.value;if(e.target.value.trim()){mg.tq=-1;document.querySelectorAll("[data-tq]").forEach(x=>x.setAttribute("aria-pressed","false"));}return;}
   if(e.target.id==="bq")mg.q=e.target.value;
   if(e.target.id==="rqq"){const b=$("#scan"),v=e.target.value.trim();if(b&&!b.disabled)b.textContent=v?"Искать «"+v.slice(0,22)+"»":"Включить радар";}
-  if(e.target.id==="q"){st.q=e.target.value;render();}
+  if(e.target.id==="q"){st.q=e.target.value;clearTimeout(qTimer);qTimer=setTimeout(render,140);} /* typing: redraw the feed once the fingers pause */
   if(e.target.id==="note"){clearTimeout(noteTimer);const k=openKey,v=e.target.value;const el=$("#saved");if(el)el.textContent="…";noteTimer=setTimeout(()=>{if((marks()[k]||{}).note!==v)saveMark(k,{note:v});},700);}
 });
 document.addEventListener("change",e=>{
   if(e.target.dataset&&e.target.dataset.slot!=null&&schedDraft){schedDraft[+e.target.dataset.slot]=+e.target.value;}
   if(e.target.id==="cv")onFile(e.target,"cv");
   if(e.target.id==="pffile")onFile(e.target,"pf");
-  if(e.target.id==="pf"||e.target.id==="cvtext"){grabResume();saveProf();}
+  if(e.target.id==="cvtext"){const v=e.target.value.trim();if(v&&v.length<80){toast("Слишком коротко: вставь резюме целиком");return;}if(v){grabResume();saveProf();}return;} /* only a toast here: change fires on blur, anything that moves the layout would eat the click on «Дальше» */
+  if(e.target.id==="pf"){grabResume();saveProf();}
 });
 document.addEventListener("dragover",e=>{const d=e.target.closest&&e.target.closest(".drop");if(d){e.preventDefault();d.classList.add("over");}});
 document.addEventListener("dragleave",e=>{const d=e.target.closest&&e.target.closest(".drop");if(d)d.classList.remove("over");});
 document.addEventListener("drop",e=>{const d=e.target.closest&&e.target.closest(".drop");if(!d)return;e.preventDefault();d.classList.remove("over");const inp=d.querySelector("input[type=file]");if(inp&&e.dataTransfer.files.length){inp.files=e.dataTransfer.files;onFile(inp,inp.id==="cv"?"cv":"pf");}});
 
 /* Старт приложения */
+{const p=P();if(p.onbPend&&p.onboarded){if(radars(p).some(r=>r.id===p.onbPend)){if(p.ar!==p.onbPend)useRadar(p.onbPend);onbRadar=true;onbStep=0;}else p.onbPend=null;}}
 render();renderOnb();boot();setTimeout(billSchedule,5000);uniPlan(true);
 }
 </script>

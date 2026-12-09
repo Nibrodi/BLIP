@@ -8,8 +8,8 @@ const hhmm=t=>new Date(t).toLocaleTimeString("ru-RU",{hour:"2-digit",minute:"2-d
 const plural=(n,a,b,c)=>{const m=n%10,h=n%100;return n+" "+(m===1&&h!==11?a:m>=2&&m<=4&&(h<12||h>14)?b:c);};
 const APP_URL="https://claude.ai/artifact/E7TMjC6WCR4WxFQ3zq4vo8";
 
-const SHEET={ref:{object:"node",id:"bd943436-11bd"},container:{kind:"project",id:"9318ce4b-3fc8-4514-a5cf-8816518a7b4f"},engine:"workbook",payload:{kind:"readCells",sheet:"Вакансии",range:"A1:O800"}};
-let sheetRev=null;
+const SHEET={ref:{object:"node",id:"bd943436-11bd"},container:{kind:"project",id:"9318ce4b-3fc8-4514-a5cf-8816518a7b4f"},engine:"workbook",payload:{kind:"readCells",sheet:"Вакансии",range:"A1:R3000"}};
+let sheetRev=null,sheetSettings=null,sheetDone="",loadFail=false;
 const SHEET_URL="https://claude.ai/artifact/KAXD2zPtBP75fDY3zMAvaS";
 const TRIGGER="trig_01PuMSysDZVLHx8dAjis82r6";
 const COOLDOWN=10*60*1000,SEARCH_MS=35*60*1000,RUN_TYP=20*60*1000;
@@ -17,7 +17,7 @@ const RUN_CAP=6; /* manual runs per day: protects the search task from spam clic
 function runGate(){
   const p=P(),n=p.runDay===today()?(p.runN||0):0;
   if(n>=RUN_CAP)return `Сегодня радар включали ${RUN_CAP} раз. Дальше он ищет сам по расписанию`;
-  if(lastRun&&Date.now()-lastRun<COOLDOWN&&!p.boosts)return "Радар ещё ищет. Следующий поиск после "+hhmm(lastRun+COOLDOWN);
+  if(p.runAt&&Date.now()-p.runAt<COOLDOWN&&!p.boosts)return "Радар ещё ищет. Следующий поиск после "+hhmm(p.runAt+COOLDOWN); /* own pause for each radar */
   return "";
 }
 const STATUSES=["Новая","Откликнулась","Собеседование","Оффер","Отказ","Не подходит"];
@@ -78,7 +78,7 @@ const marks=()=>marksBy[acc];
 function saveUI(){try{localStorage.setItem("jr-ui",JSON.stringify({view:st.view,sort:st.sort,tab,layout:st.layout}));localStorage.setItem("jr-acc",acc);}catch(e){}}
 let profTimer={};
 function saveProf(a=acc){
-  const p=profs[a];p.t=Date.now();if(p.radars)syncRadar(p);
+  const p=profs[a];p.t=Date.now();if(p.radars)syncRadar(p);if(a==="personal")syncSettingsSoon();
   try{localStorage.setItem("jr-prof-"+a,JSON.stringify(p));}catch(e){}
   clearTimeout(profTimer[a]);
   if(db)profTimer[a]=setTimeout(()=>db.collection("profiles").doc(a).set(profs[a]).catch(()=>{}),600);

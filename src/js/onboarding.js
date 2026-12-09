@@ -31,7 +31,7 @@ function grabOnb(){
 }
 function grabResume(){
   const p=P(),t=$("#cvtext"),f=$("#pf");
-  if(t){const v=t.value.trim();if(v&&(!p.resume||v!==p.resume.text.slice(0,6000))){p.resume={name:p.resume&&p.resume.text.startsWith(v.slice(0,200))?p.resume.name:"Текст из поля",text:v.slice(0,20000)};p.feedback=null;}}
+  if(t){const v=t.value.trim();if(v.length>=80&&(!p.resume||v!==p.resume.text.slice(0,6000))){p.resume={name:p.resume&&p.resume.text.startsWith(v.slice(0,200))?p.resume.name:"Текст из поля",text:v.slice(0,20000)};p.feedback=null;}}
   if(f){const v=f.value.trim();if(v!==p.portfolio){p.portfolio=/^https:\/\//.test(v)?v:v?"https://"+v.replace(/^\w+:\/\//,""):"";}}
 }
 
