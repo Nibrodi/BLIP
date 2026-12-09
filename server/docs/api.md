@@ -65,7 +65,7 @@ Authorization: tma <initData>
 | GET | `/v1/radars/:id/feed` | лента (`?archived=1` — старше 3 дней) |
 | GET | `/v1/radars/:id/deep` | предложение глубокого поиска: цена или «бесплатно», статус идущего |
 | POST | `/v1/radars/:id/deep` 🔑 | заказать глубокий поиск |
-| POST | `/v1/radars/:id/review` 🔑 | глубокий разбор резюме (80 монет) |
+| POST | `/v1/radars/:id/review` 🔑 | глубокий разбор резюме (80 монет); в схеме «Россия + Claude» выключен, ответ `ai_off` |
 
 Поля радара: `id, clientId, state (draft | active | paused | deleted), paid, roles, occupations, searchTitles, level, countries, formats, focus, salaryMinEur, schedHours, hasResume, lastManualAt, deletedAt, missing`.
 
@@ -76,7 +76,7 @@ Authorization: tma <initData>
 | Метод | Адрес | Что делает |
 |---|---|---|
 | POST | `/v1/matches/:id/react` | `{ action: open \| fav \| unfav \| hide \| unhide \| status \| dead, status, reason }`; ответ `{ coins, achievements }` |
-| POST | `/v1/matches/:id/letter` 🔑 | сопроводительное письмо (25 монет) |
+| POST | `/v1/matches/:id/letter` 🔑 | сопроводительное письмо (25 монет); в схеме «Россия + Claude» выключено, ответ `ai_off` |
 
 Карточка: `id, company, title, url, score, zone (high | mid | low), match («Высокое» | «Среднее» | «Низкое»), why, missing, countries, cities, remote, relocation, salary { minEur, maxEur, text }, level, postedAt, foundAt, fav, hidden, status, statusRu, closed, warn`.
 
@@ -97,6 +97,6 @@ Authorization: tma <initData>
 
 - `GET /health` — жив ли сервер, роль, регион, нейросеть.
 - `POST /telegram/webhook` — обновления бота, заголовок `X-Telegram-Bot-Api-Secret-Token`.
-- `POST /internal/catalog/changes`, `POST /internal/deep` — мост между зонами, подпись `x-blip-sig` (HMAC общим `MIRROR_SECRET`).
+- `POST /internal/catalog/changes`, `POST /internal/deep`, `POST /internal/translate` — мост между зонами, подпись `x-blip-sig` (HMAC общим `MIRROR_SECRET`).
 
 Лимиты: 600 запросов в минуту с адреса, 120 в минуту на человека.

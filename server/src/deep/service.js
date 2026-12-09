@@ -100,7 +100,7 @@ export function makeDeep(db, cfg, deps) {
         let added = 0, cost = 0;
         if (deps.remoteDeep) {
           /* российский сервер: поиск делает сборщик за рубежом, сюда приходят только вакансии */
-          const r = await deps.remoteDeep({ titles, country, exclude: known });
+          const r = await deps.remoteDeep({ titles, country, exclude: known, occupation: radar.occupations[0] || null });
           added = r.added; cost = r.costUsd || cfg.deep.estCostUsd;
           if (deps.pullMirror) await deps.pullMirror();
         } else {

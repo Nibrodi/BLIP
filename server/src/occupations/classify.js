@@ -71,7 +71,7 @@ export async function translateRole(db, ai, role, { index = defaultIndex() } = {
   if (hit && hit.conf >= 0.75) {
     key = hit.key;
     titles = index.byKey.get(key).labels;
-  } else if (ai && ai.available) {
+  } else if (ai && (ai.available || ai.canTranslate)) {
     try {
       const r = await ai.translateRole({ role, occupations: [...index.byKey.values()].map(o => ({ key: o.key, en: o.labels.en?.[0] })) });
       key = r.occupation_key && index.byKey.has(r.occupation_key) ? r.occupation_key : null;

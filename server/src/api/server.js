@@ -15,6 +15,7 @@ import { coverLetter, resumeReview } from '../ai/assist.js';
 import { handleUpdate } from '../telegram/bot.js';
 import { changesSince, verify } from '../catalog/mirror.js';
 import { runDeepSearch } from '../deep/service.js';
+import { translateRole } from '../occupations/classify.js';
 
 export function makeApp(ctx) {
   const { db, cfg } = ctx;
@@ -86,7 +87,8 @@ export function makeApp(ctx) {
   /* ===== мост между зонами (только для сервера Блипа, подпись общим секретом) ===== */
   add('POST', '/internal/catalog/changes', { auth: false, signed: true }, async ({ body }) => changesSince(db, Number(body.since) || 0));
   add('POST', '/internal/deep', { auth: false, signed: true }, async ({ body }) =>
-    runDeepSearch(db, cfg, deps, { titles: (body.titles || []).slice(0, 8).map(String), country: String(body.country || 'WW'), exclude: (body.exclude || []).slice(0, 40) }));
+    runDeepSearch(db, cfg, deps, { titles: (body.titles || []).slice(0, 8).map(String), country: String(body.country || 'WW'), exclude: (body.exclude || []).slice(0, 40).map(String), occupation: body.occupation ? String(body.occupation) : null }));
+  add('POST', '/internal/translate', { auth: false, signed: true }, async ({ body }) => translateRole(db, deps.ai, String(body.role || '').slice(0, 120)));
 
   /* ===== обработка запроса ===== */
   const buckets = new Map();

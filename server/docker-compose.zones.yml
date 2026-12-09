@@ -21,6 +21,7 @@ services:
     environment:
       SERVER_ROLE: collector
       LAUNCH_REGION: ru
+      AI_PROVIDER: anthropic
       DATABASE_URL: postgres://blip:blip-abroad@db-abroad:5432/blip
     depends_on: { db-abroad: { condition: service_healthy } }
 
@@ -31,6 +32,7 @@ services:
     environment:
       SERVER_ROLE: api
       LAUNCH_REGION: ru
+      AI_PROVIDER: anthropic
       DATABASE_URL: postgres://blip:blip-ru@db-ru:5432/blip
       COLLECTOR_URL: http://collector:8080
     depends_on: { db-ru: { condition: service_healthy }, collector: { condition: service_started } }

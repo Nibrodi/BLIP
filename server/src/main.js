@@ -28,17 +28,32 @@ export async function buildContext(cfg, { db = null, fetchImpl = fetch, anthropi
   const embedder = makeEmbedder(cfg.embed);
   const bot = makeBot(cfg, { fetchImpl });
   const deps = { http, embedder, bot, checkDead: makeDeadChecker(http) };
-  /* Нейросеть зовём там, где она доступна: в api при region=ru только российская, зарубежная — через сборщик */
+  /* Нейросеть зовём там, где она доступна: в api при region=ru только российская, зарубежная — через сборщик.
+     Сборщику уходят только должность и страна, данных человека там нет. */
   const aiHere = !(cfg.role === 'api' && cfg.region === 'ru' && cfg.ai.foreign);
-  deps.ai = aiHere ? await makeAi(cfg, { http, fetchImpl, anthropicClient }) : { available: false, canDeep: false, name: cfg.ai.provider };
-  if (cfg.role === 'api' && cfg.mirror.collectorUrl) {
-    deps.pullMirror = () => pull(db, cfg, fetchImpl);
-    if (!aiHere) deps.remoteDeep = async payload => {
+  const collector = cfg.role === 'api' && cfg.mirror.collectorUrl
+    ? async (path, payload, timeoutMs) => {
       const body = JSON.stringify(payload);
-      const r = await fetchImpl(cfg.mirror.collectorUrl.replace(/\/$/, '') + '/internal/deep', { method: 'POST', headers: { 'content-type': 'application/json', 'x-blip-sig': sign(cfg.mirror.secret, body) }, body, signal: AbortSignal.timeout(15 * 60e3) });
-      if (!r.ok) throw new Error(`collector deep ${r.status}`);
+      const r = await fetchImpl(cfg.mirror.collectorUrl.replace(/\/$/, '') + path, { method: 'POST', headers: { 'content-type': 'application/json', 'x-blip-sig': sign(cfg.mirror.secret, body) }, body, signal: AbortSignal.timeout(timeoutMs) });
+      if (!r.ok) throw new Error(`collector ${path} ${r.status}`);
       return r.json();
-    };
+    }
+    : null;
+  if (aiHere) deps.ai = await makeAi(cfg, { http, fetchImpl, anthropicClient });
+  else deps.ai = {
+    name: cfg.ai.provider, available: false, canDeep: false, foreign: true,
+    /* редкую должность переводит нейросеть сборщика; письмо и разбор резюме здесь выключены — им нужно резюме */
+    canTranslate: !!collector,
+    async translateRole({ role }) {
+      if (!collector) throw new Error('Нет сборщика');
+      const r = await collector('/internal/translate', { role }, 60e3);
+      if (!r || r.source === 'raw') throw new Error('Сборщик не перевёл должность');
+      return { occupation_key: r.key, titles: r.titles };
+    },
+  };
+  if (collector) {
+    deps.pullMirror = () => pull(db, cfg, fetchImpl);
+    if (!aiHere) deps.remoteDeep = payload => collector('/internal/deep', payload, 15 * 60e3);
   }
   deps.notify = async (userId, text, extra) => {
     const u = (await db.query('SELECT tg_id FROM users WHERE id=$1', [userId])).rows[0];

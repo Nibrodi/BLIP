@@ -1,6 +1,5 @@
-# Всё на одной машине: база + Блип в режиме all (сборщик и приложение в одном процессе).
-# Подходит для беты и для LAUNCH_REGION=world. Для двух зон (Россия + сборщик за рубежом)
-# смотри docker-compose.zones.yml и README.
+# Одна зона: база + Блип. Роль из .env (SERVER_ROLE): api в России или collector за рубежом;
+# all — всё в одном процессе (разработка или LAUNCH_REGION=world). Обе зоны сразу — docker-compose.zones.yml.
 services:
   db:
     image: postgres:16-alpine
@@ -20,7 +19,7 @@ services:
     restart: unless-stopped
     env_file: .env
     environment:
-      SERVER_ROLE: all
+      SERVER_ROLE: ${SERVER_ROLE:-all}
       DATABASE_URL: postgres://blip:${POSTGRES_PASSWORD}@db:5432/blip
     depends_on:
       db: { condition: service_healthy }

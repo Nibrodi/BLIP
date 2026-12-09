@@ -34,6 +34,7 @@ export async function makeCtx({ cfg: over = {}, fetchHandlers = {}, ai = null } 
   Object.assign(cfg.limits, over.limits || {});
   Object.assign(cfg.deep, over.deep || {});
   Object.assign(cfg.rewards, over.rewards || {});
+  Object.assign(cfg.mirror, over.mirror || {});
   const fetchImpl = fakeFetch(fetchHandlers);
   const db = await openDb('');
   const ctx = await buildContext(cfg, { db, fetchImpl });
