@@ -63,8 +63,8 @@ document.addEventListener("click",async e=>{
   if(b=T("[data-copy]")){const k=b.dataset.copy;let t="";if(k==="letter")t=$("#letter").textContent;else t=`${b.dataset.name?b.dataset.name+", м":"М"}еняю работу с Блипом: его радар сам находит вакансии по миру под резюме. Заходи, тебе +50 монет на старте: ${APP_URL}#${b.dataset.code}`;try{await navigator.clipboard.writeText(t);toast("Скопировано");}catch(x){toast("Не дали скопировать, выдели текст вручную");}return;}
   if(b=T("[data-mjob]")){mg.job=b.dataset.mjob;render();return;}
   if(T("#tarot")){dealTarot();return;}
-  if(b=T("[data-zs]")){const z=b.dataset.zs,was=P().zodiac;P().zodiac=z;saveProf();mg.zpick=false;if(was===z){render();return;}mg.zanim=true;smooth(()=>{render();mg.zanim=false;});return;}
-  if(b=T("[data-zstep]")){const i=(SIGNS.indexOf(P().zodiac)+(+b.dataset.zstep)+12)%12;P().zodiac=SIGNS[i];saveProf();mg.zpick=false;mg.zanim=true;smooth(()=>{render();mg.zanim=false;});return;}
+  if(b=T("[data-zs]")){const z=b.dataset.zs,was=zSign();P().zodiac=z;saveProf();mg.zpick=false;if(was===z){render();return;}mg.zanim=true;smooth(()=>{render();mg.zanim=false;});return;}
+  if(b=T("[data-zstep]")){const i=(SIGNS.indexOf(zSign())+(+b.dataset.zstep)+12)%12;P().zodiac=SIGNS[i];saveProf();mg.zpick=false;mg.zanim=true;smooth(()=>{render();mg.zanim=false;});return;}
   if(T("#ball")){askBall();return;}
   if(b=T("[data-bq]")){askBall(b.dataset.bq);return;}
   if(T("[data-ckopen]")){openCookie();render();mg.ckAnim=false;return;}

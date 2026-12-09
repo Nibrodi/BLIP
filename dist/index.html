@@ -3859,10 +3859,12 @@ function smooth(fn,after){if(document.startViewTransition&&!reducedMo()){try{con
 function vtCards(){const d=$("#deck");let els;if(d){els=[d.querySelector(".dcard.top"),...[...d.querySelectorAll(".dcard:not(.top)")].reverse()].filter(Boolean);while(els.length<6){const g=document.createElement("i");g.className="dghost";d.appendChild(g);els.push(g);}}else els=[...document.querySelectorAll(".fmain .card[data-open]")].filter(c=>{const r=c.getBoundingClientRect();return r.bottom>60&&r.top<innerHeight-40;}).slice(0,6);els.forEach((e,k)=>e.style.viewTransitionName="vc"+k);}
 function vtClear(){document.querySelectorAll(".dghost").forEach(x=>x.remove());for(let k=0;k<6;k++)document.querySelectorAll(`[style*="vc${k}"]`).forEach(x=>x.style.viewTransitionName="");}
 function revealDeck(){if(tab!=="found"||st.layout!=="swipe"||innerWidth<1000)return;const h=$(".swhint");if(!h)return;const r=h.getBoundingClientRect(),lim=innerHeight-104;if(r.bottom>lim)scrollBy({top:r.bottom-lim,behavior:reducedMo()?"auto":"smooth"});}
+/* знак гороскопа: свой, а пока не выбран, знак текущего сезона (экрана «Выбери знак» нет, Катерина 09.12) */
+function zSign(p=P()){if(p.zodiac&&SIGNS.includes(p.zodiac))return p.zodiac;const d=new Date(),md=(d.getMonth()+1)*100+d.getDate(),S=[[120,10],[219,11],[321,0],[420,1],[521,2],[621,3],[723,4],[823,5],[923,6],[1023,7],[1122,8],[1222,9]];let k=9;for(const [m,i] of S)if(md>=m)k=i;return SIGNS[k];}
 function renderMagic(){
   const p=P();
   const sp=mg.spread,op=mg.open||[],allOpen=!!sp&&[0,1,2].every(k=>op[k]),tl=tLocked(),ask=tl||allOpen?mg.tAsk||{q:TQ[0][0],k:0}:{q:mg.tq===-1&&mg.tqText?mg.tqText:TQ[mg.tq>=0?mg.tq:0][0]},lv=allOpen?tarotLevel(sp,mg.rev):2,jd=mg.justDone;
-  const sign=p.zodiac||"",si=SIGNS.indexOf(sign),rn=((p.roles||[])[0]||p.role||"твоя работа").replace(/^(senior|lead|head of|junior|middle)\s+/i,"");
+  const sign=zSign(p),si=SIGNS.indexOf(sign),rn=((p.roles||[])[0]||p.role||"твоя работа").replace(/^(senior|lead|head of|junior|middle)\s+/i,"");
   const rr=rng(sign+rn+today()),pct=sign?62+Math.floor(rng(sign+today()+"pct")()*36):0,bars=["Дедлайны","Созвоны","Команда","Удача"].map(x=>[x,35+Math.floor(rr()*65)]);
   const horo=sign?HORO[Math.floor(rng(sign+today())()*HORO.length)]:"",adv=sign?ADVICE[Math.floor(rng(sign+today()+"adv")()*ADVICE.length)]:"";
   const lr=rng(sign+today()+"luck"),lh=9+Math.floor(lr()*9),lm=["05","10","15","20","25","30","40","45","50","55"][Math.floor(lr()*10)],lc=LUCKC[Math.floor(lr()*LUCKC.length)];
@@ -4207,8 +4209,8 @@ document.addEventListener("click",async e=>{
   if(b=T("[data-copy]")){const k=b.dataset.copy;let t="";if(k==="letter")t=$("#letter").textContent;else t=`${b.dataset.name?b.dataset.name+", м":"М"}еняю работу с Блипом: его радар сам находит вакансии по миру под резюме. Заходи, тебе +50 монет на старте: ${APP_URL}#${b.dataset.code}`;try{await navigator.clipboard.writeText(t);toast("Скопировано");}catch(x){toast("Не дали скопировать, выдели текст вручную");}return;}
   if(b=T("[data-mjob]")){mg.job=b.dataset.mjob;render();return;}
   if(T("#tarot")){dealTarot();return;}
-  if(b=T("[data-zs]")){const z=b.dataset.zs,was=P().zodiac;P().zodiac=z;saveProf();mg.zpick=false;if(was===z){render();return;}mg.zanim=true;smooth(()=>{render();mg.zanim=false;});return;}
-  if(b=T("[data-zstep]")){const i=(SIGNS.indexOf(P().zodiac)+(+b.dataset.zstep)+12)%12;P().zodiac=SIGNS[i];saveProf();mg.zpick=false;mg.zanim=true;smooth(()=>{render();mg.zanim=false;});return;}
+  if(b=T("[data-zs]")){const z=b.dataset.zs,was=zSign();P().zodiac=z;saveProf();mg.zpick=false;if(was===z){render();return;}mg.zanim=true;smooth(()=>{render();mg.zanim=false;});return;}
+  if(b=T("[data-zstep]")){const i=(SIGNS.indexOf(zSign())+(+b.dataset.zstep)+12)%12;P().zodiac=SIGNS[i];saveProf();mg.zpick=false;mg.zanim=true;smooth(()=>{render();mg.zanim=false;});return;}
   if(T("#ball")){askBall();return;}
   if(b=T("[data-bq]")){askBall(b.dataset.bq);return;}
   if(T("[data-ckopen]")){openCookie();render();mg.ckAnim=false;return;}
