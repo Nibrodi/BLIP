@@ -845,3 +845,48 @@ small.sfree{margin-left:6px;padding:2px 8px;border-radius:999px;background:rgba(
 }
 @media(max-width:600px){.meta .role{font-size:15px;line-height:1.3}}
 @media(min-width:641px){.jgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* ==== patch54: 8 skins from Катерина's board (09.12): Градиент, Кибер, Стекло, Неон-сити, Ретро; dots and animations per skin ==== */
+.blip .bdot{stroke:var(--ds,#fff)}
+.sdeco .aur{border-radius:50%;opacity:.8}
+/* Градиент: deep violet with soft aurora blobs drifting */
+.radar.gradient{--rb:#0B1240;--rb2:#3B2E8C;--rl:rgba(190,170,255,.22);--rs:#C9F04B;--rf:#C9F04B;--rft:rgba(201,240,75,.22);--rc:#fff;--d1:#C9F04B;--d2:#B9A6FF;--d3:rgba(220,210,255,.6);background:radial-gradient(circle at 30% 24%,#4A3AA8 0%,#1F1C6C 42%,#0C0F3A 78%,#080A28 100%);box-shadow:inset 0 0 0 1px rgba(190,170,255,.22),inset 0 0 50px rgba(120,90,255,.18),0 0 0 12px rgba(120,90,255,.05)}
+.sd-grad .a1{left:-14%;top:-10%;width:70%;height:70%;background:radial-gradient(circle,#6A4CFF 0%,rgba(106,76,255,.5) 35%,rgba(106,76,255,0) 70%);animation:gdrift 14s ease-in-out infinite alternate}
+.sd-grad .a2{right:-18%;bottom:-14%;width:74%;height:74%;background:radial-gradient(circle,#2A6BFF 0%,rgba(42,107,255,.4) 38%,rgba(42,107,255,0) 70%);opacity:.6;animation:gdrift 18s ease-in-out infinite alternate-reverse}
+.sd-grad .a3{left:26%;top:36%;width:48%;height:48%;background:radial-gradient(circle,#B9A6FF 0%,rgba(185,166,255,0) 68%);opacity:.28;animation:gdrift 22s ease-in-out infinite alternate}
+@keyframes gdrift{from{transform:translate(0,0) scale(1)}to{transform:translate(12%,10%) scale(1.15)}}
+.sd-grad .arc{inset:6%;border-radius:50%;border:1.5px solid transparent;border-top-color:rgba(255,255,255,.28);border-right-color:rgba(255,255,255,.08);animation:rspin 40s linear infinite}
+/* Кибер: contour lines turning, a scanline, blinking crosshairs, glowing dots */
+.radar.cyber{--rb:#1A0538;--rb2:#5B14A8;--rl:rgba(255,120,255,.3);--rs:#E6FF3A;--rf:#E6FF3A;--rft:rgba(230,255,58,.22);--rc:#fff;--ds:#fff;--d1:#E6FF3A;--d2:#FF4FD8;--d3:rgba(255,170,255,.65);background:radial-gradient(circle at 50% 46%,#8A24F0 0%,#4A0E9C 50%,#1E0540 82%,#120328 100%);box-shadow:inset 0 0 0 1.5px rgba(255,120,255,.45),inset 0 0 46px rgba(255,79,216,.22),0 0 0 12px rgba(255,79,216,.06),0 0 40px -6px rgba(255,79,216,.45)}
+.radar.cyber .blip .bdot{filter:drop-shadow(0 0 5px rgba(255,79,216,.85))}
+.sd-cyb .cont{inset:0;width:100%;height:100%;fill:none;stroke:rgba(255,150,255,.34);stroke-width:1.2;transform-origin:50% 50%;animation:rspin 90s linear infinite}
+.sd-cyb .scan{left:0;right:0;top:-6%;height:6%;background:linear-gradient(180deg,rgba(230,255,58,0),rgba(230,255,58,.16) 70%,rgba(255,255,255,.32));animation:cscan 5.2s linear infinite}
+@keyframes cscan{from{top:-6%}to{top:106%}}
+.sd-cyb .cx{width:14px;height:14px;margin:-7px 0 0 -7px;background:linear-gradient(#FF4FD8,#FF4FD8) 50% 0/1.5px 100% no-repeat,linear-gradient(#FF4FD8,#FF4FD8) 0 50%/100% 1.5px no-repeat;animation:cblink 2.6s ease-in-out infinite}
+@keyframes cblink{0%,100%{opacity:.15}50%{opacity:1}}
+/* Стекло: blue glass, a sheen going round, light arcs */
+.radar.glass{--rb:#0A2A6E;--rb2:#2E7BFF;--rl:rgba(255,255,255,.3);--rs:#C9F04B;--rf:#C9F04B;--rft:rgba(201,240,75,.22);--rc:#fff;--d1:#C9F04B;--d2:#FFE45C;--d3:rgba(255,255,255,.8);background:radial-gradient(circle at 36% 28%,#5AAEFF 0%,#2563E0 40%,#0D2F80 76%,#071B4C 100%);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.5),inset 0 18px 40px rgba(255,255,255,.14),inset 0 -20px 40px rgba(0,30,120,.35),0 0 0 12px rgba(120,180,255,.07),0 30px 60px -24px rgba(40,120,255,.7)}
+.sd-gls .sheen{inset:-30%;background:linear-gradient(115deg,rgba(255,255,255,0) 42%,rgba(255,255,255,.22) 50%,rgba(255,255,255,0) 58%);animation:rspin 16s linear infinite}
+.sd-gls .hi{left:14%;top:5%;width:72%;height:30%;border-radius:50%;background:radial-gradient(ellipse at 50% 0%,rgba(255,255,255,.42),rgba(255,255,255,0) 70%)}
+.sd-gls .arcs{inset:0;width:100%;height:100%;fill:none;stroke:rgba(255,255,255,.55);stroke-width:2;stroke-linecap:round;transform-origin:50% 50%;animation:rspin 48s linear infinite}
+/* Неон-сити: sunset sky, skyline with blinking windows, two swaying palms */
+.radar.city{--rb:#3A0F6E;--rb2:#FF6FAE;--rl:rgba(255,255,255,.32);--rs:#FFE45C;--rf:#FFE45C;--rft:rgba(255,228,92,.3);--rc:#fff;--d1:#FFE45C;--d2:#5CE1E6;--d3:rgba(255,255,255,.75);background:linear-gradient(180deg,#FF8A3D 0%,#FF4F9A 36%,#9A2BE2 68%,#2A0B5E 100%);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.4),inset 0 0 40px rgba(255,110,170,.3),0 0 0 12px rgba(255,79,154,.08),0 30px 60px -24px rgba(255,79,154,.6)}
+.radar.city .zones{opacity:.55}.radar.city .rcap{background:#2A0B5E}
+.radar.city .blip .bdot{filter:drop-shadow(0 0 5px rgba(255,228,92,.7))}
+.sd-city .sun{left:50%;top:2%;width:70%;height:50%;margin-left:-35%;border-radius:50%;background:radial-gradient(ellipse at 50% 30%,rgba(255,236,170,.75),rgba(255,160,90,.3) 45%,rgba(255,120,120,0) 72%);animation:sglow 7s ease-in-out infinite}
+.sd-city .sky{left:0;right:0;bottom:0;width:100%;height:32%;fill:#1E0A45}
+.sd-city .win{width:3px;height:3px;background:#FFE45C;box-shadow:0 0 5px #FFE45C;animation:cblink 3.2s ease-in-out infinite}
+.sd-city .palm{bottom:-2%;width:34%;height:46%;fill:#1E0A45;transform-origin:50% 100%;animation:psway 5s ease-in-out infinite alternate}
+.sd-city .palm .tr{fill:none;stroke:#1E0A45;stroke-width:5;stroke-linecap:round}
+.sd-city .pl{left:-6%}.sd-city .pr{right:-8%;transform:scaleX(-1);animation-direction:alternate-reverse}
+@keyframes psway{from{rotate:-2deg}to{rotate:2deg}}
+.sd-city .haze{left:0;right:0;bottom:0;height:22%;background:linear-gradient(180deg,rgba(42,11,94,0),rgba(42,11,94,.7))}
+/* Ретро: striped sun, mountains, a grid floor rolling towards you */
+.radar.retro{--rb:#12003A;--rb2:#4A0E8F;--rl:rgba(255,80,220,.3);--rs:#5CE1E6;--rf:#5CE1E6;--rft:rgba(92,225,230,.26);--rc:#fff;--d1:#FF4FD8;--d2:#5CE1E6;--d3:rgba(255,255,255,.75);background:linear-gradient(180deg,#2B0A66 0%,#5A1390 44%,#1A0640 62%,#0E0530 100%);box-shadow:inset 0 0 0 1.5px rgba(92,225,230,.45),inset 0 0 40px rgba(255,79,216,.2),0 0 0 12px rgba(92,225,230,.06),0 0 36px -6px rgba(255,79,216,.5)}
+.radar.retro .blip .bdot{filter:drop-shadow(0 0 5px rgba(92,225,230,.8))}
+.sd-retro .rsun{left:50%;top:16%;width:42%;height:42%;margin-left:-21%;border-radius:50%;overflow:hidden;background:linear-gradient(180deg,#FFE45C 0%,#FF8A5B 45%,#FF2D87 100%);box-shadow:0 0 36px 8px rgba(255,100,160,.45)}
+.sd-retro .cut{left:0;right:0;top:50%;bottom:0;background:repeating-linear-gradient(180deg,rgba(0,0,0,0) 0 6px,#3A0C78 6px 9px,rgba(0,0,0,0) 9px 17px,#3A0C78 17px 21px,rgba(0,0,0,0) 21px 30px,#3A0C78 30px 35px)}
+.sd-retro .mts{left:0;right:0;top:46%;width:100%;height:18%;fill:#1A0845;stroke:rgba(92,225,230,.6);stroke-width:1.5;stroke-linejoin:round}
+.sd-retro .floor{left:-20%;right:-20%;top:58%;bottom:0;perspective:220px;perspective-origin:50% 0}
+.sd-retro .gr{inset:0;transform:rotateX(62deg);transform-origin:50% 0;background:repeating-linear-gradient(90deg,rgba(255,79,216,.55) 0 1.5px,transparent 1.5px 40px),repeating-linear-gradient(180deg,rgba(255,79,216,.6) 0 1.5px,transparent 1.5px 28px);background-size:100% 100%,100% 56px;animation:rgrid 2.4s linear infinite}
+@keyframes rgrid{from{background-position:0 0,0 0}to{background-position:0 0,0 56px}}

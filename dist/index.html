@@ -2086,6 +2086,51 @@ small.sfree{margin-left:6px;padding:2px 8px;border-radius:999px;background:rgba(
 }
 @media(max-width:600px){.meta .role{font-size:15px;line-height:1.3}}
 @media(min-width:641px){.jgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* ==== patch54: 8 skins from Катерина's board (09.12): Градиент, Кибер, Стекло, Неон-сити, Ретро; dots and animations per skin ==== */
+.blip .bdot{stroke:var(--ds,#fff)}
+.sdeco .aur{border-radius:50%;opacity:.8}
+/* Градиент: deep violet with soft aurora blobs drifting */
+.radar.gradient{--rb:#0B1240;--rb2:#3B2E8C;--rl:rgba(190,170,255,.22);--rs:#C9F04B;--rf:#C9F04B;--rft:rgba(201,240,75,.22);--rc:#fff;--d1:#C9F04B;--d2:#B9A6FF;--d3:rgba(220,210,255,.6);background:radial-gradient(circle at 30% 24%,#4A3AA8 0%,#1F1C6C 42%,#0C0F3A 78%,#080A28 100%);box-shadow:inset 0 0 0 1px rgba(190,170,255,.22),inset 0 0 50px rgba(120,90,255,.18),0 0 0 12px rgba(120,90,255,.05)}
+.sd-grad .a1{left:-14%;top:-10%;width:70%;height:70%;background:radial-gradient(circle,#6A4CFF 0%,rgba(106,76,255,.5) 35%,rgba(106,76,255,0) 70%);animation:gdrift 14s ease-in-out infinite alternate}
+.sd-grad .a2{right:-18%;bottom:-14%;width:74%;height:74%;background:radial-gradient(circle,#2A6BFF 0%,rgba(42,107,255,.4) 38%,rgba(42,107,255,0) 70%);opacity:.6;animation:gdrift 18s ease-in-out infinite alternate-reverse}
+.sd-grad .a3{left:26%;top:36%;width:48%;height:48%;background:radial-gradient(circle,#B9A6FF 0%,rgba(185,166,255,0) 68%);opacity:.28;animation:gdrift 22s ease-in-out infinite alternate}
+@keyframes gdrift{from{transform:translate(0,0) scale(1)}to{transform:translate(12%,10%) scale(1.15)}}
+.sd-grad .arc{inset:6%;border-radius:50%;border:1.5px solid transparent;border-top-color:rgba(255,255,255,.28);border-right-color:rgba(255,255,255,.08);animation:rspin 40s linear infinite}
+/* Кибер: contour lines turning, a scanline, blinking crosshairs, glowing dots */
+.radar.cyber{--rb:#1A0538;--rb2:#5B14A8;--rl:rgba(255,120,255,.3);--rs:#E6FF3A;--rf:#E6FF3A;--rft:rgba(230,255,58,.22);--rc:#fff;--ds:#fff;--d1:#E6FF3A;--d2:#FF4FD8;--d3:rgba(255,170,255,.65);background:radial-gradient(circle at 50% 46%,#8A24F0 0%,#4A0E9C 50%,#1E0540 82%,#120328 100%);box-shadow:inset 0 0 0 1.5px rgba(255,120,255,.45),inset 0 0 46px rgba(255,79,216,.22),0 0 0 12px rgba(255,79,216,.06),0 0 40px -6px rgba(255,79,216,.45)}
+.radar.cyber .blip .bdot{filter:drop-shadow(0 0 5px rgba(255,79,216,.85))}
+.sd-cyb .cont{inset:0;width:100%;height:100%;fill:none;stroke:rgba(255,150,255,.34);stroke-width:1.2;transform-origin:50% 50%;animation:rspin 90s linear infinite}
+.sd-cyb .scan{left:0;right:0;top:-6%;height:6%;background:linear-gradient(180deg,rgba(230,255,58,0),rgba(230,255,58,.16) 70%,rgba(255,255,255,.32));animation:cscan 5.2s linear infinite}
+@keyframes cscan{from{top:-6%}to{top:106%}}
+.sd-cyb .cx{width:14px;height:14px;margin:-7px 0 0 -7px;background:linear-gradient(#FF4FD8,#FF4FD8) 50% 0/1.5px 100% no-repeat,linear-gradient(#FF4FD8,#FF4FD8) 0 50%/100% 1.5px no-repeat;animation:cblink 2.6s ease-in-out infinite}
+@keyframes cblink{0%,100%{opacity:.15}50%{opacity:1}}
+/* Стекло: blue glass, a sheen going round, light arcs */
+.radar.glass{--rb:#0A2A6E;--rb2:#2E7BFF;--rl:rgba(255,255,255,.3);--rs:#C9F04B;--rf:#C9F04B;--rft:rgba(201,240,75,.22);--rc:#fff;--d1:#C9F04B;--d2:#FFE45C;--d3:rgba(255,255,255,.8);background:radial-gradient(circle at 36% 28%,#5AAEFF 0%,#2563E0 40%,#0D2F80 76%,#071B4C 100%);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.5),inset 0 18px 40px rgba(255,255,255,.14),inset 0 -20px 40px rgba(0,30,120,.35),0 0 0 12px rgba(120,180,255,.07),0 30px 60px -24px rgba(40,120,255,.7)}
+.sd-gls .sheen{inset:-30%;background:linear-gradient(115deg,rgba(255,255,255,0) 42%,rgba(255,255,255,.22) 50%,rgba(255,255,255,0) 58%);animation:rspin 16s linear infinite}
+.sd-gls .hi{left:14%;top:5%;width:72%;height:30%;border-radius:50%;background:radial-gradient(ellipse at 50% 0%,rgba(255,255,255,.42),rgba(255,255,255,0) 70%)}
+.sd-gls .arcs{inset:0;width:100%;height:100%;fill:none;stroke:rgba(255,255,255,.55);stroke-width:2;stroke-linecap:round;transform-origin:50% 50%;animation:rspin 48s linear infinite}
+/* Неон-сити: sunset sky, skyline with blinking windows, two swaying palms */
+.radar.city{--rb:#3A0F6E;--rb2:#FF6FAE;--rl:rgba(255,255,255,.32);--rs:#FFE45C;--rf:#FFE45C;--rft:rgba(255,228,92,.3);--rc:#fff;--d1:#FFE45C;--d2:#5CE1E6;--d3:rgba(255,255,255,.75);background:linear-gradient(180deg,#FF8A3D 0%,#FF4F9A 36%,#9A2BE2 68%,#2A0B5E 100%);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.4),inset 0 0 40px rgba(255,110,170,.3),0 0 0 12px rgba(255,79,154,.08),0 30px 60px -24px rgba(255,79,154,.6)}
+.radar.city .zones{opacity:.55}.radar.city .rcap{background:#2A0B5E}
+.radar.city .blip .bdot{filter:drop-shadow(0 0 5px rgba(255,228,92,.7))}
+.sd-city .sun{left:50%;top:2%;width:70%;height:50%;margin-left:-35%;border-radius:50%;background:radial-gradient(ellipse at 50% 30%,rgba(255,236,170,.75),rgba(255,160,90,.3) 45%,rgba(255,120,120,0) 72%);animation:sglow 7s ease-in-out infinite}
+.sd-city .sky{left:0;right:0;bottom:0;width:100%;height:32%;fill:#1E0A45}
+.sd-city .win{width:3px;height:3px;background:#FFE45C;box-shadow:0 0 5px #FFE45C;animation:cblink 3.2s ease-in-out infinite}
+.sd-city .palm{bottom:-2%;width:34%;height:46%;fill:#1E0A45;transform-origin:50% 100%;animation:psway 5s ease-in-out infinite alternate}
+.sd-city .palm .tr{fill:none;stroke:#1E0A45;stroke-width:5;stroke-linecap:round}
+.sd-city .pl{left:-6%}.sd-city .pr{right:-8%;transform:scaleX(-1);animation-direction:alternate-reverse}
+@keyframes psway{from{rotate:-2deg}to{rotate:2deg}}
+.sd-city .haze{left:0;right:0;bottom:0;height:22%;background:linear-gradient(180deg,rgba(42,11,94,0),rgba(42,11,94,.7))}
+/* Ретро: striped sun, mountains, a grid floor rolling towards you */
+.radar.retro{--rb:#12003A;--rb2:#4A0E8F;--rl:rgba(255,80,220,.3);--rs:#5CE1E6;--rf:#5CE1E6;--rft:rgba(92,225,230,.26);--rc:#fff;--d1:#FF4FD8;--d2:#5CE1E6;--d3:rgba(255,255,255,.75);background:linear-gradient(180deg,#2B0A66 0%,#5A1390 44%,#1A0640 62%,#0E0530 100%);box-shadow:inset 0 0 0 1.5px rgba(92,225,230,.45),inset 0 0 40px rgba(255,79,216,.2),0 0 0 12px rgba(92,225,230,.06),0 0 36px -6px rgba(255,79,216,.5)}
+.radar.retro .blip .bdot{filter:drop-shadow(0 0 5px rgba(92,225,230,.8))}
+.sd-retro .rsun{left:50%;top:16%;width:42%;height:42%;margin-left:-21%;border-radius:50%;overflow:hidden;background:linear-gradient(180deg,#FFE45C 0%,#FF8A5B 45%,#FF2D87 100%);box-shadow:0 0 36px 8px rgba(255,100,160,.45)}
+.sd-retro .cut{left:0;right:0;top:50%;bottom:0;background:repeating-linear-gradient(180deg,rgba(0,0,0,0) 0 6px,#3A0C78 6px 9px,rgba(0,0,0,0) 9px 17px,#3A0C78 17px 21px,rgba(0,0,0,0) 21px 30px,#3A0C78 30px 35px)}
+.sd-retro .mts{left:0;right:0;top:46%;width:100%;height:18%;fill:#1A0845;stroke:rgba(92,225,230,.6);stroke-width:1.5;stroke-linejoin:round}
+.sd-retro .floor{left:-20%;right:-20%;top:58%;bottom:0;perspective:220px;perspective-origin:50% 0}
+.sd-retro .gr{inset:0;transform:rotateX(62deg);transform-origin:50% 0;background:repeating-linear-gradient(90deg,rgba(255,79,216,.55) 0 1.5px,transparent 1.5px 40px),repeating-linear-gradient(180deg,rgba(255,79,216,.6) 0 1.5px,transparent 1.5px 28px);background-size:100% 100%,100% 56px;animation:rgrid 2.4s linear infinite}
+@keyframes rgrid{from{background-position:0 0,0 0}to{background-position:0 0,0 56px}}
 /* Адаптив (08.12): телефон в Telegram главный (высота экрана, вырезы, клавиатура, палец), веб, пасхалки. Идёт самым последним */
 /* ==== adaptive (2026-12-08): phone first, Telegram viewport and safe areas, keyboard, thumb zone; on the web the bar stays at the bottom ==== */
 /* --vh real visible height (minus keyboard), --vhs stable height, --sat/--sab safe areas incl. Telegram fullscreen, --tabh room the bottom bar takes */
@@ -2298,7 +2343,7 @@ const COUNTRIES=[
 const EU=new Set(["Кипр","Польша","Германия","Нидерланды","Испания","Португалия"]);
 const RELOC=["Кипр","Грузия","Армения","Сербия","ОАЭ","Таиланд","Португалия","Испания"];
 const PAL=[["#C9F04B","#071338","#B9A6FF","#071338"],["#B9A6FF","#071338","#FFFFFF","#071338"],["#0F1F52","#C9F04B","#96C8FF","#FFFFFF"],["#96C8FF","#071338","#C9F04B","#071338"],["#FFFFFF","#0F1F52","#FF6FAE","#071338"],["#FF6FAE","#071338","#FFD6E8","#071338"],["#182C68","#B9A6FF","#C9F04B","#FFFFFF"],["#071338","#96C8FF","#FF6FAE","#FFFFFF"],["#F2F0FF","#B9A6FF","#071338","#071338"],["#C9F04B","#96C8FF","#071338","#071338"]];
-const SKINS=[["classic","Марина","Тёмно-синий с лаймом, базовый",0,"#13285E"],["neon","Техно","Как настоящий: зелёный экран и шкала градусов",120,"#03140B"],["sonar","Сонар","Глубокая вода, коралловые точки",120,"#0A3F66"],["pink","Закат","Розовый в фиолетовый, тёмные точки",120,"#FF6FAE"],["rainbow","Радуга","Все цвета по кругу",120,"#B46BFF"]];
+const SKINS=[["classic","Марина","Тёмно-синий с лаймом, базовый",0,"#13285E"],["gradient","Градиент","Мягкий: глубина и плавные переходы",120,"#3B2E8C"],["neon","Техно","Как настоящий: зелёный экран и шкала градусов",120,"#03140B"],["cyber","Кибер","Контуры, прицелы и глубокий контраст",120,"#5B14A8"],["glass","Стекло","Чистое синее стекло с бликами",120,"#2E7BFF"],["pink","Закат","Розовый в фиолетовый, тёмные точки",120,"#FF6FAE"],["city","Неон-сити","Пальмы, неон и закатные цвета",120,"#FF4F9A"],["retro","Ретро","Синтвейв: сетка и ретро-солнце",120,"#4A0E8F"],["rainbow","Радуга","Все цвета по кругу",120,"#B46BFF"],["sonar","Сонар","Глубокая вода, коралловые точки",120,"#0A3F66"]];
 const LEVELS=[[0,"Стажёр радара"],[60,"Разведчик"],[180,"Охотник за офферами"],[400,"Снайпер откликов"],[800,"Гроза HR"],[1500,"Легенда рынка"],[3000,"Мастер радара"]];
 const ACH=[
  ["resume","CV","Резюме в деле","Загрузить резюме",20,s=>s.resume],
@@ -2576,8 +2621,8 @@ function fRings(){return `<svg class="frg" viewBox="0 0 400 400" aria-hidden="tr
 function foundArt(){return `<svg class="fart" viewBox="0 0 240 220" aria-hidden="true"><g transform="rotate(-20 120 210)"><rect x="62" y="34" width="116" height="150" rx="20" fill="rgba(255,255,255,.07)" stroke="rgba(255,255,255,.22)" stroke-width="2.5"/></g><g transform="rotate(-6 120 210)"><rect x="62" y="30" width="116" height="150" rx="20" fill="rgba(255,255,255,.1)" stroke="rgba(255,255,255,.3)" stroke-width="2.5"/></g><g transform="rotate(9 120 210)"><rect x="62" y="26" width="116" height="150" rx="20" fill="#6E52F2" stroke="rgba(255,255,255,.55)" stroke-width="2.5"/><clipPath id="fac"><rect x="74" y="38" width="92" height="62" rx="12"/></clipPath><rect x="74" y="38" width="92" height="62" rx="12" fill="#C9F04B"/><g clip-path="url(#fac)" stroke="#071338" stroke-width="9" stroke-linecap="round"><path d="M60 92L104 30M84 112L128 50M108 132L152 70M132 152L176 90"/></g><circle cx="152" cy="50" r="7" fill="#FF6FAE"/><rect x="74" y="112" width="70" height="9" rx="4.5" fill="#fff" opacity=".9"/><rect x="74" y="128" width="46" height="8" rx="4" fill="#fff" opacity=".45"/><g fill="#C9F04B"><rect x="75" y="152" width="5" height="9" rx="2"/><rect x="83" y="148" width="5" height="13" rx="2"/><rect x="91" y="144" width="5" height="17" rx="2"/></g><circle cx="156" cy="156" r="6" fill="#C9F04B"/></g></svg>`;}
 function bart(n,t){return `<i class="bart t-${t}" aria-hidden="true">${sg(n,150)}</i>`;}
 function medal(t,on){const fs=t.length>2?8.5:t.length>1?10.5:13;return `<svg class="i3" width="48" height="48" viewBox="0 0 48 48" aria-hidden="true"><ellipse cx="24" cy="45.5" rx="12" ry="2.2" fill="#0B1F4D" opacity=".14"/><path d="M14 3h8l4 14h-8z" fill="${on?"url(#gB)":"#c7cede"}"/><path d="M34 3h-8l-4 14h8z" fill="${on?"url(#gP)":"#d9dee9"}"/><circle cx="24" cy="29" r="14.5" fill="url(#${on?"gG":"gS"})"/><circle cx="24" cy="29" r="10.5" fill="none" stroke="${on?"#d48a00":"#a9b2c7"}" stroke-opacity=".55" stroke-width="1.4"/><ellipse cx="18.5" cy="22.5" rx="5" ry="2.4" fill="url(#gH)" transform="rotate(-30 18.5 22.5)"/><text x="24" y="${(29+fs*.36).toFixed(1)}" text-anchor="middle" font-family="Unbounded,sans-serif" font-weight="700" font-size="${fs}" fill="${on?"#7a4600":"#8a93aa"}">${esc(t)}</text></svg>`;}
-const SKC={classic:["#13285E","#C9F04B","#C9F04B"],neon:["#03140B","#39FF88","#B6FF5C"],sonar:["#0A3F66","#7FF3FF","#FF8A5B"],pink:["#FF6FAE","#ffffff","#071338"],rainbow:["#B46BFF","#ffffff","#071338"]};
-const SKG={classic:["#18348A","#071338"],neon:["#07301E","#020B06"],sonar:["#0E7C9C","#061A33"],pink:["#FFB36B","#FF6FAE","#8A3BFF"],rainbow:["#FF6FAE","#FFB36B","#FFE45C","#C9F04B","#5CE1E6","#7B8CFF","#B46BFF"]};
+const SKC={classic:["#13285E","#C9F04B","#C9F04B"],neon:["#03140B","#39FF88","#B6FF5C"],sonar:["#0A3F66","#7FF3FF","#FF8A5B"],pink:["#FF6FAE","#ffffff","#071338"],rainbow:["#B46BFF","#ffffff","#071338"],gradient:["#1A1860","#C9F04B","#B9A6FF"],cyber:["#3B0A80","#FF4FD8","#E6FF3A"],glass:["#1F5BD8","#ffffff","#C9F04B"],city:["#FF4F9A","#ffffff","#FFE45C"],retro:["#2B0A66","#5CE1E6","#FF4FD8"]};
+const SKG={classic:["#18348A","#071338"],neon:["#07301E","#020B06"],sonar:["#0E7C9C","#061A33"],pink:["#FFB36B","#FF6FAE","#8A3BFF"],rainbow:["#FF6FAE","#FFB36B","#FFE45C","#C9F04B","#5CE1E6","#7B8CFF","#B46BFF"],gradient:["#4A3AA8","#1A1860","#090D30"],cyber:["#7A1FD6","#3B0A80","#170430"],glass:["#4FA3FF","#1F5BD8","#071B4C"],city:["#FF7A3D","#FF4F9A","#8A2BE2","#2A0B5E"],retro:["#FF6FAE","#5A1390","#0E0530"]};
 function skinIco(id){const [bg,ln,bl]=SKC[id]||SKC.classic,g=SKG[id]||[bg,bg],gid="skg-"+id;
   return `<svg class="i3" width="52" height="52" viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="${gid}" x1="0" y1="0" x2="1" y2="1">${g.map((c,i)=>`<stop offset="${(i/(g.length-1)).toFixed(2)}" stop-color="${c}"/>`).join("")}</linearGradient></defs><circle cx="24" cy="24" r="20" fill="url(#${gid})"/><circle cx="24" cy="24" r="13" fill="none" stroke="${ln}" stroke-opacity=".5" stroke-width="1.3"/><circle cx="24" cy="24" r="6.5" fill="none" stroke="${ln}" stroke-opacity=".5" stroke-width="1.3"/><path d="M24 6v36M6 24h36" stroke="${ln}" stroke-opacity=".3" stroke-width="1"/>${id==="neon"?[0,30,60,90,120,150,180,210,240,270,300,330].map(a=>{const r=a*Math.PI/180;return `<path d="M${(24+17.5*Math.sin(r)).toFixed(1)} ${(24-17.5*Math.cos(r)).toFixed(1)}L${(24+20*Math.sin(r)).toFixed(1)} ${(24-20*Math.cos(r)).toFixed(1)}" stroke="${ln}" stroke-width="1.2"/>`;}).join(""):""}<path d="M24 24V4a20 20 0 0 1 17.3 10z" fill="${ln}" fill-opacity=".3"/><path d="M24 24 41.3 14" stroke="${ln}" stroke-width="1.6" stroke-linecap="round"/><circle cx="31.5" cy="15.5" r="3" fill="${bl}" stroke="#fff" stroke-width="1.2"/><circle cx="17" cy="30" r="2.2" fill="${bl}" stroke="#fff" stroke-width="1"/><circle cx="24" cy="24" r="2" fill="${ln}"/></svg>`;}
 /* Icons: Блип line set, drawn after the PRISMA legacy line icons (24 grid, round ends); .bd is the lime «blip» dot */
@@ -2872,6 +2917,20 @@ function skinDeco(sk){
     return `<i class="sdeco sd-sun" aria-hidden="true"><b class="glow" style="${ph(6000)}"></b><b class="sun"></b><b class="sea"></b>${[[0,46],[1,34],[2,24],[3,14]].map(([i,w])=>`<b class="ln" style="top:${73+i*5}%;width:${w}%;margin-left:-${w/2}%;${ph(3000,i*400)}"></b>`).join("")}${star(22,18,12,3200,0)}${star(74,14,9,3200,900)}${star(60,26,7,3200,1900)}${star(34,30,7,3200,2500)}<svg class="birds" viewBox="0 0 60 20"><path d="M4 12q5-6 10 0q5-6 10 0M34 6q4-5 8 0q4-5 8 0"/></svg></i>`;}
   if(sk==="rainbow"){
     return `<i class="sdeco sd-rbw" aria-hidden="true"><b class="spin" style="${ph(24000)}"></b><b class="gl"></b>${star(18,24,14,2600,0)}${star(80,20,10,2600,700)}${star(84,70,13,2600,1400)}${star(14,72,9,2600,2000)}${star(50,9,8,2600,1100)}<b class="cl c1" style="${ph(18000)}"></b><b class="cl c2" style="${ph(22000,9000)}"></b></i>`;}
+  if(sk==="gradient"){
+    return `<i class="sdeco sd-grad" aria-hidden="true"><b class="aur a1" style="${ph(14000)}"></b><b class="aur a2" style="${ph(18000,7000)}"></b><b class="aur a3" style="${ph(22000,3000)}"></b><b class="arc" style="${ph(40000)}"></b>${star(70,22,9,3400,0)}${star(26,66,7,3400,1500)}</i>`;}
+  if(sk==="cyber"){
+    const cont=[1,2,3,4,5].map(k=>{const r=38+k*30;let d="";for(let i=0;i<=36;i++){const a=i*10*Math.PI/180,rr=r*(1+.07*Math.sin(3*a+k*1.3)+.045*Math.cos(5*a-k));d+=(i?"L":"M")+(200+rr*Math.cos(a)).toFixed(1)+" "+(200+rr*Math.sin(a)).toFixed(1);}return `<path d="${d}Z"/>`;}).join("");
+    const cross=[[22,30,0],[78,24,900],[70,78,1700],[24,70,600]].map(([x,y,o])=>`<b class="cx" style="left:${x}%;top:${y}%;${ph(2600,o)}"></b>`).join("");
+    return `<i class="sdeco sd-cyb" aria-hidden="true"><svg class="cont" viewBox="0 0 400 400" style="${ph(90000)}">${cont}</svg><b class="scan" style="${ph(5200)}"></b>${cross}</i>`;}
+  if(sk==="glass"){
+    return `<i class="sdeco sd-gls" aria-hidden="true"><b class="sheen" style="${ph(16000)}"></b><b class="hi"></b><svg class="arcs" viewBox="0 0 400 400" style="${ph(48000)}"><path d="M60 110A170 170 0 0 1 200 30"/><path d="M340 300A170 170 0 0 1 220 368"/></svg>${star(28,26,10,3600,0)}${star(74,20,7,3600,1200)}</i>`;}
+  if(sk==="city"){
+    const win=[[22,78,0],[26,84,700],[36,72,1500],[40,80,300],[58,75,1100],[62,83,2000],[72,70,500],[76,78,1700],[48,86,900]].map(([x,y,o])=>`<b class="win" style="left:${x}%;top:${y}%;${ph(3200,o)}"></b>`).join("");
+    const palm=(cls,o)=>`<svg class="palm ${cls}" viewBox="0 0 120 160" style="${ph(5000,o)}"><path class="tr" d="M58 160C60 128 54 96 66 60"/><g transform="translate(66 60)">${[-80,-45,-10,25,60,95].map(a=>`<path transform="rotate(${a})" d="M0 0C14-10 34-10 48-2C32 2 16 6 0 0Z"/>`).join("")}</g></svg>`;
+    return `<i class="sdeco sd-city" aria-hidden="true"><b class="sun" style="${ph(7000)}"></b><svg class="sky" viewBox="0 0 400 120" preserveAspectRatio="none"><path d="M0 120V70H22V48H40V70H58V38H72V58H96V30H118V62H136V44H160V70H178V26H196V52H214V40H236V66H258V34H276V58H298V22H316V54H338V42H356V64H378V50H400V120Z"/></svg>${win}${palm("pl",0)}${palm("pr",2100)}<b class="haze"></b>${star(36,16,9,3200,0)}${star(64,12,7,3200,1400)}</i>`;}
+  if(sk==="retro"){
+    return `<i class="sdeco sd-retro" aria-hidden="true"><b class="rsun"><b class="cut"></b></b><svg class="mts" viewBox="0 0 400 100" preserveAspectRatio="none"><path d="M0 100V62L40 34L72 54L112 18L150 50L186 30L220 58L256 24L300 56L336 36L372 58L400 44V100Z"/></svg><b class="floor"><b class="gr" style="${ph(2400)}"></b></b>${star(20,22,8,3000,0)}${star(80,18,10,3000,1000)}${star(62,30,6,3000,2000)}</i>`;}
   return "";
 }
 /* rainbow skin: a unicorn now and then peeks in from the bottom left */
