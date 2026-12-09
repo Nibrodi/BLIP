@@ -11,7 +11,7 @@ function skinDeco(sk){
   if(sk==="pink"){
     return `<i class="sdeco sd-sun" aria-hidden="true">${bg("pink")}<b class="glow" style="${ph(6000)}"></b>${star(22,18,12,3200,0)}${star(74,14,9,3200,900)}${star(60,26,7,3200,1900)}${star(34,30,7,3200,2500)}<svg class="birds" viewBox="0 0 60 20"><path d="M4 12q5-6 10 0q5-6 10 0M34 6q4-5 8 0q4-5 8 0"/></svg></i>`;}
   if(sk==="rainbow"){
-    return `<i class="sdeco sd-rbw" aria-hidden="true">${bg("rainbow")}${star(18,24,14,2600,0)}${star(80,20,10,2600,700)}${star(84,70,13,2600,1400)}${star(14,72,9,2600,2000)}${star(50,9,8,2600,1100)}</i>`;}
+    return `<i class="sdeco sd-rbw" aria-hidden="true"><b class="rbspin" style="${ph(90000)}"></b><b class="rbcore"></b><b class="rbrim"></b>${star(18,24,14,2600,0)}${star(80,20,10,2600,700)}${star(84,70,13,2600,1400)}${star(14,72,9,2600,2000)}${star(50,9,8,2600,1100)}</i>`;}
   if(sk==="neon"){return `<i class="sdeco sd-neon" aria-hidden="true">${bg("neon")}</i>`;}
   if(sk==="gradient"){
     return `<i class="sdeco sd-grad" aria-hidden="true">${bg("gradient")}<b class="aur a3" style="${ph(22000,3000)}"></b><b class="arc" style="${ph(40000)}"></b>${star(70,22,9,3400,0)}${star(26,66,7,3400,1500)}</i>`;}

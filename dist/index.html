@@ -2194,6 +2194,16 @@ small.sfree{margin-left:6px;padding:2px 8px;border-radius:999px;background:rgba(
 .sd-sonar .bub{border-width:1px;border-color:rgba(210,248,255,.42);background:radial-gradient(circle at 35% 35%,rgba(255,255,255,.45),rgba(255,255,255,0) 60%);transform:scale(.8)}
 .sd-sonar .dep text{fill-opacity:.38;font-size:8px;letter-spacing:.06em}
 .radar.sonar .zones{opacity:.55}
+
+/* ==== patch58 (Катерина 09.12, картинка): Радуга на градиентах — спектр по кругу, тёмная синяя середина, светящийся край ==== */
+.radar.rainbow{--rl:rgba(255,255,255,.2);--rs:#F4FF4A;--rf:#F4FF4A;--rft:rgba(244,255,74,.3);--rc:#F4FF4A;--d1:#FFF04A;--d2:#E9CFFF;--d3:rgba(255,255,255,.7);--ds:rgba(255,255,255,.55);--bs:245deg;background:#0B1A4A;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35),0 0 0 2px rgba(255,255,255,.18),0 0 34px 6px rgba(150,110,255,.45),0 0 90px -10px rgba(60,140,255,.5)}
+.radar.rainbow .blip .bdot{filter:drop-shadow(0 0 6px rgba(255,255,255,.75))}
+.radar.rainbow .beam{filter:drop-shadow(0 0 8px rgba(244,255,74,.8))}
+.radar.rainbow .zones{opacity:.35}
+.sd-rbw .rbspin{inset:-2px;border-radius:50%;background:conic-gradient(from 0deg,#FF2D6A,#FF7A2D 45deg,#FFE22D 80deg,#7DF03A 120deg,#1EE6CC 160deg,#1F7BFF 210deg,#6A2DFF 260deg,#B81FFF 300deg,#FF1FA0 340deg,#FF2D6A);filter:saturate(1.25);animation:rspin 90s linear infinite}
+.sd-rbw .rbcore{inset:0;border-radius:50%;background:radial-gradient(circle at 50% 50%,#0A1848 0%,#0C1E5C 16%,rgba(12,30,92,.85) 30%,rgba(12,30,92,.45) 48%,rgba(12,30,92,.12) 64%,rgba(12,30,92,0) 78%)}
+.sd-rbw .rbrim{inset:0;border-radius:50%;box-shadow:inset 0 0 0 2px rgba(255,255,255,.55),inset 0 0 14px rgba(255,255,255,.3)}
+.sd-rbw .bgi{display:none}
 /* Адаптив (08.12): телефон в Telegram главный (высота экрана, вырезы, клавиатура, палец), веб, пасхалки. Идёт самым последним */
 /* ==== adaptive (2026-12-08): phone first, Telegram viewport and safe areas, keyboard, thumb zone; on the web the bar stays at the bottom ==== */
 /* --vh real visible height (minus keyboard), --vhs stable height, --sat/--sab safe areas incl. Telegram fullscreen, --tabh room the bottom bar takes */
@@ -2983,7 +2993,7 @@ function skinDeco(sk){
   if(sk==="pink"){
     return `<i class="sdeco sd-sun" aria-hidden="true">${bg("pink")}<b class="glow" style="${ph(6000)}"></b>${star(22,18,12,3200,0)}${star(74,14,9,3200,900)}${star(60,26,7,3200,1900)}${star(34,30,7,3200,2500)}<svg class="birds" viewBox="0 0 60 20"><path d="M4 12q5-6 10 0q5-6 10 0M34 6q4-5 8 0q4-5 8 0"/></svg></i>`;}
   if(sk==="rainbow"){
-    return `<i class="sdeco sd-rbw" aria-hidden="true">${bg("rainbow")}${star(18,24,14,2600,0)}${star(80,20,10,2600,700)}${star(84,70,13,2600,1400)}${star(14,72,9,2600,2000)}${star(50,9,8,2600,1100)}</i>`;}
+    return `<i class="sdeco sd-rbw" aria-hidden="true"><b class="rbspin" style="${ph(90000)}"></b><b class="rbcore"></b><b class="rbrim"></b>${star(18,24,14,2600,0)}${star(80,20,10,2600,700)}${star(84,70,13,2600,1400)}${star(14,72,9,2600,2000)}${star(50,9,8,2600,1100)}</i>`;}
   if(sk==="neon"){return `<i class="sdeco sd-neon" aria-hidden="true">${bg("neon")}</i>`;}
   if(sk==="gradient"){
     return `<i class="sdeco sd-grad" aria-hidden="true">${bg("gradient")}<b class="aur a3" style="${ph(22000,3000)}"></b><b class="arc" style="${ph(40000)}"></b>${star(70,22,9,3400,0)}${star(26,66,7,3400,1500)}</i>`;}
