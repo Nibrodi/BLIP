@@ -62,10 +62,9 @@ body.kb .toast{bottom:auto;top:calc(var(--sat) + 12px)}
   .rgrid{padding-top:10px}
   .rtabs{margin-bottom:-2px}
   .hero .cta{margin-top:30px}
-  .hero .radar{width:min(calc(100% - 44px),max(180px,calc(var(--vhs) - var(--sat) - var(--hdr) - var(--tabh) - 244px)));margin-top:12px}
+  .hero .radar{margin-top:14px}
   .hlast{min-height:20px}
 }
-@media(min-width:601px) and (max-width:899px){.hero .radar{max-width:440px}}
 .htop>span:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media(max-width:360px){.htop{font-size:13px}}
 /* «1 поиск в день»: the chip drops under the title instead of squeezing it */
@@ -114,8 +113,8 @@ body.kb #layer .sheet{max-height:calc(var(--vh) - var(--sat) - 16px);top:calc(va
 
 /* ---------- web: the tab bar stays at the bottom, as on the phone; the radar card ends above it ---------- */
 @media(min-width:900px) and (min-height:680px){
-  body.rt .rgrid{--off:456px}
-  body.rt .rgrid.has-task{--off:572px}
+  body.rt .rgrid{--off:426px}
+  body.rt .rgrid.has-task{--off:542px}
 }
 /* wide screens: a bit more air, cards don't stretch forever */
 @media(min-width:1440px){.wrap{max-width:1280px}}
