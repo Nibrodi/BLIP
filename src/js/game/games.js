@@ -1,11 +1,11 @@
 /* Мини-игры во время поиска: «Поймай оффер» и «Скам или норм» */
 /* ---------- mini games while the radar searches: they alternate between runs ---------- */
-const GAME_MS=9000,GAME_CAP=5,GAME_DAY_CAP=15,CARD_MS=1700;
+const GAME_MS=9000,GAME_PER=10,GAME_DAY_CAP=10,CARD_MS=2600;
 let game=null,popKey="";
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 /* game 2 «Скам или норм»: real red flags of fake vacancies vs normal ones. [text, 1 = scam] */
-const SCAM=[["Дизайнер · $8 000 за 2 часа в день, опыт не нужен",1],["Оплати обучение 15 000 ₽, и оффер твой",1],["HR просит паспорт и номер карты до созвона",1],["Тестовое: бесплатно перерисовать всё приложение",1],["Lead Designer · полгода стажировки без оплаты",1],["Зарплата в крипте, без договора, пиши в личку",1],["Junior · опыт от 7 лет и 15 инструментов",1],["Оффер без собеседования, нужен код из СМС",1],
- ["Product Designer · вилка €4–5k, 3 этапа интервью",0],["Senior UX · релокация в Лимасол, помощь с визой",0],["Lead Designer · удалёнка, договор, ДМС",0],["Тестовое на 3–4 часа или разбор кейса из портфолио",0],["Product Designer · финтех, английский B1+, гибрид",0],["Head of Design · команда из 6 дизайнеров",0],["UX Researcher · вилка в вакансии, оплачиваемый отпуск",0],["Senior Designer · удалёнка из любой страны, $5–6k",0]];
+const SCAM=[["Дизайнер: $8 000 за 2 часа в день, опыт не нужен",1],["Оплати обучение 15 000 ₽, и оффер твой",1],["HR просит паспорт и номер карты до созвона",1],["Тестовое: бесплатно перерисовать всё приложение",1],["Lead Designer: полгода стажировки без оплаты",1],["Зарплата в крипте, без договора, пиши в личку",1],["Junior: опыт от 7 лет и 15 инструментов",1],["Оффер без собеседования, нужен код из СМС",1],
+ ["Product Designer: вилка €4–5k, 3 этапа интервью",0],["Senior UX: релокация в Лимасол, помощь с визой",0],["Lead Designer: удалёнка, договор, ДМС",0],["Тестовое на 3–4 часа или разбор кейса из портфолио",0],["Product Designer: финтех, английский B1+, гибрид",0],["Head of Design: команда из 6 дизайнеров",0],["UX Researcher: вилка в вакансии, оплачиваемый отпуск",0],["Senior Designer: удалёнка из любой страны, $5–6k",0]];
 function popText(el,t,bad){const r=el.parentElement;if(!r)return;const f=document.createElement("span");f.className="popf"+(bad?" bad":"");f.textContent=t;f.style.left=el.style.left||"50%";f.style.top=el.style.top||"24%";r.appendChild(f);setTimeout(()=>f.remove(),800);}
 function gameScore(){const g=$("#gs");if(g&&game)g.textContent=game.score;}
 function scoreHit(ok,el){if(!game)return;if(ok){game.score++;popText(el,"+1");}else{game.score=Math.max(0,game.score-1);popText(el,"−1",true);}gameScore();}
@@ -23,9 +23,9 @@ function spawn(){
     t.setAttribute("aria-label",bad?"Спам, не трогай":"Поймать оффер");
     t.style.left=(50+Math.cos(a)*d).toFixed(1)+"%";t.style.top=(50+Math.sin(a)*d).toFixed(1)+"%";
     t.addEventListener("click",e=>{e.stopPropagation();if(t.dataset.hit||!game)return;t.dataset.hit="1";scoreHit(!bad,t);t.classList.add("hit");setTimeout(()=>t.remove(),260);});
-    r.appendChild(t);setTimeout(()=>t.remove(),1150);
+    r.appendChild(t);setTimeout(()=>t.remove(),2100);
   }
-  game.timer=setTimeout(spawn,480+Math.random()*380);
+  game.timer=setTimeout(spawn,850+Math.random()*450);
 }
 function nextCard(){
   if(!game||game.mode!=="scam")return;
@@ -48,8 +48,12 @@ document.addEventListener("pointerup",e=>{if(!qd)return;const dx=e.clientX-qd.x;
 function endGame(){
   if(!game)return "";
   clearTimeout(game.timer);document.querySelectorAll(".tgt,.qcard").forEach(x=>x.remove());
-  const p=P(),d=today();if(p.gameDay!==d){p.gameDay=d;p.gameCoins=0;}
-  const score=game.score,n=Math.max(0,Math.min(score,GAME_CAP,GAME_DAY_CAP-(p.gameCoins||0)));game=null;
+  const p=P(),d=today();if(p.gameDay!==d){p.gameDay=d;p.gameCoins=0;p.gameHits=0;}
+  if(p.gameHits==null)p.gameHits=Math.min(GAME_DAY_CAP,p.gameCoins||0)*GAME_PER;
+  const score=game.score;game=null;p.gameHits=(p.gameHits||0)+score;
+  const n=Math.max(0,Math.min(GAME_DAY_CAP,Math.floor(p.gameHits/GAME_PER))-(p.gameCoins||0));
   if(n>0){p.spent=(p.spent||0)-n;p.gameCoins=(p.gameCoins||0)+n;}saveProf();
-  return n>0?` Мини-игра: +${plural(n,"монетка","монетки","монеток")}.`:score>0?" Монетки за игры на сегодня уже собраны.":"";
+  if(n>0)return ` Мини-игра: +${plural(n,"монетка","монетки","монеток")}.`;
+  if(!score)return "";
+  return (p.gameCoins||0)>=GAME_DAY_CAP?" Монетки за игры на сегодня уже собраны.":` Мини-игра: до монетки ещё ${GAME_PER-p.gameHits%GAME_PER}.`;
 }

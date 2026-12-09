@@ -5,7 +5,7 @@ function blipTip(g){
   let t=r.querySelector(".btip");
   if(!t){t=document.createElement("div");t.className="btip";t.setAttribute("aria-hidden","true");r.appendChild(t);}
   const where=j.countries.slice(0,2).join(", ")||(j.t&&j.t.remote?"Удалёнка":"");
-  t.innerHTML=`<div class="cov">${cover(j)}</div><div><b>${esc(j.role)}</b><span>${esc(j.c)}${where?" · "+esc(where):""}</span><span class="bm">${meter(j.m)}${esc(mlab(j.m))}</span></div>`;
+  t.innerHTML=`<div class="cov">${cover(j)}</div><div><b>${esc(j.role)}</b><span>${cw(j.c,where)}</span><span class="bm">${meter(j.m)}${esc(mlab(j.m))}</span></div>`;
   const rr=r.getBoundingClientRect(),gr=g.getBoundingClientRect();
   const cx=gr.left+gr.width/2-rr.left,cy=gr.top+gr.height/2-rr.top,w=t.offsetWidth,h=t.offsetHeight;
   const below=cy-h-18<0;

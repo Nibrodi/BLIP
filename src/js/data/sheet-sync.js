@@ -17,7 +17,7 @@ async function writeSheetNow(key,cells){
 }
 async function reportDead(key){
   await saveMark(key,{status:"Закрыта",dead:true,deadAt:Date.now()});
-  toast("Спасибо! Убрали в архив · +3",true);
+  toast("Спасибо! Убрали в архив, +3",true);
   if(acc==="personal"&&mcp){const ok=await writeSheetStatus(key,"Закрыта");if(!ok)toast("В приложении скрыли, а в таблицу записать не вышло. Радар перепроверит сам");}
 }
 async function reportAlive(key){

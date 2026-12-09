@@ -1,12 +1,14 @@
 /* Главная: запуск поиска (задача), ожидание, scan() */
 /* ---------- scan ---------- */
 const RUN_MSG={approval_required:"Нужно разрешение на запуск: нажми ещё раз и разреши в окне claude.ai.",not_in_manifest:"Запуск задач не разрешён для этой страницы.",server_not_connected:"Подключи «Claude Code Remote» в настройках claude.ai.",needs_reauth:"Переподключи «Claude Code Remote» в настройках claude.ai.",blocked_by_policy:"Запуск отсюда недоступен, напиши в чат «запусти поиск».",tool_error:"Задача не запустилась. Напиши в чат «запусти поиск».",upstream_error:"Неясно, запустился ли поиск. Подожди 15 минут и нажми «Обновить»."};
-function scheduleRefresh(at){runTimers.forEach(clearTimeout);runTimers=[];for(const d of [12,22,35]){const ms=at+d*60000-Date.now();if(ms>0)runTimers.push(setTimeout(()=>loadLive(false),ms));}const end=at+COOLDOWN-Date.now();if(end>0)runTimers.push(setTimeout(render,end+500));}
+function scheduleRefresh(at){runTimers.forEach(clearTimeout);runTimers=[];for(const d of [3,5,7,9,12,15,18,22,27,35]){const ms=at+d*60000-Date.now();if(ms>0)runTimers.push(setTimeout(()=>loadLive(false),ms));}const end=at+COOLDOWN-Date.now();if(end>0)runTimers.push(setTimeout(render,end+500));const se=at+SEARCH_MS-Date.now();if(se>0)runTimers.push(setTimeout(render,se+800));}
+function radarBrief(p){const R=radars(p);if(R.length<2||R[0].id===p.ar)return "";const r=R.find(x=>x.id===p.ar)||{};
+  return ` Это отдельный радар «${radarName(r,p)}» для другого профиля, не для Екатерины`+(p.level?`, уровень ${p.level}`:"")+((p.formats||[]).length?`, формат: ${p.formats.join(", ")}`:"")+". «Совпадение» и «Почему подходит» оценивай по должности, уровню и резюме этого радара, а не по её опыту; правило «Middle и ниже пропускай» к нему не применяй."+(p.resume&&p.resume.text?" Резюме этого радара, начало: «"+p.resume.text.replace(/\s+/g," ").slice(0,600)+"».":" Резюме у этого радара нет.");}
 async function fireTrigger(focus){
   if(!mcp)return "Живой поиск в сети работает, когда приложение открыто в claude.ai.";
   const p=P();
-  const text="Ручной запуск радара из приложения «Блип». Лимит — до 8 новых строк за этот запуск."+(learnedText()?" Что пользователь скрыл в приложении (учти, похожее не добавляй): "+learnedText()+".":"")+((p.roles||[]).length?" Должности из приложения: "+p.roles.join(", ")+". Ищи именно их, даже если это не дизайнерские роли.":"")+((p.countries||[]).length?" Страны, выбранные в приложении: "+p.countries.join(", ")+".":"")+(focus?" Запрос пользователя: «"+focus+"». Ищи именно по нему, даже если это другая профессия; правила проверки ссылок те же.":" Сделай всё по инструкции выше.");
-  try{await mcp.callTool("Claude Code Remote","fire_trigger",{trigger_id:TRIGGER,text},{cache:false});lastRun=Date.now();{const d=today();if(p.runDay!==d){p.runDay=d;p.runN=0;}p.runN=(p.runN||0)+1;saveProf();}if(db)db.collection("system").doc("manual_run").set({at:lastRun,focus}).catch(()=>{});scheduleRefresh(lastRun);return "";}
+  const text="Ручной запуск радара из приложения «Блип». Лимит — до 8 новых строк за этот запуск."+(learnedText()?" Что пользователь скрыл в приложении (учти, похожее не добавляй): "+learnedText()+".":"")+((p.roles||[]).length?" Должности из приложения: "+p.roles.join(", ")+". Ищи именно их, даже если это не дизайнерские роли.":"")+((p.countries||[]).length?" Страны, выбранные в приложении: "+p.countries.join(", ")+". Начни с них"+(p.countries.includes("Удалёнка отовсюду")?" и удалённых вакансий из любой страны":"")+". Если там меньше 3 свежих открытых вакансий, ищи по всему миру: другие страны и удалёнка; такие строки в «Почему подходит и риски» начинай со слов «Вне выбранных стран: ».":" Страны не выбраны: ищи по всему миру.")+radarBrief(p)+(focus?" Запрос пользователя: «"+focus+"». Ищи именно по нему, даже если это другая профессия; правила проверки ссылок те же.":" Сделай всё по инструкции выше.");
+  try{await mcp.callTool("Claude Code Remote","fire_trigger",{trigger_id:TRIGGER,text},{cache:false});lastRun=Date.now();lastRunR=p.ar||null;p.runAt=lastRun;{const d=today();if(p.runDay!==d){p.runDay=d;p.runN=0;}p.runN=(p.runN||0)+1;saveProf();}if(db)db.collection("system").doc("manual_run").set({at:lastRun,focus,r:lastRunR}).catch(()=>{});scheduleRefresh(lastRun);return "";}
   catch(e){const c=e&&e.code||"upstream_error";return ["not_granted","capability_disabled","capability_removed"].includes(c)?"Запуск здесь недоступен, открой приложение в claude.ai.":RUN_MSG[c]||RUN_MSG.upstream_error;}
 }
 function paintRadar(){
@@ -19,7 +21,7 @@ async function scan(focus){
   const p=P();
   if(!(p.countries||[]).length){toast("Сначала выбери страны");openSheet("countries");return;}
   if(acc==="personal"){const g=runGate();if(g){toast(g);return;}}
-  const cooling=acc==="personal"&&lastRun&&Date.now()-lastRun<COOLDOWN;
+  const cooling=acc==="personal"&&p.runAt&&Date.now()-p.runAt<COOLDOWN;
   if(cooling){if(!p.boosts)return;p.boosts--;saveProf();}
   if(tab!=="radar"){tab="radar";saveUI();}
   scanning=true;busy="";peek="";startGame();render();
@@ -29,7 +31,7 @@ async function scan(focus){
     const err=await fireTrigger(focus);
     await sleep(Math.max(0,GAME_MS-(Date.now()-t0)));
     scanning=false;const bonus=endGame();
-    busy=(err||`Радар ищет с ${hhmm(lastRun)}. Новые вакансии появятся здесь через 10–20 минут.`)+bonus;
+    busy=((err||"")+bonus).trim();
     p.lastScan=Date.now();saveProf();loadLive(false);render();return;
   }
   const pool=jobs.filter(j=>!isClosed(j)&&inSel(j,p.countries)&&!p.found.includes(j.key));
@@ -39,7 +41,7 @@ async function scan(focus){
   const step=GAME_MS/(pick.length+1);
   p.foundAt=p.foundAt||{};for(const j of pick){await sleep(step);p.found.push(j.key);p.justFound.push(j.key);p.foundAt[j.key]=Date.now();popKey=j.key;paintRadar();}
   await sleep(Math.max(0,GAME_MS-(Date.now()-t0)));
-  scanning=false;popKey="";p.lastScan=Date.now();saveProf();const bonus=endGame();
+  scanning=false;popKey="";p.lastScan=p.runAt=Date.now();saveProf();const bonus=endGame();
   busy=(pick.length?`Радар поймал ${plural(pick.length,"вакансию","вакансии","вакансий")}. Демо из общей базы.`:"В этих странах новых вакансий нет. Добавь страны или попробуй завтра.")+bonus;
   render();
 }

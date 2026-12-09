@@ -237,7 +237,7 @@
 .rqs input{font-weight:600}
 .rqin input::placeholder{color:rgba(255,255,255,.72);opacity:1}
 /* radar zones: lit inner circle = best match */
-.zones{pointer-events:none}
+.zones{pointer-events:none}.task .bart .bd{fill:var(--navy)}
 .nudge.bnr{display:block;text-align:left;padding:18px 150px 18px 20px;min-height:128px}
 .task .tgo{display:inline-flex;align-items:center;margin-top:10px;border-radius:999px;padding:9px 16px;font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;background:#fff;color:var(--navy)}
 .nudge[data-sheet=resume].bnr .pill,.task .tgo{background:var(--navy);color:#fff}
@@ -245,3 +245,40 @@
 .task.bnr .tt{position:relative;z-index:1}
 .task.bnr .tgo{justify-self:start;width:max-content;grid-column:auto}
 @media(max-width:520px){.nudge.bnr{padding-right:118px}.task.bnr{padding-right:112px;grid-template-columns:1fr}.task.bnr .tck{display:none}.task.bnr .tgo{grid-column:1}}
+/* countries tile: two-letter codes in overlapping dots */
+.cgs{display:flex;margin-top:7px}
+.cgs i{width:25px;height:25px;border-radius:50%;display:grid;place-items:center;font:800 9.5px/1 Manrope,sans-serif;letter-spacing:.03em;font-style:normal;color:var(--navy);box-shadow:0 0 0 2.5px #1b2a5d;margin-left:-3px}
+.cgs i:first-child{margin-left:0}
+.cgs .c0{background:var(--lime)}.cgs .c1{background:#B9A6FF}.cgs .c2{background:#96C8FF}.cgs .c3{background:#FF6FAE}.cgs .c4{background:#fff}
+.rright .rq,.tile,.task,.rleft .hero{border-radius:28px}
+.rright .rq{padding:16px 12px 12px}.rright .rq .rqh{padding:0 6px 2px}
+.rqc{border-radius:16px}
+.rqin.rqs{border-radius:28px}
+.hero .cta{margin-top:30px}
+/* ---- several radars ---- */
+.rtabs{grid-column:1/-1;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.rtab{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 10px 0 13px;border-radius:999px;border:0;background:rgba(255,255,255,.07);color:#fff;font-weight:700;font-size:14px;cursor:pointer;white-space:nowrap}
+.rtab>i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.3);flex:none}
+.rtab small{font-size:12px;font-weight:800;color:var(--mute);background:rgba(255,255,255,.08);border-radius:999px;padding:2px 8px;display:inline-flex;align-items:center;gap:4px}
+.rtab[aria-pressed=true]{background:#fff;color:var(--navy)}
+.rtab[aria-pressed=true]>i{background:var(--lime);box-shadow:0 0 0 3px rgba(201,240,75,.35)}
+.rtab[aria-pressed=true] small{background:rgba(7,19,56,.08);color:var(--navy)}
+.rtab.add{background:none;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.18);padding-left:11px}
+.rtab.add:hover{box-shadow:inset 0 0 0 1.5px var(--lime)}
+.rtab.add small{background:none;padding:0 2px;color:#fff}
+.rtab.add .coin{width:14px;height:14px}
+.rqh{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.rmr{font-size:13px;color:var(--mute)!important;font-weight:700}
+.rqc.off{cursor:default}.rqc.off b{color:var(--mute);font-weight:600}
+@media(max-width:600px){.rtabs{flex-wrap:nowrap;overflow-x:auto;margin:0 -16px;padding:0 16px}}
+@media(min-width:900px) and (min-height:680px){
+  body.rt .rgrid{grid-template-rows:auto minmax(0,1fr);--off:410px}
+  body.rt .rgrid.has-task{grid-template-rows:auto auto minmax(0,1fr);--off:526px}}
+.mcook{position:relative;border:0;background:none;padding:0;cursor:pointer;display:grid;place-items:center;width:38px;height:32px}
+.mcook .mcs{display:grid;transform-origin:50% 85%;animation:ckw 5s ease-in-out infinite}
+.mcook em{position:absolute;top:calc(100% + 6px);left:50%;transform:translateX(-50%);white-space:nowrap;font:800 11px Manrope,sans-serif;font-style:normal;color:var(--navy);background:#fff;border-radius:999px;padding:4px 9px;opacity:0;pointer-events:none;animation:ckb 5s ease-in-out infinite;z-index:4;box-shadow:0 6px 16px -6px rgba(0,0,0,.5)}
+.mcook em::before{content:"";position:absolute;left:50%;top:-4px;width:8px;height:8px;background:#fff;transform:translateX(-50%) rotate(45deg);border-radius:2px}
+@keyframes ckb{0%,76%{opacity:0;transform:translate(-50%,-4px)}80%,95%{opacity:1;transform:translate(-50%,0)}100%{opacity:0}}
+.mcook:hover em,.mcook:focus-visible em{opacity:1;animation:none}
+@media(prefers-reduced-motion:reduce){
+.mcook .mcs,.mcook em{animation:none}.mcook em{opacity:0}}

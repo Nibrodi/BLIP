@@ -8,21 +8,22 @@ ST=L.index('<style>')+1; STE=next(i for i,x in enumerate(L) if x.startswith('</s
 css='\n'.join(L[ST:STE-1])
 R,tail=rules(css); assert ''.join(R)+tail==css and tail.strip()==''
 # ---------- zones ----------
-Z=['tokens','shell','ui','radar','game','found','job','resume','profile','onboarding']
+Z=['tokens','shell','ui','radar','game','found','job','resume','profile','magic','onboarding','system']
 KEY={
+'magic':'tjw tshint tside thint tlock fcook mcw ckv ckh ckhl ckhr b8hint b8fx mhcook dghost tqf tadv mstars tw spk zsel zarr zcur zn zdd zpop zind zbody zdl tverdict trv tjob ztile zmini zpair zper zlead zfx zdays ztabs #bq zhead zg zchg zrow zring zbars zw zline zadv zluck bqf bqs b8box b8w b8sh b8d b8q cap late ckpop ckfoot ckmore shuf deal crack mgrid mhero mstk mcard mh mtag mjobs tspread tslot tcard tback tface tsvg tm tverdict zs zres zpct zbar b8 ck ckt mfoot',
 'shell':'topbar topin logo spacer coins coin me av tabs tab tabind wrap #main',
-'job':'dbody why facts stpick letter deadbox alt more live',
+'job':'jgrid jf jopen jmeta jsec jlab jtop jm jco jchips jact jshare jwhy dbody why facts stpick letter deadbox alt more live',
 'game':'tgt popf qcard',
 'resume':'fb fbh fbs fx2 fbe score ring cl',
 'onboarding':'#onb steps hello nav ok drop',
-'profile':'credit accs acc achs ach shop item sw price lvl lvtop lvc lvbar lvsub lvinv fhint ptabs waves wavebox wrow slots slot sbar',
-'found':'mt fhead fhero fstats sync dot bar search sortb fbtn grid card badge meta closed board col list lrowj ltags lact tail swipe deck dcard dinfo stamp dbtns db rbar learn lrow swhint none empty sk hs stats stat',
-'radar':'rqs zones rgrid rhead rleft rright radar legend sweep scanning blip halo rcap rbtns hero where cta qbar task tck tt trw tgo lhint htop hst hlast beam peek pk pm pb btip rlab rq rqh rqg rqc rqin rqx rqok minis mini xp hi bento tile tl ts tbar hscroll nudge ni blk',
-'ui':'s t-l t-v t-p t-s bart bnr bt fic uic hrt h0 h1 btn chip chips panel f l row between lnk seg lay sh pill fav cov ib toast scrim sheet sx warn msg i3 kicker muted small',
+'profile':'invh cvp cvr cvi cvwho invf inv invl face phead fc xl dayc dline dtr dpt dsm dcp credit accs acc achs ach shop item sw price lvl lvtop lvc lvbar lvsub lvinv fhint ptabs waves wavebox wrow slots slot sbar',
+'found':'dtab dtabs mtog fbento fbig fbn frg fminis fmi fdays fdc fmx mrow mrl mch salt cw lsal swk swc fnew fd fview fswipe fsi fsum info noside fart frow fbl fph fg fmore fhs fhtop fst unc flay fside fmain fp fopt dayg dayh un unseen mt fhead fhero fstats sync dot bar search sortb fbtn grid card badge meta closed board col list lrowj ltags lact tail swipe deck dcard dinfo stamp dbtns db rbar learn lrow swhint none empty sk hs stats stat',
+'radar':'srch rqres need rqgo runbox rbh rspin rprog rok seeking rseek rtx hasx rticks hboost hbw rqplus nring bdot mcook mcs rtab rtabs rmr cgs rqs zones rgrid rhead rleft rright radar legend sweep scanning blip halo rcap rbtns hero where cta qbar task tck tt trw tgo lhint htop hst hlast beam peek pk pm pb btip rlab rq rqh rqg rqc rqin rqx rqok minis mini xp hi bento tile tl ts tbar hscroll nudge ni blk',
+'ui':'danger cost sfree bd s t-l t-v t-p t-s bart bnr bt fic uic hrt h0 h1 btn chip chips panel f l row between lnk seg lay sh pill fav cov ib toast scrim sheet sx warn msg i3 kicker muted small',
 }
-PRI=['job','game','resume','onboarding','profile','found','radar','shell','ui']
+PRI=['magic','job','game','resume','onboarding','profile','found','radar','shell','ui']
 KF={'spin':'radar','ping':'radar','boop':'radar','bpop':'radar','beam':'radar','ring':'radar','hst':'radar','pk':'radar',
-    'tgt':'game','popf':'game','qin':'game','qt':'game','sheetup':'ui','fadein':'ui','popin':'ui','toastin':'ui','shim':'found','inr':'shell','inl':'shell'}
+    'tgt':'game','popf':'game','qin':'game','qt':'game','sheetup':'ui','fadein':'ui','popin':'ui','dpulse':'profile','toastin':'ui','shim':'found','inr':'shell','inl':'shell'}
 KS={z:set(v.split()) for z,v in KEY.items()}
 def toks(sel):
     return set(re.findall(r'\.([\w-]+)',sel))|set('#'+x for x in re.findall(r'#([\w-]+)',sel))
@@ -39,7 +40,13 @@ def strip_comments(s): return re.sub(r'/\*.*?\*/','',s,flags=re.S)
 def zrule(r):
     head=strip_comments(r[:r.index('{')]).strip()
     m=re.match(r'@(-webkit-)?keyframes\s+([\w-]+)',head)
-    if m: return KF[m.group(2)]
+    if m:
+        n=m.group(2)
+        if n in KF: return KF[n]
+        for r2 in R:  # unknown keyframes: zone of the first rule that animates with it
+            h2=strip_comments(r2[:r2.index('{')]).strip()
+            if not h2.startswith('@') and re.search(r'animation[^;}]*\b'+re.escape(n)+r'\b',r2): return zrule(r2)
+        return 'ui'
     sels=[s.strip() for s in head.split(',')]
     zs={zsel(s) for s in sels}
     if len(zs)==1: return zs.pop()
@@ -65,8 +72,11 @@ def zsplit(r):
     for z,lst in groups.items():
         res.append((z,(lead if first else '\n')+','.join(lst)+body)); first=False
     return res
+SYS=next((k for k,r in enumerate(R) if '/* ==== design system' in r),len(R))
 for i,r in enumerate(R):
     head=strip_comments(r[:r.index('{')]).strip()
+    if i>=SYS:
+        seq.append((i,'system',r)); continue
     if head.startswith('@media'):
         lead=r[:r.index('@media')]
         inner_start=r.index('{')+1
@@ -94,7 +104,9 @@ TITLE={
 'job':'Карточка вакансии (шторка): факты, статусы, письмо, «Вакансия мертва», похожие',
 'resume':'Резюме и разбор: кольцо балла, блоки «Что уже сильно / Что поправить», ключевые слова',
 'profile':'Профиль: уровень, ачивки, магазин, аккаунты, друзья, история поисков, автопоиск',
+'magic':'Вкладка Магия: таро, гороскоп, шар, печенька',
 'onboarding':'Онбординг: 5 шагов знакомства, загрузка файла',
+'system':'Дизайн-система (08.12): шкала шрифтов, отступы, скругления для всех зон и все слои, дописанные после неё (правки после проверки, шапка и гороскоп Магии). Идёт последним и перебивает зоны',
 }
 os.makedirs(OUT+'/css',exist_ok=True)
 for z in Z:
@@ -102,15 +114,15 @@ for z in Z:
     open(f'{OUT}/css/{z}.css','w').write(f'/* {TITLE[z]} */\n'+body+'\n')
 print({z:len(out[z]) for z in Z})
 # ---------- js ----------
-M=[('state','const $='),('data/jobs','/* ---------- jobs'),('ui/icons','/* ---------- icons'),('economy','/* ---------- game economy'),
-('radar/radar','/* ---------- radar ----------'),('found/found','/* ---------- found'),('job/job','function liveText('),
+M=[('state','const $='),('ui/faces','/* ---------- funny faces'),('data/jobs','/* ---------- jobs'),('radar/radars','const RADAR_PRICE'),('data/jobs','function initials('),('ui/icons','/* ---------- icons'),('economy','/* ---------- game economy'),
+('radar/radar','/* ---------- radar ----------'),('magic/magic','/* ---------- magic'),('found/found','/* ---------- found'),('job/job','function liveText('),
 ('data/sheet-sync','function writeSheetStatus('),('data/waves','/* ---------- waves'),('found/swipe','/* ---------- hide, swipe'),
 ('radar/schedule','/* ---------- schedule'),('ui/sheets','/* ---------- sheets'),('job/job','let moreOpen='),
 ('radar/search-settings','function countryGrid('),('resume/resume','function resumeForm('),('found/filters','function renderFilters('),
 ('profile/profile','let ptab='),('ui/sheets','function renderSheet('),('onboarding','/* ---------- onboarding'),
 ('resume/files','/* ---------- files'),('resume/review','/* ---------- Claude'),('job/job','async function makeLetter('),
 ('radar/scan','/* ---------- scan'),('game/games','/* ---------- mini games'),('radar/scan','function paintRadar('),
-('app','/* ---------- render'),('radar/tooltip','function blipTip('),('events','document.addEventListener("click"'),
+('app','/* ---------- render'),('radar/skins','/* skins: their own life'),('magic/magic','/* Magic: the fortune cookie floats'),('app','function switchAcc('),('radar/tooltip','function blipTip('),('events','document.addEventListener("click"'),
 ('data/live','const MCP_MSG='),('main','render();renderOnb();boot();')]
 SC=L.index('<script>')+1; SE=L.index('</script>')+1  # 1-based
 assert L[SC]=='{' and L[SE-2]=='}'
@@ -126,6 +138,10 @@ JT={
 'data/sheet-sync':'Данные: запись статусов и «Вакансия мертва/жива» в живую таблицу',
 'data/waves':'Данные: волны поиска (какой запуск поймал вакансию) и история поисков',
 'data/live':'Данные: загрузка jobs.json и живой таблицы, подключение возможностей claude.ai, boot()',
+'ui/faces':'Мордочки вместо буквы в аватарке',
+'radar/radars':'Несколько радаров: создать, переключить, удалить',
+'radar/skins':'Скины радара: своя жизнь под кольцами, единорог',
+'magic/magic':'Вкладка Магия: таро (свои рисунки карт), гороскоп, шар, печенька',
 'ui/icons':'Иконки: 3D-набор, медали ачивок, иконки скинов, линейные иконки',
 'ui/sheets':'Шторки: обёртка, открыть/закрыть, какая шторка рисуется',
 'economy':'Экономика: опыт, уровни, монетки, ачивки, тост',

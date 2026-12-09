@@ -12,17 +12,17 @@ const SHEET={ref:{object:"node",id:"bd943436-11bd"},container:{kind:"project",id
 let sheetRev=null;
 const SHEET_URL="https://claude.ai/artifact/KAXD2zPtBP75fDY3zMAvaS";
 const TRIGGER="trig_01PuMSysDZVLHx8dAjis82r6";
-const COOLDOWN=10*60*1000;
+const COOLDOWN=10*60*1000,SEARCH_MS=35*60*1000,RUN_TYP=20*60*1000;
 const RUN_CAP=6; /* manual runs per day: protects the search task from spam clicks */
 function runGate(){
   const p=P(),n=p.runDay===today()?(p.runN||0):0;
   if(n>=RUN_CAP)return `Сегодня радар включали ${RUN_CAP} раз. Дальше он ищет сам по расписанию`;
-  if(lastRun&&Date.now()-lastRun<COOLDOWN&&!p.boosts)return "Радар ещё ищет. Следующий запуск после "+hhmm(lastRun+COOLDOWN);
+  if(lastRun&&Date.now()-lastRun<COOLDOWN&&!p.boosts)return "Радар ещё ищет. Следующий поиск после "+hhmm(lastRun+COOLDOWN);
   return "";
 }
 const STATUSES=["Новая","Откликнулась","Собеседование","Оффер","Отказ","Не подходит"];
-const APPLIED=["Откликнулась","Собеседование","Оффер","Отказ"];
-const BOARD=[["fav","Избранное"],["Откликнулась","Откликнулась"],["Собеседование","Собеседование"],["Оффер","Оффер"]];
+const STL=x=>x==="Откликнулась"?"Отклик":x; const APPLIED=["Откликнулась","Собеседование","Оффер","Отказ"];
+const BOARD=[["fav","Избранное"],["Откликнулась","Отклик"],["Собеседование","Собеседование"],["Оффер","Оффер"]];
 const LIFE_DAYS=3; /* Катерина: a found vacancy lives 3 days in the feed, then quietly goes to the archive. No manual rejections */
 const MATCH_C={"Высокое":"#C9F04B","Среднее":"#B9A6FF","Низкое":"#8E9BC4"};
 /* match in plain words: the sheet stores Высокое/Среднее/Низкое, people see these */
@@ -42,7 +42,7 @@ const COUNTRIES=[
 const EU=new Set(["Кипр","Польша","Германия","Нидерланды","Испания","Португалия"]);
 const RELOC=["Кипр","Грузия","Армения","Сербия","ОАЭ","Таиланд","Португалия","Испания"];
 const PAL=[["#C9F04B","#071338","#B9A6FF","#071338"],["#B9A6FF","#071338","#FFFFFF","#071338"],["#0F1F52","#C9F04B","#96C8FF","#FFFFFF"],["#96C8FF","#071338","#C9F04B","#071338"],["#FFFFFF","#0F1F52","#FF6FAE","#071338"],["#FF6FAE","#071338","#FFD6E8","#071338"],["#182C68","#B9A6FF","#C9F04B","#FFFFFF"],["#071338","#96C8FF","#FF6FAE","#FFFFFF"],["#F2F0FF","#B9A6FF","#071338","#071338"],["#C9F04B","#96C8FF","#071338","#071338"]];
-const SKINS=[["classic","Марина","Синий с лаймом, базовый",0,"#13285E"],["neon","Ночной неон","Зелёный люминофор",120,"#05221a"],["sonar","Сонар","Тёмная вода, оранжевые точки",120,"#0d2b45"],["pink","Розовый","Розовый экран, синие точки",120,"#ff4f9a"]];
+const SKINS=[["classic","Марина","Тёмно-синий с лаймом, базовый",0,"#13285E"],["neon","Техно","Как настоящий: зелёный экран и шкала градусов",120,"#03140B"],["sonar","Сонар","Глубокая вода, коралловые точки",120,"#0A3F66"],["pink","Закат","Розовый в фиолетовый, тёмные точки",120,"#FF6FAE"],["rainbow","Радуга","Все цвета по кругу",120,"#B46BFF"]];
 const LEVELS=[[0,"Стажёр радара"],[60,"Разведчик"],[180,"Охотник за офферами"],[400,"Снайпер откликов"],[800,"Гроза HR"],[1500,"Легенда рынка"],[3000,"Мастер радара"]];
 const ACH=[
  ["resume","CV","Резюме в деле","Загрузить резюме",20,s=>s.resume],
@@ -65,9 +65,10 @@ const DEF={
 
 let acc="personal",profs={},marksBy={personal:{},test:{}},jobs=[],db=null,mcp=null,sampleFn=null;
 let shownTab="",source="snap",syncAt=null,syncErr="",tab="radar",sheet=null,openKey=null,onbStep=0,scanning=false,busy="";
-let peek="",lastRun=null,runTimers=[],qResults=null,qText="",retried=false,inviteFrom="";
-const st={q:"",m:"",tags:new Set(),country:"",sort:"best",view:"feed",layout:"grid"};
-try{acc=localStorage.getItem("jr-acc")==="test"?"test":"personal";const u=JSON.parse(localStorage.getItem("jr-ui")||"{}");if(u.view)st.view=u.view;if(u.sort)st.sort=u.sort;if(u.layout)st.layout=u.layout;if(u.tab)tab=u.tab;}catch(e){}
+let lastRunR=null,runEnd={};
+let onbRadar=false,peek="",lastRun=null,runTimers=[],qResults=null,qText="",retried=false,inviteFrom="";
+const st={q:"",m:"",tags:new Set(),country:"",sort:"best",view:"feed",layout:"grid",day:"",unseen:false,allC:false,fmore:false};
+try{acc=localStorage.getItem("jr-acc")==="test"?"test":"personal";const u=JSON.parse(localStorage.getItem("jr-ui")||"{}");if(u.view)st.view=u.view;if(u.sort)st.sort=u.sort;if(u.layout)st.layout=u.layout==="list"?"grid":u.layout;if(u.tab)tab=u.tab;}catch(e){}
 for(const a of ["personal","test"]){let p={};try{p=JSON.parse(localStorage.getItem("jr-prof-"+a)||"{}");}catch(e){}profs[a]={...structuredClone(DEF[a]),...p};}
 try{marksBy.personal=JSON.parse(localStorage.getItem("jr-marks")||"{}");marksBy.test=JSON.parse(localStorage.getItem("jr-marks-test")||"{}");}catch(e){}
 if(/^#invite-[a-z0-9]+$/i.test(location.hash))inviteFrom=location.hash.slice(8);
@@ -77,7 +78,7 @@ const marks=()=>marksBy[acc];
 function saveUI(){try{localStorage.setItem("jr-ui",JSON.stringify({view:st.view,sort:st.sort,tab,layout:st.layout}));localStorage.setItem("jr-acc",acc);}catch(e){}}
 let profTimer={};
 function saveProf(a=acc){
-  const p=profs[a];p.t=Date.now();
+  const p=profs[a];p.t=Date.now();if(p.radars)syncRadar(p);
   try{localStorage.setItem("jr-prof-"+a,JSON.stringify(p));}catch(e){}
   clearTimeout(profTimer[a]);
   if(db)profTimer[a]=setTimeout(()=>db.collection("profiles").doc(a).set(profs[a]).catch(()=>{}),600);

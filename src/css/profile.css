@@ -72,4 +72,34 @@
 .lvbar i{background:var(--lime)}
 .lvinv{background:rgba(7,19,56,.55)}
 .lvl .fic{background:rgba(255,255,255,.14);color:#fff}
-.credit{margin:22px 0 0;text-align:center;font-size:12px;color:var(--mute);opacity:.7}
+/* «2 поиска в день»: a day line, morning search on, evening search to add */
+.nudge.dayc{display:block;text-align:left;color:#fff;padding:16px 18px 30px;background:var(--card);border:1px solid var(--line)}
+.dayc .dch{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.dayc .dch b{font:700 16px/1.25 Unbounded,sans-serif;letter-spacing:-.02em}
+.dcp{display:inline-flex;align-items:center;gap:5px;padding:5px 10px 5px 7px;border-radius:999px;background:rgba(255,255,255,.08);font-size:12.5px;font-weight:700;white-space:nowrap}
+.dcp .coin{width:15px;height:15px}
+.nudge.dayc>.dline{display:flex;align-items:center;gap:12px;margin-top:18px}
+.dsm{display:grid;place-items:center;flex:none}
+.dsm svg{display:block}
+.dsm.s{color:rgba(201,240,75,.75)}.dsm.m{color:rgba(185,166,255,.85)}
+.dtr{position:relative;flex:1;height:2px;border-radius:2px;background:linear-gradient(90deg,rgba(201,240,75,.45),rgba(185,166,255,.45))}
+.dpt{position:absolute;top:50%;width:26px;height:26px;margin:-13px 0 0 -13px;display:grid;place-items:center}
+.dpt i{display:grid;place-items:center;border-radius:50%;font-style:normal}
+.dpt.on i{width:12px;height:12px;background:var(--lime);box-shadow:0 0 0 4px rgba(201,240,75,.18),0 0 14px rgba(201,240,75,.55)}
+.dpt.add i{width:26px;height:26px;background:var(--card);border:1.5px dashed #B9A6FF;color:#B9A6FF;transition:background .15s,color .15s;animation:dpulse 2.4s ease-out infinite}
+.dpt small{position:absolute;top:calc(100% + 4px);left:50%;transform:translateX(-50%);font-size:11.5px;font-weight:800;white-space:nowrap;color:#fff}
+.dpt.add small{color:#B9A6FF}
+.dayc:hover .dpt.add i,.dayc:focus-visible .dpt.add i{background:#B9A6FF;color:var(--navy);border-style:solid}
+@keyframes dpulse{0%{box-shadow:0 0 0 0 rgba(185,166,255,.45)}70%,100%{box-shadow:0 0 0 10px rgba(185,166,255,0)}}
+@media(prefers-reduced-motion:reduce){.dpt.add i{animation:none}}
+/* ---- batch 2026-12-08 13:20: rounded corners in one system, Found digest, day groups, filters at the left ---- */
+.nudge.dayc{border-radius:28px}
+/* ---- funny faces ---- */
+.av.fc{background:rgba(255,255,255,.08);box-shadow:none;overflow:hidden;padding:0;border:0}
+.av.fc svg{width:100%;height:100%;display:block}
+.phead{display:flex;align-items:center;gap:14px;margin:2px 0 16px}
+.phead>div{flex:1;display:grid;gap:2px}.phead b{font:700 17px Unbounded,sans-serif;letter-spacing:-.02em}.phead small{color:var(--mute);font-size:13px}
+.av.fc.xl{width:60px;height:60px;cursor:pointer;transition:transform .2s}
+.av.fc.xl:hover{transform:rotate(-8deg) scale(1.05)}
+.phead .chip{display:inline-flex;align-items:center;gap:6px}
+.minis .av.fc{width:36px;height:36px}

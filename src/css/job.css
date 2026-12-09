@@ -42,3 +42,29 @@ details.more .deadbox{background:var(--card2)}.fhero .dot.live{background:#1E9E4
 .sheet.job{top:0;bottom:0;left:0;right:0;margin:auto;height:-webkit-fit-content;height:fit-content;width:calc(100% - 24px);max-width:640px;max-height:min(88svh,920px);border-radius:28px;box-shadow:0 30px 80px -20px rgba(0,0,0,.7),inset 0 0 0 1px rgba(255,255,255,.06);padding-bottom:26px}
 .sheet.job{max-width:600px;padding:0 0 26px}
 .sheet.job .cov{border-radius:0}
+/* ---- job card: bigger and easier to read ---- */
+.sheet.job{max-width:780px;max-height:min(92svh,1000px)}
+.sheet.job .cov{aspect-ratio:16/5}
+.sheet.job .dbody{padding:26px 36px 10px}
+.jtop{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap;font-size:13px;font-weight:700;color:var(--mute)}
+.jm{display:inline-flex;align-items:center;gap:7px;padding:5px 12px 5px 10px;border-radius:999px;background:rgba(255,255,255,.08);color:#fff}
+.sheet.job .dbody h2{font:700 30px/1.14 Unbounded,sans-serif;letter-spacing:-.03em;margin:14px 0 8px;color:#fff}
+.jco{display:flex;gap:4px 12px;flex-wrap:wrap;align-items:baseline;font-size:16px;color:var(--mute)}
+.jco b{color:#fff;font-weight:800}
+.jchips{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.jchips span{display:grid;gap:2px;padding:9px 14px;border-radius:14px;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px var(--line);font-size:14.5px;font-weight:700;max-width:100%}
+.jchips small{font-size:11px;font-weight:800;color:var(--mute);text-transform:uppercase;letter-spacing:.06em}
+.jact{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 12px}
+.jact .btn{display:inline-flex;align-items:center;gap:8px}
+.jshare{margin:4px 0 16px;padding:16px;border-radius:20px;background:rgba(255,255,255,.05);box-shadow:inset 0 0 0 1px var(--line)}
+.jshare .l{margin-top:0}
+.jshare textarea{min-height:128px;font-size:14.5px;line-height:1.5}
+.jshare .row{margin-top:10px;gap:8px;flex-wrap:wrap}
+.jshare .btn{display:inline-flex;align-items:center;gap:8px}
+.jwhy{margin-top:20px;padding:18px 20px 16px;border-radius:20px;background:linear-gradient(135deg,rgba(201,240,75,.13),rgba(201,240,75,.03));box-shadow:inset 0 0 0 1px rgba(201,240,75,.25)}
+.jwhy h4{margin:0 0 6px;font-size:11.5px;font-weight:800;color:var(--lime);text-transform:uppercase;letter-spacing:.07em}
+.jwhy p{margin:0 0 12px;font-size:16px;line-height:1.55}
+.sheet.job .dbody .l{margin-top:26px}
+.sheet.job .facts{margin-top:18px}
+@media(max-width:600px){.sheet.job .dbody{padding:20px 18px 8px}.sheet.job .dbody h2{font-size:23px}.sheet.job .cov{aspect-ratio:16/7}}
+.sheet.job .jshare .l{margin-top:0}
