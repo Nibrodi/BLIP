@@ -40,3 +40,9 @@
 .fbs .cl span{background:rgba(255,255,255,.08)}
 .fbe{display:grid;gap:6px;text-align:center;padding:26px 18px}
 .fbe b{font:700 16px Unbounded,sans-serif}
+
+/* paste the resume as text when there is no file (phone, LinkedIn) */
+.cvpaste{margin-top:10px}
+.cvpaste summary{cursor:pointer;list-style:none;font-weight:700;font-size:14px;color:var(--lime);padding:6px 0}
+.cvpaste summary::-webkit-details-marker{display:none}
+.cvpaste textarea{margin-top:6px;min-height:120px;resize:vertical}

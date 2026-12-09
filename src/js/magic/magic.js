@@ -35,6 +35,46 @@ function cookieHTML(where){const p=P(),open=cookieOpen(),a=mg.ckAnim&&open;
   return `<button class="ck ${open?"open":"idle"} ${a?"crack":""}" style="animation-delay:${-(Date.now()%4500)/1000}s" ${open?'tabindex="-1" aria-hidden="true"':`data-ckopen aria-label="Открыть печеньку"`}>${open?cookieHalves(150):cookieSVG(150)}</button>
     <p class="ckt ${a?"pop":""} ${open?"":"hint"}">${open?esc(cookieText(p.cookieN)):"Нажми на печеньку"}</p>
     ${open?`<button class="btn ghost ckmore" data-ckmore>Ещё одна ${cost(1)}</button>`:""}`;}
+/* ---- tarot result as a picture for a friend (1080x1350, fits Telegram and stories) ---- */
+let tShot=null,dlNS=null;
+function tReading(){const sp=mg.spread,rv=mg.rev||[],lv=tarotLevel(sp,rv),ask=mg.tAsk||{q:TQ[0][0],k:0};
+  return {sp,rv,lv,q:ask.q,ans:ask.k>=0?TQ[ask.k][1][lv]:TGEN[lv],adv:TREC[lv][(sp[0]+sp[1]+sp[2])%2],names:sp.map((i,k)=>TAROT[i][0]+(rv[k]?" (перевёрнутая)":"")),kw:sp.map((i,k)=>rv[k]?TREV[i][0]:TAROT[i][1])};}
+function tShareText(R){return `Вопрос картам: «${R.q}»\nОтвет: ${TLV[R.lv]}. ${R.ans}\nКарты: ${R.names.join(", ")}\nСовет: ${R.adv}\n\nРазложить себе: ${APP_URL}`;}
+function tWrap(ctx,t,x,y,w,lh,max){const ws=t.split(" ");let line="",n=0;for(let i=0;i<ws.length;i++){const tt=line?line+" "+ws[i]:ws[i];if(ctx.measureText(tt).width>w&&line){if(n===max-1){while(ctx.measureText(line+"…").width>w&&line.includes(" "))line=line.slice(0,line.lastIndexOf(" "));ctx.fillText(line+"…",x,y+n*lh);return n+1;}ctx.fillText(line,x,y+n*lh);n++;line=ws[i];}else line=tt;}if(line){ctx.fillText(line,x,y+n*lh);n++;}return n;}
+function tImg(svg){return new Promise(res=>{const im=new Image();im.onload=()=>res(im);im.onerror=()=>res(null);im.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg.replace("<svg ",'<svg xmlns="http://www.w3.org/2000/svg" width="300" height="462" ').replace(/<text[\s\S]*?<\/text>/g,""));});}
+async function tPicture(R){
+  try{await Promise.all(["700 40px Unbounded","600 30px Manrope","800 30px Manrope"].map(f=>document.fonts.load(f)));}catch(e){}
+  const W=1080,H=1350,c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d");
+  const g=x.createLinearGradient(0,0,W,H);g.addColorStop(0,"#0B1A4A");g.addColorStop(.55,TI);g.addColorStop(1,"#1A0E48");x.fillStyle=g;x.fillRect(0,0,W,H);
+  const rg=x.createRadialGradient(W*.85,-40,10,W*.85,-40,700);rg.addColorStop(0,"rgba(100,70,240,.5)");rg.addColorStop(1,"rgba(100,70,240,0)");x.fillStyle=rg;x.fillRect(0,0,W,H);
+  const sr=rng(R.sp.join("")+"stars");for(let i=0;i<90;i++){x.globalAlpha=.25+sr()*.6;x.fillStyle=sr()<.15?TL:"#fff";const r=sr()<.1?2.6:1.2;x.beginPath();x.arc(sr()*W,sr()*H,r,0,7);x.fill();}x.globalAlpha=1;
+  x.textBaseline="alphabetic";x.fillStyle=TL;x.font="800 30px Manrope";x.fillText("Таро Блипа",72,104);
+  x.fillStyle="#fff";x.font="700 50px Unbounded";const qn=tWrap(x,"«"+R.q+"»",72,176,W-144,62,2);
+  const cy=176+qn*62+24,cw=286,chh=440,gap=(W-144-cw*3)/2,ims=await Promise.all(R.sp.map(i=>tImg(tSvg(i))));
+  R.sp.forEach((i,k)=>{const cx=72+k*(cw+gap);x.save();x.shadowColor="rgba(0,0,0,.55)";x.shadowBlur=40;x.shadowOffsetY=18;x.fillStyle=TPA;x.beginPath();x.roundRect(cx,cy,cw,chh,22);x.fill();x.restore();
+    x.save();if(R.rv[k]){x.translate(cx+cw/2,cy+chh/2);x.rotate(Math.PI);x.translate(-cx-cw/2,-cy-chh/2);}
+    if(ims[k])x.drawImage(ims[k],cx,cy,cw,chh);
+    const sc=cw/100;x.fillStyle=TI;x.textAlign="center";x.font=`700 ${Math.round(6*sc)}px Unbounded`;x.fillText(TROM[i],cx+50*sc,cy+13.6*sc);
+    const nm=TAROT[i][0].toUpperCase();let fs=nm.length>9?6.2:7.2;x.font=`700 ${Math.round(fs*sc)}px Unbounded`;while(x.measureText(nm).width>80*sc&&fs>4){fs-=.3;x.font=`700 ${Math.round(fs*sc)}px Unbounded`;}x.fillText(nm,cx+50*sc,cy+141.6*sc);x.restore();
+    x.textAlign="center";x.fillStyle=TL;x.font="800 26px Manrope";tWrap(x,R.kw[k],cx+cw/2,cy+chh+44,cw,30,2);});
+  x.textAlign="left";let y=cy+chh+150;
+  const col=R.lv<=1?TL:R.lv===2?TV:TP;x.fillStyle=col;x.font="700 76px Unbounded";x.fillText(TLV[R.lv],72,y);y+=58;
+  x.fillStyle="#fff";x.font="600 32px Manrope";y+=tWrap(x,R.ans,72,y,W-144,44,3)*44+20;
+  x.fillStyle=TV;x.font="800 26px Manrope";x.fillText("Совет карт",72,y);y+=40;x.fillStyle="rgba(255,255,255,.86)";x.font="600 28px Manrope";tWrap(x,R.adv,72,y,W-144,40,2);
+  x.fillStyle="rgba(255,255,255,.55)";x.font="700 24px Manrope";x.fillText("Разложено в Блипе, радаре вакансий",72,H-64);
+  x.fillStyle=TL;x.beginPath();x.arc(W-92,H-72,12,0,7);x.fill();x.strokeStyle=TL;x.lineWidth=3;x.beginPath();x.arc(W-92,H-72,26,0,7);x.stroke();
+  return new Promise(res=>c.toBlob(b=>res(b),"image/png"));}
+async function tShare(){
+  if(!mg.spread)return;const R=tReading(),btn=$("#tshare");if(btn)btn.disabled=true;
+  let blob=null;try{blob=await tPicture(R);}catch(e){blob=null;}
+  if(btn)btn.disabled=false;
+  if(tShot&&tShot.url)URL.revokeObjectURL(tShot.url);
+  tShot={R,blob,url:blob?URL.createObjectURL(blob):"",text:tShareText(R)};openSheet("tshare");}
+function renderTShare(){const t=tShot;if(!t)return sheetWrap(`<h2>Расклад для друга</h2><p class="muted">Сначала открой все три карты.</p>`);
+  const file=t.blob&&typeof File!=="undefined"?new File([t.blob],"blip-taro.png",{type:"image/png"}):null,canFile=!!(file&&navigator.canShare&&navigator.canShare({files:[file]}));
+  return sheetWrap(`<h2>Расклад для друга</h2><p class="muted">Картинка с вопросом, картами и ответом. Отправь её другу, она откроется в чате сразу, без ссылок.</p>
+  ${t.url?`<img class="tsimg" src="${t.url}" alt="Расклад: ${esc(t.R.q)}, ответ ${esc(TLV[t.R.lv])}">`:`<p class="muted">Картинку собрать не получилось, но текст можно отправить.</p>`}${t.url&&!canFile&&!dlNS?`<p class="muted small tshint">Чтобы сохранить, нажми на картинку правой кнопкой или удерживай палец.</p>`:""}
+  <div class="sbar tsbar">${canFile?`<button class="btn" id="tsgo">${li("send",18)}Отправить</button>`:""}${t.blob&&dlNS?`<button class="btn ${canFile?"ghost":""}" id="tsdl">Сохранить картинку</button>`:""}<button class="btn ghost" id="tscopy">${li("copy",18)}Скопировать текст</button><a class="btn ghost" href="https://t.me/share/url?url=${encodeURIComponent(APP_URL)}&text=${encodeURIComponent(t.text.replace("\n\nРазложить себе: "+APP_URL,""))}" target="_blank" rel="noopener">В Telegram</a></div>`,"tshare");}
 function renderCookieSheet(){return sheetWrap(`<h2>Печенька дня</h2><div class="ckpop">${cookieHTML("pop")}</div>`,"cookie");}
 /* ---------- tarot art: own cards in the spirit of an old printed deck ---------- */
 const TI="#071338",TPA="#F4EEDD",TY="#FFD166",TL="#C9F04B",TV="#B9A6FF",TP="#FF6FAE",TB="#96C8FF",TW="#FFFFFF";
@@ -263,8 +303,18 @@ const TREC=[["Не откладывай: доведи начатое до кон
  ["Не ставь всё на один вариант: параллельно откликнись ещё на две-три похожие вакансии.","Дай ситуации пару дней, а пока займись тем, что зависит от тебя: резюме и портфолио."],
  ["Найди слабое место: требования, опыт или формат. Исправь его, и расклад изменится.","Попроси коллегу свежим взглядом посмотреть резюме: ошибка может быть на виду."],
  ["Эта дверь, скорее всего, закрыта. Отпусти её и переключись на свежие вакансии из ленты.","Не трать силы на борьбу. Лучше потрать вечер на три новых сильных отклика."]];
+/* tarot x feed: after the reading, sometimes point at a fresh unopened vacancy (stored per spread, so re-renders keep it) */
+function tarotJob(sp,lv){
+  if(mg.tjob===undefined){
+    const r=rng(sp.join("-")+(mg.rev||[]).map(Number).join("")+today())(),chance=lv<=1?.7:lv===2?.5:.35;
+    const pool=myJobs().filter(j=>visible(j)&&!isClosed(j)&&effStatus(j)==="Новая"&&!mark(j).seen).sort((a,b)=>({"Высокое":0,"Среднее":1}[a.m]??2)-({"Высокое":0,"Среднее":1}[b.m]??2)||(b.add||"").localeCompare(a.add||""));
+    mg.tjob=r<chance&&pool.length?pool[Math.floor(r*997)%Math.min(3,pool.length)].key:"";
+  }
+  return mg.tjob?myJobs().find(j=>j.key===mg.tjob)||null:null;}
+function tarotJobHTML(j,lv){if(!j)return "";const where=j.countries.slice(0,2).join(", ")||(j.t.remote?"Удалёнка":"");
+  return `<button class="tjob" data-open="${j.key}"><span class="tjl">${li("sparkles",16)}${lv<=1?"Карты указывают на вакансию":lv===2?"Пока неясно, но присмотрись к этой":"Карты советуют смотреть сюда"}</span><b>${esc(j.role)}</b><span class="tjm">${cw(j.c,where)}</span><span class="tjgo">Посмотреть ${li("arrow",16)}</span></button>`;}
 function tAskNow(){const qi=$("#tqin"),qt=qi?qi.value.trim():"";if(qt){mg.tq=-1;mg.tqText=qt;mg.tAsk={q:qt,k:-1};}else{if(!(mg.tq>=0))mg.tq=0;mg.tqText="";mg.tAsk={q:TQ[mg.tq][0],k:mg.tq};}}
-function tShuffle(){const d=[...TAROT.keys()];for(let i=d.length-1;i>0;i--){const k=Math.floor(Math.random()*(i+1));[d[i],d[k]]=[d[k],d[i]];}mg.spread=d.slice(0,3);mg.rev=[0,1,2].map(()=>Math.random()<.4);mg.open=[false,false,false];}
+function tShuffle(){const d=[...TAROT.keys()];for(let i=d.length-1;i>0;i--){const k=Math.floor(Math.random()*(i+1));[d[i],d[k]]=[d[k],d[i]];}mg.spread=d.slice(0,3);mg.rev=[0,1,2].map(()=>Math.random()<.4);mg.open=[false,false,false];mg.tjob=undefined;}
 const tLocked=()=>!!mg.spread&&(mg.open||[]).some(Boolean)&&![0,1,2].every(k=>mg.open[k]);
 function flipTarot(ks){if(mg.busy)return;if(!mg.spread)tShuffle();if(!mg.open.some(Boolean))tAskNow();ks=ks.filter(k=>!mg.open[k]);if(!ks.length)return;ks.forEach(k=>mg.open[k]=true);const all=[0,1,2].every(k=>mg.open[k]),anim=!reducedMo();mg.flipNow=anim?ks:null;mg.justDone=all&&anim?+(.85+(ks.length-1)*.28).toFixed(2):0;render();mg.flipNow=null;mg.justDone=0;if(anim)requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelectorAll(".tcard[data-flip]").forEach(c=>c.classList.add("open"))));}
 
@@ -327,10 +377,12 @@ function smooth(fn,after){if(document.startViewTransition&&!reducedMo()){try{con
 function vtCards(){const d=$("#deck");let els;if(d){els=[d.querySelector(".dcard.top"),...[...d.querySelectorAll(".dcard:not(.top)")].reverse()].filter(Boolean);while(els.length<6){const g=document.createElement("i");g.className="dghost";d.appendChild(g);els.push(g);}}else els=[...document.querySelectorAll(".fmain .card[data-open]")].filter(c=>{const r=c.getBoundingClientRect();return r.bottom>60&&r.top<innerHeight-40;}).slice(0,6);els.forEach((e,k)=>e.style.viewTransitionName="vc"+k);}
 function vtClear(){document.querySelectorAll(".dghost").forEach(x=>x.remove());for(let k=0;k<6;k++)document.querySelectorAll(`[style*="vc${k}"]`).forEach(x=>x.style.viewTransitionName="");}
 function revealDeck(){if(tab!=="found"||st.layout!=="swipe"||innerWidth<1000)return;const h=$(".swhint");if(!h)return;const r=h.getBoundingClientRect(),lim=innerHeight-104;if(r.bottom>lim)scrollBy({top:r.bottom-lim,behavior:reducedMo()?"auto":"smooth"});}
+/* знак гороскопа: свой, а пока не выбран, знак текущего сезона (экрана «Выбери знак» нет, Катерина 09.12) */
+function zSign(p=P()){if(p.zodiac&&SIGNS.includes(p.zodiac))return p.zodiac;const d=new Date(),md=(d.getMonth()+1)*100+d.getDate(),S=[[120,10],[219,11],[321,0],[420,1],[521,2],[621,3],[723,4],[823,5],[923,6],[1023,7],[1122,8],[1222,9]];let k=9;for(const [m,i] of S)if(md>=m)k=i;return SIGNS[k];}
 function renderMagic(){
   const p=P();
   const sp=mg.spread,op=mg.open||[],allOpen=!!sp&&[0,1,2].every(k=>op[k]),tl=tLocked(),ask=tl||allOpen?mg.tAsk||{q:TQ[0][0],k:0}:{q:mg.tq===-1&&mg.tqText?mg.tqText:TQ[mg.tq>=0?mg.tq:0][0]},lv=allOpen?tarotLevel(sp,mg.rev):2,jd=mg.justDone;
-  const sign=p.zodiac||"",si=SIGNS.indexOf(sign),rn=((p.roles||[])[0]||p.role||"твоя работа").replace(/^(senior|lead|head of|junior|middle)\s+/i,"");
+  const sign=zSign(p),si=SIGNS.indexOf(sign),rn=((p.roles||[])[0]||p.role||"твоя работа").replace(/^(senior|lead|head of|junior|middle)\s+/i,"");
   const rr=rng(sign+rn+today()),pct=sign?62+Math.floor(rng(sign+today()+"pct")()*36):0,bars=["Дедлайны","Созвоны","Команда","Удача"].map(x=>[x,35+Math.floor(rr()*65)]);
   const horo=sign?HORO[Math.floor(rng(sign+today())()*HORO.length)]:"",adv=sign?ADVICE[Math.floor(rng(sign+today()+"adv")()*ADVICE.length)]:"";
   const lr=rng(sign+today()+"luck"),lh=9+Math.floor(lr()*9),lm=["05","10","15","20","25","30","40","45","50","55"][Math.floor(lr()*10)],lc=LUCKC[Math.floor(lr()*LUCKC.length)];
@@ -343,8 +395,8 @@ function renderMagic(){
     <label class="tqf"><input id="tqin" type="text" maxlength="80" autocomplete="off" placeholder="Или задай свой вопрос" value="${esc(mg.tqText||"")}" aria-label="Свой вопрос" ${tl?"readonly":""}></label>
     <div class="tside"><div class="tspread ${mg.deal?"deal":""}">${(sp||[0,1,2]).map((i,k)=>tcard(i,k,!!sp)).join("")}</div>${allOpen?"":(n=>`<div class="thint"><span>${n===3?"Нажми на карту, чтобы открыть":n===2?"Ещё 2 карты, и будет ответ":"Осталась 1 карта"}</span><button class="btn ghost sm" id="topen">${n===3?"Открыть все":n===2?"Открыть остальные":"Открыть последнюю"}</button></div>`)(3-[0,1,2].filter(k=>op[k]&&sp).length)}</div>
     ${allOpen?`<div class="tverdict v${lv} ${jd?"late":""}" ${jd?`style="animation-delay:${jd}s"`:""}><small>${esc(ask.q)}</small><b>${TLV[lv]}</b><p>${esc(ask.k>=0?TQ[ask.k][1][lv]:TGEN[lv])}</p></div>
-    <div class="tadv ${jd?"late":""}" ${jd?`style="animation-delay:${(jd+.15).toFixed(2)}s"`:""}><small>Совет карт</small><p>${esc(TREC[lv][(sp[0]+sp[1]+sp[2])%2])}</p></div>`:`<div class="tverdict wait"><small>${esc(ask.q)}</small><p>${tl?"Ответ появится после третьей карты. Вопрос можно сменить потом.":"Здесь появится ответ карт"}</p></div>`}
-    ${allOpen?`<div class="row"><button class="btn" id="tarot" ${mg.busy?"disabled":""}>Разложить заново</button></div>`:""}</section>
+    <div class="tadv ${jd?"late":""}" ${jd?`style="animation-delay:${(jd+.15).toFixed(2)}s"`:""}><small>Совет карт</small><p>${esc(TREC[lv][(sp[0]+sp[1]+sp[2])%2])}</p></div>${(j=>j?`<div class="tjw ${jd?"late":""}" ${jd?`style="animation-delay:${(jd+.3).toFixed(2)}s"`:""}>${tarotJobHTML(j,lv)}</div>`:"")(tarotJob(sp,lv))}`:`<div class="tverdict wait"><small>${esc(ask.q)}</small><p>${tl?"Ответ появится после третьей карты. Вопрос можно сменить потом.":"Здесь появится ответ карт"}</p></div>`}
+    ${allOpen?`<div class="row"><button class="btn" id="tarot" ${mg.busy?"disabled":""}>Разложить заново</button><button class="btn ghost" id="tshare">${li("send",18)}Поделиться</button></div>`:""}</section>
   <section class="mcard zod"><div class="mh"><div><b>Гороскоп</b><span>Работа, деньги и силы по знаку</span></div></div>
     ${sign?`<div class="zsel"><button class="zarr" data-zstep="-1" aria-label="Предыдущий знак">${ZCH(-1)}</button><button class="zcur" data-zchg aria-expanded="${mg.zpick}" aria-haspopup="true"><span class="zg">${SIGNG[si]}</span><span class="zn"><b>${esc(sign)}</b><small>${SIGND[si]}</small></span><i class="zdd">${ZCH(0)}</i></button><button class="zarr" data-zstep="1" aria-label="Следующий знак">${ZCH(1)}</button>${mg.zpick?`<div class="zpop ${mg.zpin?"in":""}" role="group" aria-label="Знак">${SIGNS.map((x,k)=>`<button data-zs="${x}" aria-pressed="${sign===x}"><i>${SIGNG[k]}</i>${x}</button>`).join("")}</div>`:""}</div>
     <div class="seg ztabs" role="group" aria-label="Период"><i class="zind" style="--i:${zi}"></i>${[["day","Сегодня"],["week","Неделя"],["month","Месяц"]].map(([k,l])=>`<button data-zt="${k}" aria-pressed="${zt===k}">${l}</button>`).join("")}</div>

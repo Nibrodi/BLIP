@@ -47,7 +47,7 @@ function deckHTML(list){
   <div class="swhint"><span class="swk"><kbd>←</kbd>не моё</span><span class="swc"><b>${deck.length}</b>в колоде</span><span class="swk">хочу<kbd>→</kbd></span></div></div>`;
 }
 function commitSwipe(dir){
-  const c=$(".dcard.top");if(!c)return;const key=c.dataset.key;try{navigator.vibrate&&navigator.vibrate(10);}catch(e){}
+  const c=$(".dcard.top:not(.gone)");if(!c)return;c.classList.add("gone");const key=c.dataset.key;haptic("light");
   c.style.transition="transform .28s ease, opacity .28s";c.style.transform=`translateX(${dir==="right"?140:-140}%) rotate(${dir==="right"?18:-18}deg)`;c.style.opacity="0";
   setTimeout(()=>{if(dir==="right"){lastSwipe={key,prev:{...(marks()[key]||{})}};saveMark(key,{fav:true});toast("В избранном");}else hideJob(key,"");},230);
 }

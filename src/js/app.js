@@ -11,7 +11,7 @@ function fRender(){
 }
 function render(){
   const p=P(),e=economy();
-  {const r=runState();document.body.classList.toggle("rseek",scanning||!!(r&&r.on));}
+  {document.body.classList.toggle("rseek",scanning||radars(p).some(r=>radarSearching(r,p)));}
   $("#coinsN").textContent=e.coins;
   $("#meAv").innerHTML=faceSVG(faceSeed(p),32);$("#meAv").className="av fc";
   $("#meName").textContent=acc==="test"?"Тестовый":"Личный";
@@ -32,10 +32,14 @@ function render(){
   checkAch();
 }
 
-function switchAcc(a){if(a===acc)return;acc=a;saveUI();closeSheet();qResults=null;busy="";onbStep=0;render();renderOnb();toast(a==="test"?"Тестовый аккаунт":"Личный аккаунт");}
+function switchAcc(a){if(a===acc)return;acc=a;saveUI();closeSheet();qResults=null;busy="";onbStep=0;onbRadar=false;{const p=P();if(p.onboarded&&p.onbPend&&radars(p).some(r=>r.id===p.onbPend)){if(p.ar!==p.onbPend)useRadar(p.onbPend);onbRadar=true;}}render();renderOnb();toast(a==="test"?"Тестовый аккаунт":"Личный аккаунт");}
 
 async function saveMark(k,patch){
-  const a=acc,m=marksBy[a];m[k]={...(m[k]||{}),...patch,t:Date.now()};render();
+  const a=acc,m=marksBy[a],now=Date.now(),was=m[k]||{},s=patch.status,ts={};
+  if(s&&APPLIED.includes(s)&&!was.appAt)ts.appAt=now;
+  if((s==="Собеседование"||s==="Оффер")&&!was.intAt)ts.intAt=now;
+  if(s==="Оффер"&&!was.offAt)ts.offAt=now;
+  m[k]={...was,...patch,...ts,t:now};render();
   const col=a==="personal"?"marks":"marks_test";
   if(db){try{await db.collection(col).doc(k).set(m[k]);const el=$("#saved");if(el)el.textContent="Сохранено";}catch(e){const el=$("#saved");if(el)el.textContent="Не сохранилось";}}
   else{try{localStorage.setItem(a==="personal"?"jr-marks":"jr-marks-test",JSON.stringify(m));}catch(e){}}

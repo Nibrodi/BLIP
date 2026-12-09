@@ -2,6 +2,7 @@
 function resumeForm(){
   const p=P();
   return `<label class="drop" id="drop"><input type="file" id="cv" accept=".pdf,.docx,.txt,.md,.rtf,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain"><b>${p.resume?"Заменить резюме":"Загрузить резюме"}</b><span class="small muted">PDF, Word или текстовый файл</span>${p.resume?`<div class="ok small" style="margin-top:6px">${esc(p.resume.name)}, ${plural(p.resume.text.length,"символ","символа","символов")}</div>`:""}</label>
+  <details class="cvpaste"><summary>Нет файла? Вставь текст резюме</summary><textarea class="f" id="cvtext" rows="6" maxlength="20000" placeholder="Скопируй текст резюме из LinkedIn, hh.ru или документа"></textarea></details>
   <label class="l" for="pf">Ссылка на портфолио</label><input class="f" id="pf" type="url" inputmode="url" placeholder="https://behance.net/…" value="${esc(p.portfolio)}">
   <label class="drop" style="margin-top:10px;padding:14px"><input type="file" id="pffile" accept=".pdf,application/pdf"><b style="font-size:15px">${p.portfolioText?"Портфолио PDF загружено, заменить":"Или PDF портфолио"}</b></label>
   <div class="msg" id="cvmsg"></div>`;
