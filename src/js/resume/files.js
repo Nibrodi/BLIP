@@ -46,7 +46,7 @@ async function onFile(input,kind){
     if(kind==="cv"){p.resume={name:file.name,text:text.slice(0,20000)};p.feedback=null;}
     else p.portfolioText=text.slice(0,8000);
     saveProf();checkAch();
-    if(sheet)renderSheet();if(!p.onboarded)renderOnb();
+    if(sheet)renderSheet();if(!p.onboarded||onbRadar)renderOnb();
     const m2=$("#cvmsg");if(m2)m2.textContent=kind==="cv"?"Резюме прочитано":"Портфолио прочитано";
   }catch(e){const m2=$("#cvmsg");if(m2)m2.textContent=(e&&e.message)||"Не получилось прочитать файл";}
   render();

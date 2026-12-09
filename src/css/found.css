@@ -165,3 +165,65 @@
 .mt i.on{opacity:1}
 .btip .bm .mt{display:inline-flex;margin:0;overflow:visible;color:var(--navy)!important}
 .fhero .fic{background:rgba(255,255,255,.14);color:#fff}
+.fhero{border-radius:28px}
+.card{border-radius:26px}.card .cov{border-radius:18px}
+.search input{color:#fff}.search input::placeholder{color:rgba(255,255,255,.72);opacity:1}
+/* Found digest */
+.fhero{padding:24px 26px 22px}
+.fhtop{display:flex;align-items:flex-start;justify-content:space-between;gap:10px 18px;flex-wrap:wrap;position:relative;z-index:1}
+.fhero .fhtop h2{font:700 34px/1.05 Unbounded,sans-serif;letter-spacing:-.03em;padding-right:0;margin:0;color:#fff}
+.fhtop h2 span{color:var(--lime)}
+.fhero .fhtop .sync{margin-top:6px;font-size:12.5px}
+.fhs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:20px;position:relative;z-index:1;max-width:760px}
+.fst{display:grid;gap:3px;justify-items:start;text-align:left;border:0;cursor:pointer;border-radius:18px;padding:12px 14px;background:rgba(255,255,255,.1);color:#fff;transition:background .15s}
+.fst:hover{background:rgba(255,255,255,.17)}
+.fst b{font:700 24px/1.1 Unbounded,sans-serif;letter-spacing:-.02em}
+.fst span{font-size:13px;font-weight:600;opacity:.82}
+.fst.hot{background:var(--lime);color:var(--navy)}
+.fst.unc b{color:#FFB8D6}
+.fst[aria-pressed=true]{box-shadow:inset 0 0 0 2px #fff}
+.fst.hot[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--navy)}
+.fhero .bart{color:rgba(255,255,255,.12);right:-14px;bottom:-46px;width:210px;height:210px}
+.fhead.compact .fhero>.fhtop{display:flex}
+.fhead.compact .fhs,.fhead.compact .fhero .bart,.fhead.compact .fhero .sync{display:none}
+.fhead.compact .fhero .fhtop h2{font-size:20px}
+@media(max-width:600px){.fhs{grid-template-columns:repeat(2,minmax(0,1fr))}.fhero .fhtop h2{font-size:28px}.fhero{padding:20px 18px}.fhero .bart{width:150px;height:150px}}
+/* feed by day */
+.dayh{display:flex;align-items:center;gap:8px;font:700 18px Unbounded,sans-serif;letter-spacing:-.02em;margin:24px 0 0}
+.dayh span{font:800 12.5px Manrope,sans-serif;color:var(--mute);background:rgba(255,255,255,.07);border-radius:999px;padding:3px 9px}
+.dayg .grid{padding-block:14px 6px}
+.fmain>.dayg:last-child .grid{padding-bottom:40px}
+/* not opened after a day */
+article.unseen .card{box-shadow:inset 0 0 0 1.5px rgba(255,111,174,.75),0 0 0 4px rgba(255,111,174,.12)}
+.pill.un{background:var(--pink);color:var(--navy);white-space:normal;line-height:1.2}
+/* filters panel */
+.fp{display:grid;gap:20px}
+.fph{display:flex;align-items:center;justify-content:space-between;padding:0 10px}
+.fph b{font:700 18px Unbounded,sans-serif;letter-spacing:-.02em}
+.fg{display:grid;gap:2px}
+.fg h4{font-size:11.5px;font-weight:800;color:var(--mute);text-transform:uppercase;letter-spacing:.07em;margin:0 0 6px;padding:0 10px}
+.fopt{display:flex;align-items:center;gap:10px;width:100%;border:0;background:none;color:#fff;text-align:left;padding:8px 10px;border-radius:12px;font-size:14.5px;font-weight:600;cursor:pointer}
+.fopt:hover{background:rgba(255,255,255,.06)}
+.fopt>i{width:18px;height:18px;flex:none;border:1.5px solid rgba(255,255,255,.34);border-radius:50%;display:grid;place-items:center}
+.fopt.cb>i{border-radius:6px}
+.fopt[aria-pressed=true]{background:rgba(201,240,75,.1)}
+.fopt[aria-pressed=true]>i{border-color:var(--lime);background:var(--lime)}
+.fopt.rd[aria-pressed=true]>i::after{content:"";width:7px;height:7px;border-radius:50%;background:var(--navy)}
+.fopt.cb[aria-pressed=true]>i::after{content:"";width:9px;height:5px;margin-top:-2px;border:2px solid var(--navy);border-top:0;border-right:0;transform:rotate(-45deg)}
+.fopt>span{flex:1;display:inline-flex;align-items:center;justify-content:flex-start;text-align:left;gap:7px;min-width:0}
+.fopt>small{color:var(--mute);font-size:12.5px;font-weight:700}
+.fmore{margin:4px 10px 0;justify-self:start}
+.fg.arc .fopt{font-size:13.5px}
+.sheet .fph{display:none}.sheet .fp{margin-top:16px}
+.fhero .bart .bd{fill:var(--lime);opacity:.85}
+.fside{display:none}
+@media(min-width:1000px){
+  .flay{display:grid;grid-template-columns:240px minmax(0,1fr);gap:32px;align-items:start}
+  .flay.noside{display:block}
+  .fside{display:block;position:sticky;top:206px;max-height:calc(100dvh - 300px);overflow-y:auto;padding:22px 0 24px;margin-left:-10px}
+  .fmain{min-width:0}
+  .bar .fbtn{display:none}}
+.fhead .rtabs{margin-bottom:12px}
+
+/* speed: cards below the screen are not laid out or painted until you scroll to them; the margin keeps the hover lift and glow visible */
+.grid>article{content-visibility:auto;contain-intrinsic-size:auto 300px;overflow-clip-margin:14px}

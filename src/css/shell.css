@@ -64,3 +64,12 @@
 @keyframes inr{from{opacity:0;transform:translateX(18px)}}
 @keyframes inl{from{opacity:0;transform:translateX(-18px)}}
 @media(prefers-reduced-motion:reduce){.tabind{transition:none}#main.in-r,#main.in-l{animation:none}}
+.tab[aria-pressed=true] .bd{fill:#fff}.tab[aria-pressed=true] .bd{fill:var(--navy)}
+/* ---- third tab ---- */
+.tabs{width:min(480px,calc(100% - 32px))}
+.tabs .in{grid-template-columns:1fr 1fr 1fr}
+.tabind{width:calc((100% - 12px)/3)}
+.tabs[data-t=found] .tabind{transform:translateX(calc(100% + 6px))}
+.tabs[data-t=magic] .tabind{transform:translateX(calc(200% + 12px))}
+.tab{gap:7px;font-size:15px}
+@media(max-width:420px){.tab .uic{display:none}.tab{font-size:14px}}
