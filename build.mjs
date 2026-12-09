@@ -42,7 +42,7 @@ export function build() {
 // Пустой реквизит показывается на странице жёлтой пометкой, пока его не заполнят.
 const LEGAL_LABELS = {
   operator: "ФИО или название", operator_form: "самозанятая / ИП / ООО", inn: "ИНН", ogrn: "ОГРНИП или ОГРН",
-  address: "адрес", email: "почта поддержки", domain: "домен", bot: "@бот", ai_provider: "какая нейросеть",
+  address: "адрес", email: "почта поддержки", domain: "домен", bot: "@бот",
   hosting: "хостинг в РФ", edition: "дата редакции", age: "возраст",
 };
 export function buildLegal() {
@@ -58,7 +58,7 @@ export function buildLegal() {
   v.bot = bot ? v.bot_link : todo("bot");
   v.domain = d.domain ? `<a href="https://${esc(d.domain)}">${esc(d.domain)}</a>` : todo("domain");
   v.operator_line = `© ${new Date().getFullYear()} ${v.operator_form} ${v.operator}, ИНН ${v.inn}`;
-  const missing = ["operator", "operator_form", "inn", "address", "email", "domain", "bot", "ai_provider", "hosting"].filter((k) => !d[k]);
+  const missing = ["operator", "operator_form", "inn", "address", "email", "domain", "bot", "hosting"].filter((k) => !d[k]);
   v.draft = missing.length ? `<p class="draft">Черновик: не заполнены реквизиты (${missing.map((k) => LEGAL_LABELS[k]).join(", ")}). Перед публикацией покажите документы юристу.</p>` : "";
   const fill = (t) => t.replace(/\{\{(\w+)\}\}/g, (m, k) => (k in v ? v[k] : m));
   const layout = read("legal/_layout.html");
