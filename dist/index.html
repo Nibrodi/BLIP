@@ -2086,8 +2086,8 @@ small.sfree{margin-left:6px;padding:2px 8px;border-radius:999px;background:rgba(
 }
 @media(max-width:600px){.meta .role{font-size:15px;line-height:1.3}}
 @media(min-width:641px){.jgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-/* Адаптив (08.12): телефон в Telegram главный (высота экрана, вырезы, клавиатура, палец), веб с табами в шапке, пасхалки. Идёт самым последним */
-/* ==== adaptive (2026-12-08): phone first, Telegram viewport and safe areas, keyboard, thumb zone; web gets tabs in the header ==== */
+/* Адаптив (08.12): телефон в Telegram главный (высота экрана, вырезы, клавиатура, палец), веб, пасхалки. Идёт самым последним */
+/* ==== adaptive (2026-12-08): phone first, Telegram viewport and safe areas, keyboard, thumb zone; on the web the bar stays at the bottom ==== */
 /* --vh real visible height (minus keyboard), --vhs stable height, --sat/--sab safe areas incl. Telegram fullscreen, --tabh room the bottom bar takes */
 :root{--vh:100dvh;--vhs:100svh;--sat:max(env(safe-area-inset-top,0px),var(--tg-top,0px));--sab:max(env(safe-area-inset-bottom,0px),var(--tg-bottom,0px));--hdr:68px;--tabh:calc(90px + var(--sab))}
 @media(max-width:600px){:root{--hdr:56px}}
@@ -2200,22 +2200,10 @@ body.kb #layer .sheet{max-height:calc(var(--vh) - var(--sat) - 16px);top:calc(va
   .hero .cta{margin-top:22px}
 }
 
-/* ---------- web: tabs live in the header, nothing floats over the content ---------- */
-@media(min-width:1024px) and (min-height:600px) and (pointer:fine){
-  :root{--tabh:0px}
-  body{padding-bottom:48px}
-  .tabs{position:fixed;top:calc(var(--sat) + (var(--hdr) - 52px)/2);bottom:auto;left:50%;transform:translateX(-50%);width:468px;padding:5px;background:var(--card);border:0;box-shadow:inset 0 0 0 1px var(--line);backdrop-filter:none;z-index:9}
-  .tab{height:42px;font-size:15px;gap:7px}
-  .toast{bottom:28px}
-  .fcook{bottom:32px}
-  .uni{bottom:0}
-  .rbar{bottom:24px}
-  body.rt .rright{padding-bottom:40px}
-  body.rt .rleft{padding-bottom:24px}
-}
-@media(min-width:1024px) and (min-height:680px) and (pointer:fine){
-  body.rt .rgrid{--off:392px}
-  body.rt .rgrid.has-task{--off:508px}
+/* ---------- web: the tab bar stays at the bottom, as on the phone; the radar card ends above it ---------- */
+@media(min-width:900px) and (min-height:680px){
+  body.rt .rgrid{--off:456px}
+  body.rt .rgrid.has-task{--off:572px}
 }
 /* wide screens: a bit more air, cards don't stretch forever */
 @media(min-width:1440px){.wrap{max-width:1280px}}
