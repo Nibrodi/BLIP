@@ -890,3 +890,28 @@ small.sfree{margin-left:6px;padding:2px 8px;border-radius:999px;background:rgba(
 .sd-retro .floor{left:-20%;right:-20%;top:58%;bottom:0;perspective:220px;perspective-origin:50% 0}
 .sd-retro .gr{inset:0;transform:rotateX(62deg);transform-origin:50% 0;background:repeating-linear-gradient(90deg,rgba(255,79,216,.55) 0 1.5px,transparent 1.5px 40px),repeating-linear-gradient(180deg,rgba(255,79,216,.6) 0 1.5px,transparent 1.5px 28px);background-size:100% 100%,100% 56px;animation:rgrid 2.4s linear infinite}
 @keyframes rgrid{from{background-position:0 0,0 0}to{background-position:0 0,0 56px}}
+
+/* ==== patch55: skin backgrounds are Катерина's pictures (09.12), slowly drifting; beam trail per skin ==== */
+.sdeco .bgi{inset:-8%;background-position:center;background-size:cover;background-repeat:no-repeat;will-change:transform;animation:kb 36s ease-in-out infinite alternate}
+@keyframes kb{from{transform:scale(1) translate(0,0)}to{transform:scale(1.12) translate(-2.5%,2%)}}
+.sd-rbw .bgi{animation:kb 36s ease-in-out infinite alternate,hue 50s linear infinite}
+@keyframes hue{to{filter:hue-rotate(360deg)}}
+.sd-gls .bgi{animation-direction:alternate-reverse}
+.sd-grad .a3{opacity:.2}
+.sd-cyb .cont{stroke:rgba(255,150,255,.22)}
+.radar.pink{--d1:#FFE45C;--d2:#fff;--d3:rgba(255,255,255,.65);--bs:200deg}
+.radar.pink .rcap{background:#2A1060}
+.radar.rainbow{--bs:250deg}
+.radar.retro{--rl:rgba(255,120,230,.34);--d1:#FFD166;--d2:#5CE1E6;--d3:rgba(255,255,255,.7);--bs:150deg;--rft:rgba(92,225,230,.3)}
+.radar.retro .zones{opacity:.5}
+.radar.city{--bs:190deg;--rft:rgba(255,228,92,.34)}
+.radar.city .zones{opacity:.45}
+.radar.cyber{--bs:300deg;--rft:rgba(230,255,58,.3)}
+.radar.glass{--bs:200deg;--rft:rgba(201,240,75,.26)}
+.radar.gradient{--bs:220deg}
+.radar.neon{--bs:280deg;--rft:rgba(57,255,136,.3)}
+.sd-city .sun{top:4%;height:46%;opacity:.7}
+.sd-city .shim{left:50%;height:2px;border-radius:2px;background:#FFE3A6;opacity:.6;animation:sln 4s ease-in-out infinite}
+.sd-city .s1{top:72%;width:30%;margin-left:-15%}.sd-city .s2{top:78%;width:20%;margin-left:-10%}.sd-city .s3{top:84%;width:12%;margin-left:-6%}
+.sd-retro .hz{left:-10%;right:-10%;top:52%;height:10%;background:radial-gradient(ellipse at 50% 50%,rgba(255,79,216,.55),rgba(255,79,216,0) 70%);animation:sglow 5s ease-in-out infinite}
+.sd-retro .ray{left:50%;top:-10%;width:60%;height:70%;margin-left:-30%;background:radial-gradient(ellipse at 50% 60%,rgba(255,209,102,.28),rgba(255,140,120,0) 70%);animation:sglow 6s ease-in-out infinite}

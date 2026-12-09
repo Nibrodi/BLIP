@@ -1,6 +1,6 @@
 // Сборка Блипа: склеивает зоны из src/ в один файл dist/index.html (его и публикуем как артефакт).
 // Запуск: node build.mjs        Следить за правками: node build.mjs --watch
-import { readFileSync, writeFileSync, mkdirSync, copyFileSync, watch } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync, copyFileSync, readdirSync, watch } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -34,6 +34,9 @@ export function build() {
   mkdirSync(join(ROOT, "dist"), { recursive: true });
   writeFileSync(join(ROOT, "dist/index.html"), html);
   copyFileSync(join(ROOT, "data/jobs.json"), join(ROOT, "dist/jobs.json"));
+  // картинки скинов: src/img → dist/img (публикуются файлами img/sk-*.webp рядом с index.html)
+  mkdirSync(join(ROOT, "dist/img"), { recursive: true });
+  for (const f of readdirSync(join(SRC, "img"))) copyFileSync(join(SRC, "img", f), join(ROOT, "dist/img", f));
   console.log(`dist/index.html собран: ${(html.length / 1024).toFixed(1)} КБ`);
 }
 
