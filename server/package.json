@@ -1,0 +1,26 @@
+{
+  "name": "blip-server",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Сервер Блипа: общий каталог вакансий, подбор под радары, монеты, вход через Telegram",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node src/main.js",
+    "migrate": "node tools/migrate.mjs",
+    "test": "node --test --test-concurrency=1 \"test/*.test.js\"",
+    "import-esco": "node tools/import-esco.mjs",
+    "tune": "node tools/tune-weights.mjs"
+  },
+  "dependencies": {
+    "pg": "^8.13.1"
+  },
+  "optionalDependencies": {
+    "@anthropic-ai/sdk": "^1.18.0"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.3.0"
+  }
+}

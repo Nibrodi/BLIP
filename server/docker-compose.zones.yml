@@ -1,0 +1,43 @@
+# Две зоны на одной машине — чтобы проверить мост перед настоящим развёртыванием.
+# В жизни api с базой стоит в России, collector с базой за рубежом, и у каждого свой .env.
+#   docker compose -f docker-compose.zones.yml up --build
+services:
+  db-ru:
+    image: postgres:16-alpine
+    environment: { POSTGRES_DB: blip, POSTGRES_USER: blip, POSTGRES_PASSWORD: blip-ru }
+    volumes: [ "pg-ru:/var/lib/postgresql/data" ]
+    healthcheck: { test: [ "CMD-SHELL", "pg_isready -U blip -d blip" ], interval: 5s, retries: 10 }
+
+  db-abroad:
+    image: postgres:16-alpine
+    environment: { POSTGRES_DB: blip, POSTGRES_USER: blip, POSTGRES_PASSWORD: blip-abroad }
+    volumes: [ "pg-abroad:/var/lib/postgresql/data" ]
+    healthcheck: { test: [ "CMD-SHELL", "pg_isready -U blip -d blip" ], interval: 5s, retries: 10 }
+
+  # Сборщик: открытые вакансии и вызовы зарубежной нейросети. Данных людей здесь нет.
+  collector:
+    build: .
+    env_file: .env
+    environment:
+      SERVER_ROLE: collector
+      LAUNCH_REGION: ru
+      AI_PROVIDER: anthropic
+      DATABASE_URL: postgres://blip:blip-abroad@db-abroad:5432/blip
+    depends_on: { db-abroad: { condition: service_healthy } }
+
+  # Приложение: пользователи, радары, монеты, резюме. Каталог забирает у сборщика.
+  api:
+    build: .
+    env_file: .env
+    environment:
+      SERVER_ROLE: api
+      LAUNCH_REGION: ru
+      AI_PROVIDER: anthropic
+      DATABASE_URL: postgres://blip:blip-ru@db-ru:5432/blip
+      COLLECTOR_URL: http://collector:8080
+    depends_on: { db-ru: { condition: service_healthy }, collector: { condition: service_started } }
+    ports: [ "8080:8080" ]
+
+volumes:
+  pg-ru:
+  pg-abroad:
