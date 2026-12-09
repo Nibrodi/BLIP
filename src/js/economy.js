@@ -21,7 +21,7 @@ function economy(a=acc){
   const xp=s.applied*10+s.interviews*30+s.offers*100+s.friends*50+Math.min(s.dead,20)*3+unlocked.reduce((t,x)=>t+x[4],0);
   let li=0;LEVELS.forEach((l,i)=>{if(xp>=l[0])li=i;});
   const next=LEVELS[li+1];
-  return {s,unlocked,xp,coins:Math.max(0,xp+(GIFT[a]||0)-(p.spent||0)),level:LEVELS[li][1],li,from:LEVELS[li][0],to:next?next[0]:null};
+  return {s,unlocked,xp,coins:Math.max(0,xp+(GIFT[a]||0)+(p.giftCoins||0)-(p.spent||0)),level:LEVELS[li][1],li,from:LEVELS[li][0],to:next?next[0]:null};
 }
 function checkAch(){
   const p=P(),e=economy(),ids=e.unlocked.map(x=>x[0]);

@@ -158,7 +158,7 @@
 
 /* motion: soft radar beam, scan rings on transform only, sliding tab pill */
 .radar .sweep{display:none}
-.beam{position:absolute;top:3.5%;left:3.5%;width:93%;height:93%;border-radius:50%;overflow:hidden;pointer-events:none;z-index:0;background:rgba(0,0,0,0);background:conic-gradient(from 0deg,rgba(0,0,0,0) 0deg,rgba(0,0,0,0) 230deg,var(--rft) 352deg,var(--rs) 358.6deg,rgba(0,0,0,0) 360deg);-webkit-animation:beam 8s linear infinite;animation:beam 8s linear infinite;will-change:transform;-webkit-transform:rotate(0deg);transform:rotate(0deg)}
+.beam{position:absolute;top:3.5%;left:3.5%;width:93%;height:93%;border-radius:50%;overflow:hidden;pointer-events:none;z-index:0;background:rgba(0,0,0,0);background:conic-gradient(from 0deg,rgba(0,0,0,0) 0deg,rgba(0,0,0,0) var(--bs,230deg),var(--rft) 352deg,var(--rs) 358.6deg,rgba(0,0,0,0) 360deg);-webkit-animation:beam 8s linear infinite;animation:beam 8s linear infinite;will-change:transform;-webkit-transform:rotate(0deg);transform:rotate(0deg)}
 @-webkit-keyframes beam{from{-webkit-transform:rotate(0deg)}to{-webkit-transform:rotate(360deg)}}
 .radar{--rft:rgba(150,200,255,.26)}.radar.neon{--rft:rgba(0,255,156,.24)}.radar.sonar{--rft:rgba(127,209,255,.26)}.radar.pink{--rft:rgba(255,255,255,.32)}
 @keyframes beam{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
