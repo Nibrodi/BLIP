@@ -9,18 +9,20 @@ export const STATUS_RU = { new: 'Новая', applied: 'Откликнулась
 const FROM_RU = Object.fromEntries(Object.entries(STATUS_RU).map(([k, v]) => [v, k]));
 
 export async function feed(db, cfg, userId, radarId, { archived = false, limit = 100 } = {}) {
-  const own = await db.query(`SELECT 1 FROM radars WHERE id=$1 AND user_id=$2 AND state <> 'deleted'`, [radarId, userId]);
+  const own = await db.query(`SELECT personalized FROM radars WHERE id=$1 AND user_id=$2 AND state <> 'deleted'`, [radarId, userId]);
   if (!own.rows[0]) throw notFound('Радар не найден');
+  const personalized = own.rows[0].personalized !== false;
   /* Живая лента: найдено за 3 дня, или в избранном, или с откликом. Остальное — архив. */
   const live = `(m.fav OR m.status <> 'new' OR m.found_at > now() - $3::interval) AND j.closed_at IS NULL AND m.hidden_reason IS NULL`;
   const r = await db.query(`SELECT m.*, j.title, j.company, j.url, j.countries, j.cities, j.remote, j.remote_regions, j.relocation,
       j.salary_min_eur, j.salary_max_eur, j.salary_text, j.seniority, j.posted_at, j.lang, j.closed_at, j.scam_flags, j.source
     FROM radar_matches m JOIN jobs j ON j.id=m.job_id
     WHERE m.radar_id=$1 AND ${archived ? `NOT (${live})` : live}
-    ORDER BY m.found_at DESC, m.score DESC LIMIT $2`, [radarId, limit, `${cfg.limits.feedLifeDays} days`]);
+    ORDER BY ${personalized ? 'm.found_at DESC, m.score DESC NULLS LAST, j.posted_at DESC' : 'j.posted_at DESC, m.found_at DESC'} LIMIT $2`, [radarId, limit, `${cfg.limits.feedLifeDays} days`]);
   const fresh = r.rows.filter(x => !x.shown_at).map(x => x.id);
   if (fresh.length) await db.query('UPDATE radar_matches SET shown_at=now() WHERE id = ANY($1)', [fresh]);
-  return r.rows.map(cardView);
+  /* подбор выключен: без процентов совпадения и «почему», даже у вакансий, найденных раньше */
+  return r.rows.map(x => personalized ? cardView(x) : { ...cardView(x), score: null, zone: null, match: null, why: '', missing: '' });
 }
 
 export function cardView(x) {

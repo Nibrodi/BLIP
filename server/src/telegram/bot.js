@@ -35,8 +35,25 @@ export function makeBot(cfg, { fetchImpl = fetch } = {}) {
   };
 }
 
+const privacyUrl = cfg => cfg.support.privacyUrl || `${cfg.publicOrigin.replace(/\/$/, '')}/legal/privacy.html`;
+export const TEXTS = {
+  /* сроки ответа и условия возврата — в src/legal/payments.html, здесь только куда писать */
+  paysupport: cfg => `Вопрос по оплате? Напиши ${cfg.support.contact || 'в поддержку Блипа'}: дату покупки и что случилось. Условия оплаты и возврата: ${cfg.publicOrigin.replace(/\/$/, '')}/legal/payments.html`,
+  privacy: cfg => `Как Блип хранит и защищает данные: ${privacyUrl(cfg)}\nСтереть всё о себе: /deletedata`,
+  deleteAsk: 'Стереть твои радары, резюме, вакансии, монеты и историю? Вернуть их будет нельзя. Записи о покупках остаются: их храним по закону.',
+  deleted: 'Готово, данные стёрты. Если откроешь Блип снова, начнёшь с нуля.',
+};
+
+/* Меню команд бота. /paysupport обязателен для оплаты звёздами (правила Telegram для разработчиков, 6.2.1). */
+export const COMMANDS = [
+  { command: 'start', description: 'Открыть Блип' },
+  { command: 'paysupport', description: 'Помощь с оплатой' },
+  { command: 'privacy', description: 'Политика конфиденциальности' },
+  { command: 'deletedata', description: 'Удалить мои данные' },
+];
+
 /* Вебхук бота. Проверку секрета (X-Telegram-Bot-Api-Secret-Token) делает http-слой. */
-export async function handleUpdate(db, cfg, bot, update, { upsertUser }) {
+export async function handleUpdate(db, cfg, bot, update, { upsertUser, deleteAccount = null }) {
   if (update.pre_checkout_query) {
     const q = update.pre_checkout_query;
     const [kind, packId, userId] = String(q.invoice_payload).split(':');
@@ -53,9 +70,45 @@ export async function handleUpdate(db, cfg, bot, update, { upsertUser }) {
     const p = PACKS[packId];
     if (!p || sp.currency !== 'XTR' || sp.total_amount !== p.stars) return { paid: false };
     /* ключ — id платежа Telegram: повтор вебхука не зачислит монеты второй раз */
-    const r = await db.tx(t => post(t, { userId: Number(userId), delta: p.coins, kind: 'buy_stars', ref: packId, key: `stars:${sp.telegram_payment_charge_id}`, meta: { stars: sp.total_amount } }));
+    const r = await db.tx(async t => {
+      /* запись о покупке живёт отдельно от аккаунта: её храним по налоговым срокам и после удаления данных */
+      await t.query('INSERT INTO payments(charge_id, user_id, pack, stars, coins) VALUES ($1,$2,$3,$4,$5) ON CONFLICT (charge_id) DO NOTHING',
+        [sp.telegram_payment_charge_id, Number(userId), packId, sp.total_amount, p.coins]);
+      return post(t, { userId: Number(userId), delta: p.coins, kind: 'buy_stars', ref: packId, key: `stars:${sp.telegram_payment_charge_id}`, meta: { stars: sp.total_amount } });
+    });
     if (r.applied) await bot.send(msg.from.id, `Зачислено ${p.coins} монет. Спасибо!`).catch(() => {});
     return { paid: r.applied };
+  }
+  if (update.callback_query) {
+    const q = update.callback_query;
+    if (q.data === 'deletedata:yes') {
+      const u = (await db.query('SELECT id FROM users WHERE tg_id=$1', [q.from.id])).rows[0];
+      if (u && deleteAccount) await deleteAccount(u.id);
+      await bot.call('answerCallbackQuery', { callback_query_id: q.id }).catch(() => {});
+      await bot.call('sendMessage', { chat_id: q.from.id, text: TEXTS.deleted }).catch(() => {});
+      return { deleted: !!u };
+    }
+    if (q.data === 'deletedata:no') {
+      await bot.call('answerCallbackQuery', { callback_query_id: q.id, text: 'Ничего не удаляем' }).catch(() => {});
+      return { deleted: false };
+    }
+    return { ignored: true };
+  }
+  const cmd = /^\/([a-z]+)(?:@\w+)?(?:\s|$)/.exec(msg?.text || '')?.[1];
+  if (cmd === 'paysupport') {
+    await bot.call('sendMessage', { chat_id: msg.chat.id, text: TEXTS.paysupport(cfg) }).catch(() => {});
+    return { command: cmd };
+  }
+  if (cmd === 'privacy') {
+    await bot.call('sendMessage', { chat_id: msg.chat.id, text: TEXTS.privacy(cfg) }).catch(() => {});
+    return { command: cmd };
+  }
+  if (cmd === 'deletedata') {
+    await bot.call('sendMessage', {
+      chat_id: msg.chat.id, text: TEXTS.deleteAsk,
+      reply_markup: { inline_keyboard: [[{ text: 'Удалить всё', callback_data: 'deletedata:yes' }, { text: 'Отмена', callback_data: 'deletedata:no' }]] },
+    }).catch(() => {});
+    return { command: cmd };
   }
   if (msg?.text?.startsWith('/start')) {
     const param = msg.text.split(' ')[1] || null;

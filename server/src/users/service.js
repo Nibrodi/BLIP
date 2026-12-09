@@ -3,18 +3,21 @@ import { randomBytes } from 'node:crypto';
 import { AppError, bad, notFound } from '../errors.js';
 import { post, spend, balance } from '../economy/ledger.js';
 import { friendReward, checkAchievements } from '../economy/rewards.js';
+import { wasDeleted } from './account.js';
 
 /* Первый вход создаёт человека и кошелёк со стартовыми монетами. Приглашение запоминаем, награду даём позже. */
 export async function upsertTelegramUser(db, cfg, tg, startParam) {
   return db.tx(async t => {
     const prev = (await t.query('SELECT * FROM users WHERE tg_id=$1', [tg.id])).rows[0];
     if (prev) {
-      const u = await t.query('UPDATE users SET username=$2, first_name=$3, last_seen_at=now() WHERE id=$1 RETURNING *', [prev.id, tg.username, tg.firstName]);
+      const u = await t.query('UPDATE users SET username=$2, first_name=$3, last_seen_at=now(), reminded_at=NULL WHERE id=$1 RETURNING *', [prev.id, tg.username, tg.firstName]);
       return { user: u.rows[0], isNew: false };
     }
     const u = (await t.query(`INSERT INTO users(tg_id, username, first_name, lang) VALUES ($1,$2,$3,$4) RETURNING *`, [tg.id, tg.username, tg.firstName, tg.lang || 'ru'])).rows[0];
-    if (cfg.rewards.start) await post(t, { userId: u.id, delta: cfg.rewards.start, kind: 'start', key: 'start' });
-    const code = /^inv_([a-z0-9]{6,16})$/i.exec(startParam || '')?.[1];
+    /* удалил аккаунт и зашёл снова: всё с нуля, но без стартовых монет и без награды пригласившему */
+    const returning = await wasDeleted(t, cfg, tg.id);
+    if (cfg.rewards.start && !returning) await post(t, { userId: u.id, delta: cfg.rewards.start, kind: 'start', key: 'start' });
+    const code = returning ? null : /^inv_([a-z0-9]{6,16})$/i.exec(startParam || '')?.[1];
     if (code) {
       const inv = (await t.query('SELECT * FROM invites WHERE code=$1 AND joined_user_id IS NULL FOR UPDATE', [code.toLowerCase()])).rows[0];
       if (inv && inv.user_id !== u.id) {
@@ -23,7 +26,7 @@ export async function upsertTelegramUser(db, cfg, tg, startParam) {
         u.invited_by = inv.user_id;
       }
     }
-    return { user: u, isNew: true };
+    return { user: u, isNew: true, returning };
   });
 }
 

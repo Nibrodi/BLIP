@@ -8,7 +8,8 @@ import { makeHttp } from './catalog/http.js';
 import { makeEmbedder } from './match/embed.js';
 import { makeAi } from './ai/index.js';
 import { makeDeep } from './deep/service.js';
-import { makeBot } from './telegram/bot.js';
+import { makeBot, COMMANDS } from './telegram/bot.js';
+import { retention } from './users/account.js';
 import { makeDeadChecker } from './radars/feed.js';
 import { onFirstSearch } from './users/service.js';
 import { seedOccupations } from './occupations/classify.js';
@@ -81,6 +82,8 @@ export async function start(cfg = loadConfig()) {
     every(15e3, 'deep', () => deps.deep.tick(), log);
     every(3600e3, 'purge', () => purgeStale(db, cfg), log);
     every(3600e3, 'idem-clean', () => db.query("DELETE FROM idempotency WHERE created_at < now() - interval '2 days'"), log);
+    every(24 * 3600e3, 'retention', () => retention(db, cfg, { notify: deps.notify }), log);
+    if (cfg.telegram.botToken) deps.bot.call('setMyCommands', { commands: COMMANDS }).catch(e => log('setMyCommands', e.message));
     if (deps.pullMirror) every(cfg.mirror.everyMin * 60e3, 'mirror', deps.pullMirror, log);
   }
   if (col) {

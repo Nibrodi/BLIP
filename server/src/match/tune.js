@@ -22,7 +22,7 @@ export function suggestWeights(rows, cur = DEFAULT_WEIGHTS, { step = 0.15, minRo
 
 export async function tuneWeights(db, { apply = false } = {}) {
   const r = await db.query(`SELECT m.parts, (m.fav OR m.status <> 'new' OR m.opened_at IS NOT NULL) AND m.hidden_reason IS NULL AS good
-    FROM radar_matches m WHERE m.found_at > now() - interval '30 days' AND (m.fav OR m.status <> 'new' OR m.opened_at IS NOT NULL OR m.hidden_reason IS NOT NULL)`);
+    FROM radar_matches m WHERE m.score IS NOT NULL AND m.found_at > now() - interval '30 days' AND (m.fav OR m.status <> 'new' OR m.opened_at IS NOT NULL OR m.hidden_reason IS NOT NULL)`);
   const cur = { ...DEFAULT_WEIGHTS, ...((await db.query("SELECT v FROM settings WHERE k='weights'")).rows[0]?.v || {}) };
   const s = suggestWeights(r.rows, cur);
   if (apply && s.changed) await db.query(`INSERT INTO settings(k, v) VALUES ('weights', $1) ON CONFLICT (k) DO UPDATE SET v=EXCLUDED.v, updated_at=now()`, [JSON.stringify(s.weights)]);

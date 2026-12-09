@@ -130,6 +130,19 @@ export function loadConfig(over = {}) {
     /* Курсы валют к евро для зарплат. Обновлять раз в день из ЦБ или ЕЦБ; здесь запасные значения. */
     fx: { EUR: 1, USD: 0.92, GBP: 1.17, CHF: 1.05, SEK: 0.087, NOK: 0.085, DKK: 0.134, PLN: 0.23, CZK: 0.04, CAD: 0.68, AUD: 0.6, RUB: 0.0099, KZT: 0.0018, GEL: 0.34, AMD: 0.0024, RSD: 0.0085, TRY: 0.026, AED: 0.25, ILS: 0.25, INR: 0.011, ...over.fx },
     resumeKey: env('RESUME_KEY', ''),
+    /* Сроки хранения (политика конфиденциальности, src/legal/privacy.html) */
+    retention: {
+      accountDays: num('KEEP_ACCOUNT_DAYS', 365),     // аккаунт и резюме — 12 месяцев без входа
+      remindDays: num('KEEP_REMIND_DAYS', 14),        // за сколько дней напомнить в бот
+      matchesDays: num('KEEP_MATCHES_DAYS', 90),      // найденная вакансия — 90 дней после последнего действия с ней
+      eventsDays: num('KEEP_EVENTS_DAYS', 30),        // журнал действий
+      goneDays: num('KEEP_GONE_DAYS', 365),           // отпечаток удалённого аккаунта
+    },
+    support: {
+      /* /paysupport: куда писать по оплатам (обязательно для Stars) */
+      contact: env('SUPPORT_CONTACT', ''),
+      privacyUrl: env('PRIVACY_URL', ''),
+    },
     ...over.extra,
   };
   if (cfg.env === 'production') {

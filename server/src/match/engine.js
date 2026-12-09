@@ -96,6 +96,7 @@ export function pick(scored, { perRun = 20, perCompany = 2, minStrong = 5 } = {}
 
 /* Один проход подбора. Пишет найденное в radar_matches и возвращает, что нашёл. */
 export async function matchRadar(db, cfg, radar, { runId = null, now = Date.now() } = {}) {
+  if (radar.personalized === false) return matchPlain(db, cfg, radar, { runId });
   const p = await radarProfile(db, radar);
   const weights = await loadWeights(db);
   const cands = await candidates(db, radar, p, { limit: cfg.limits.candidates, maxAgeDays: cfg.limits.jobMaxAgeDays });
@@ -107,6 +108,30 @@ export async function matchRadar(db, cfg, radar, { runId = null, now = Date.now(
       VALUES ($1,$2,$3,$4,$5,$6,$7,$8) ON CONFLICT (radar_id, job_id) DO NOTHING RETURNING id`,
     [radar.id, j.id, runId, s.score, s.zone, JSON.stringify(roundParts(s.parts)), s.why, s.missing]);
     if (r.rows[0]) inserted.push({ matchId: r.rows[0].id, jobId: j.id, score: s.score, zone: s.zone, title: j.title, company: j.company });
+  }
+  return { found: inserted.length, matches: inserted, candidates: cands.length };
+}
+
+/* Подбор под резюме выключен (149-ФЗ ст. 10.2-2): только введённые должности, без резюме, реакций и похожих профессий,
+   без оценки; свежие сверху. Фильтры по стране и формату — это выбор человека, они остаются. */
+async function matchPlain(db, cfg, radar, { runId }) {
+  const p = await radarProfile(db, { ...radar, resume_id: null });
+  p.related = []; p.skills = []; p.resumeVec = null; p.likedVec = null; p.hiddenVec = null; p.salaryMin = null;
+  const cands = await candidates(db, radar, p, { limit: cfg.limits.candidates, maxAgeDays: cfg.limits.jobMaxAgeDays });
+  const ownTitle = j => p.occupations.includes(j.occupation_key) || p.titleStems.some(ts => { const s = new Set(stems(j.title)); return ts.length && ts.every(x => s.has(x)); });
+  const byCo = new Map(), chosen = [];
+  for (const j of cands.filter(ownTitle).sort((a, b) => new Date(b.posted_at) - new Date(a.posted_at))) {
+    const k = j.company_norm || j.company;
+    if ((byCo.get(k) || 0) >= cfg.limits.perCompany) continue;
+    byCo.set(k, (byCo.get(k) || 0) + 1);
+    chosen.push(j);
+    if (chosen.length >= cfg.limits.perRun) break;
+  }
+  const inserted = [];
+  for (const j of chosen) {
+    const r = await db.query(`INSERT INTO radar_matches(radar_id, job_id, run_id, score, zone, why) VALUES ($1,$2,$3,NULL,NULL,$4)
+      ON CONFLICT (radar_id, job_id) DO NOTHING RETURNING id`, [radar.id, j.id, runId, 'По должности, без подбора под резюме']);
+    if (r.rows[0]) inserted.push({ matchId: r.rows[0].id, jobId: j.id, score: null, zone: null, title: j.title, company: j.company });
   }
   return { found: inserted.length, matches: inserted, candidates: cands.length };
 }

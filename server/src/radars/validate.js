@@ -42,6 +42,11 @@ export function cleanPatch(patch, { limits }) {
     out.search_titles = t;
   }
   if ('schedHours' in patch) out.sched_hours = cleanHours(patch.schedHours, limits);
+  /* «Подбор под резюме» (149-ФЗ ст. 10.2-2): выключен — только по должностям, без оценки, лента по дате */
+  if ('personalized' in patch) {
+    if (typeof patch.personalized !== 'boolean') throw bad('bad_personalized', 'Подбор под резюме: да или нет');
+    out.personalized = patch.personalized;
+  }
   return out;
 }
 

@@ -37,7 +37,7 @@ export function view(r) {
     id: r.id, clientId: r.client_id, state: r.state, position: r.position, paid: r.paid,
     roles: r.roles, occupations: r.occupations, searchTitles: r.search_titles, level: r.level,
     countries: r.countries, formats: r.formats, focus: r.focus, salaryMinEur: r.salary_min_eur,
-    schedHours: r.sched_hours, hasResume: !!r.resume_id, lastManualAt: r.last_manual_at,
+    schedHours: r.sched_hours, hasResume: !!r.resume_id, lastManualAt: r.last_manual_at, personalized: r.personalized !== false,
     createdAt: r.created_at, deletedAt: r.deleted_at, liveCount: r.live_count ?? undefined,
     missing: missingForSearch(r),
   };
@@ -68,10 +68,10 @@ export async function createRadar(db, cfg, deps, userId, input = {}) {
   if (live >= cfg.limits.radarMax) throw new AppError(409, 'radar_limit', `Радаров уже ${cfg.limits.radarMax}. Удали или перенастрой один из них`, { action: 'manage_radars' });
   const resolved = patch.roles?.length ? await resolveRoles(db, deps, patch.roles) : { occupations: [], search_titles: {} };
   const pos = (await db.query('SELECT COALESCE(max(position)+1,0)::int AS p FROM radars WHERE user_id=$1', [userId])).rows[0].p;
-  const r = await db.query(`INSERT INTO radars(user_id, client_id, position, roles, occupations, search_titles, level, countries, formats, focus, salary_min_eur, sched_hours)
-    VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12) RETURNING *`,
+  const r = await db.query(`INSERT INTO radars(user_id, client_id, position, roles, occupations, search_titles, level, countries, formats, focus, salary_min_eur, sched_hours, personalized)
+    VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13) RETURNING *`,
   [userId, input.clientId ? String(input.clientId).slice(0, 40) : null, pos, patch.roles || [], resolved.occupations, JSON.stringify(patch.search_titles || resolved.search_titles),
-    patch.level ?? null, patch.countries || [], patch.formats || [], patch.focus || '', patch.salary_min_eur ?? null, patch.sched_hours || [9]]);
+    patch.level ?? null, patch.countries || [], patch.formats || [], patch.focus || '', patch.salary_min_eur ?? null, patch.sched_hours || [9], patch.personalized ?? true]);
   return view(r.rows[0]);
 }
 

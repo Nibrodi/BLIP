@@ -35,6 +35,7 @@ Authorization: tma <initData>
 | `use_boost` | «Искать сейчас с бустом» |
 | `wait` | показать `nextAt` («Следующий поиск в 14:20») |
 | `schedule` | включить автопоиск |
+| `confirm_delete` | шторка «Стереть все данные? Вернуть будет нельзя» |
 
 Частые коды: `auth_expired` (открыть миниап заново), `not_enough_coins` 402, `cooldown` и `day_cap` 429, `radar_limit` и `last_radar` 409, `restore_expired` 410, `radar_incomplete` 422, `ai_off` 503, `rate` 429.
 
@@ -45,6 +46,7 @@ Authorization: tma <initData>
 | GET | `/v1/me` | профиль, баланс, цены, лимиты, радары |
 | PATCH | `/v1/me` | `{ tz, homeCountry, onboarded }`; пояс меняется раз в сутки |
 | DELETE | `/v1/me/resumes` | удалить все резюме |
+| DELETE | `/v1/me` | «Удалить мои данные»: `{ confirm: true }`, без него `need_confirm` с `action: confirm_delete`. Стирает всё, кроме записей о покупках |
 | POST | `/v1/import/prototype` 🔑 | `{ profile }` из localStorage прототипа: перенос радаров (один раз, монеты не переносятся) |
 
 ## Радары
@@ -53,7 +55,7 @@ Authorization: tma <initData>
 |---|---|---|
 | GET | `/v1/radars` | все радары, включая удалённые за 7 дней |
 | POST | `/v1/radars` 🔑 | создать черновик `{ roles, countries, formats, level, focus, salaryMinEur, clientId }`; если черновик уже есть, вернёт его |
-| PATCH | `/v1/radars/:id` | изменить те же поля |
+| PATCH | `/v1/radars/:id` | изменить те же поля и `personalized` («Подбор под резюме»: `false` — только по должностям, без оценки, лента по дате) |
 | POST | `/v1/radars/:id/activate` 🔑 | закончить настройку: первый бесплатно, дальше 50 монет |
 | POST | `/v1/radars/:id/pause` | `{ paused: true \| false }` |
 | DELETE | `/v1/radars/:id` | черновик стирается, радар уходит в удалённые на 7 дней |
@@ -67,7 +69,7 @@ Authorization: tma <initData>
 | POST | `/v1/radars/:id/deep` 🔑 | заказать глубокий поиск |
 | POST | `/v1/radars/:id/review` 🔑 | глубокий разбор резюме (80 монет); в схеме «Россия + Claude» выключен, ответ `ai_off` |
 
-Поля радара: `id, clientId, state (draft | active | paused | deleted), paid, roles, occupations, searchTitles, level, countries, formats, focus, salaryMinEur, schedHours, hasResume, lastManualAt, deletedAt, missing`.
+Поля радара: `id, clientId, state (draft | active | paused | deleted), paid, personalized, roles, occupations, searchTitles, level, countries, formats, focus, salaryMinEur, schedHours, hasResume, lastManualAt, deletedAt, missing`.
 
 Страны — коды ISO (`DE`, `GE`), «Удалёнка отовсюду» — `WW`. Сервер принимает и русские названия из прототипа («Германия»). Форматы `remote, relocation, hybrid, office` (или «Удалёнка», «Релокация», «Гибрид», «Офис»).
 
@@ -96,7 +98,7 @@ Authorization: tma <initData>
 ## Служебное
 
 - `GET /health` — жив ли сервер, роль, регион, нейросеть.
-- `POST /telegram/webhook` — обновления бота, заголовок `X-Telegram-Bot-Api-Secret-Token`.
+- `POST /telegram/webhook` — обновления бота, заголовок `X-Telegram-Bot-Api-Secret-Token`. Команды: `/start`, `/paysupport`, `/privacy`, `/deletedata` (с кнопкой подтверждения).
 - `POST /internal/catalog/changes`, `POST /internal/deep`, `POST /internal/translate` — мост между зонами, подпись `x-blip-sig` (HMAC общим `MIRROR_SECRET`).
 
 Лимиты: 600 запросов в минуту с адреса, 120 в минуту на человека.

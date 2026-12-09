@@ -9,6 +9,7 @@ import { feed, react } from '../radars/feed.js';
 import { setResume, deleteResumes } from '../radars/resume.js';
 import { importPrototype } from '../radars/legacy.js';
 import * as users from '../users/service.js';
+import { deleteAccount } from '../users/account.js';
 import { history, balance } from '../economy/ledger.js';
 import { gameReward, checkAchievements } from '../economy/rewards.js';
 import { coverLetter, resumeReview } from '../ai/assist.js';
@@ -38,6 +39,11 @@ export function makeApp(ctx) {
     return users.me(db, cfg, user.id);
   });
   add('DELETE', '/v1/me/resumes', async ({ user }) => deleteResumes(db, user.id));
+  /* «Удалить мои данные»: стирает всё, кроме записей о покупках. Нужно подтверждение, чтобы не стереть случайным запросом. */
+  add('DELETE', '/v1/me', async ({ user, body }) => {
+    if (body.confirm !== true) throw bad('need_confirm', 'Подтверди удаление: вернуть данные будет нельзя', { action: 'confirm_delete' });
+    return deleteAccount(db, cfg, user.id);
+  });
 
   /* ===== радары ===== */
   add('GET', '/v1/radars', async ({ user }) => radars.listRadars(db, cfg, user.id));
@@ -81,7 +87,7 @@ export function makeApp(ctx) {
   /* ===== Telegram ===== */
   add('POST', '/telegram/webhook', { auth: false }, async ({ body, headers }) => {
     if (!cfg.telegram.webhookSecret || headers['x-telegram-bot-api-secret-token'] !== cfg.telegram.webhookSecret) throw new AppError(403, 'forbidden', 'Нет доступа');
-    return handleUpdate(db, cfg, deps.bot, body, { upsertUser: (tg, param) => users.upsertTelegramUser(db, cfg, tg, param) });
+    return handleUpdate(db, cfg, deps.bot, body, { upsertUser: (tg, param) => users.upsertTelegramUser(db, cfg, tg, param), deleteAccount: id => deleteAccount(db, cfg, id) });
   });
 
   /* ===== мост между зонами (только для сервера Блипа, подпись общим секретом) ===== */
